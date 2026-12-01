@@ -569,6 +569,13 @@ html:not([data-vt="theme"]) .site-header {
   margin-top: 0.375rem;
 }
 
+/* 記号と番号はアクセント色の太字にする。本文と同じ色・細さだと、Zen Maru Gothic の
+   Regular は小さな「・」や数字が暗い背景でかすれて、リストの入口が見えにくい。 */
+.article-body li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 /* 文中のコード。地の文より一段小さくして、面で浮かせる。
    長い識別子も行末で途中から折り返す (break-all)。1 語が入りきるときは
    丸ごと次の行へ送る overflow-wrap: break-word では、前の行の右端が空くため。
