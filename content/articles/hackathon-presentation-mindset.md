@@ -53,7 +53,7 @@ draft: false
 
 <br />
 
-![開発成果ハイライト。50+ Pull Requests、1,000+ テストケース、デプロイ済み。3つのリポジトリで効率的に開発を推進](/articles/2026-11-19/ai-slide-stats-afcd7d97.webp "架空のAIスライド その1")
+![開発成果ハイライト。50+ Pull Requests、1,000+ テストケース、デプロイ済み。3つのリポジトリで効率的に開発を推進](/articles/hackathon-presentation-mindset/ai-slide-stats-afcd7d97.webp "架空のAIスライド その1")
 
 <br />
 
@@ -61,7 +61,7 @@ draft: false
 
 <br />
 
-![セキュアな認証基盤。OAuth 2.0 で安全にログイン、Google ログインに対応、Amazon Cognito で堅牢に実装、JWT でセッション管理](/articles/2026-11-19/ai-slide-auth-15baffb0.webp "架空のAIスライド その2")
+![セキュアな認証基盤。OAuth 2.0 で安全にログイン、Google ログインに対応、Amazon Cognito で堅牢に実装、JWT でセッション管理](/articles/hackathon-presentation-mindset/ai-slide-auth-15baffb0.webp "架空のAIスライド その2")
 
 <br />
 

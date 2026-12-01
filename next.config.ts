@@ -24,6 +24,30 @@ const nextConfig: NextConfig = {
     };
   },
 
+  /**
+   * slug を変えた記事の古い URL を新しい URL へ送る。
+   *
+   * 公開後に slug を変えると、共有済みのリンクが 404 になるため。
+   * redirects は proxy より先に動くので、ロケール無しのパスもここで
+   * 新しい slug に直してから proxy がロケールを付ける。
+   * :rest* は記事に付く opengraph-image などの下の階層も送るため。
+   */
+  async redirects() {
+    const renamed = [["2026-11-19", "hackathon-presentation-mindset"]];
+    return renamed.flatMap(([from, to]) => [
+      {
+        source: `/:lang(ja|en)/blog/${from}/:rest*`,
+        destination: `/:lang/blog/${to}/:rest*`,
+        permanent: true,
+      },
+      {
+        source: `/blog/${from}/:rest*`,
+        destination: `/blog/${to}/:rest*`,
+        permanent: true,
+      },
+    ]);
+  },
+
   // エージェント向けの Link ヘッダー (RFC 8288) と、同じ URL が Accept で
   // HTML と Markdown に分かれることを伝える Vary (proxy.ts)。
   // 中身は lib/link-headers.ts と lib/markdown/negotiate.ts。
