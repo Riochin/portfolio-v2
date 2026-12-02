@@ -4,20 +4,8 @@ import { Cloud } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
+import { rng } from "./rng";
 import { CLOUD_DRIFT, CLOUD_HAZE, SUN, type CloudMass } from "./sceneConfig";
-
-// 静止画キャプチャと実シーンでシルエットが食い違うと、ポスターと Canvas を
-// 差し替えた瞬間に絵が飛ぶ。だから形は seed から決定的に作り、Math.random は
-// 使わない。mulberry32(周期も分布も素直な整数 PRNG)。
-function rng(seed: number) {
-  let s = (seed * 2654435761) >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(s ^ (s >>> 15), 1 | s);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /** 塊を組み立てる球ひとつ。座標は -1..1 の正規化空間(drei が bounds 倍する) */
 type Lobe = {
