@@ -22,7 +22,7 @@ help:
 	@echo ""
 	@echo "  検証 -----------------------"
 	@echo "  make typecheck       # tsc --noEmit"
-	@echo "  make lint            # eslint"
+	@echo "  make lint            # oxlint"
 	@echo "  make test            # vitest"
 	@echo "  make e2e             # playwright (build して 3210 番で開く)"
 	@echo "  make check           # typecheck + lint + test + build"

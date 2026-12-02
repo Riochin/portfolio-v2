@@ -11,7 +11,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "lint": "eslint",
+    "lint": "oxlint",
     "test": "vitest run",
     "test:e2e": "playwright test"
   },
@@ -62,6 +62,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
+    "oxlint": "^1.96.0",
     "tailwindcss": "^4",
     "typescript": "^6",
     "vitest": "^5.0.5"

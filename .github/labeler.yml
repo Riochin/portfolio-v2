@@ -139,6 +139,7 @@ config:
           - next.config.ts
           - tsconfig.json
           - eslint.config.mjs
+          - .oxlintrc.json
           - Makefile
           - .gitignore
           # エージェント向けの設定と skill。
