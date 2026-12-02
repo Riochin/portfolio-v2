@@ -2,10 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Pencil } from "lucide-react";
 import { BackLink } from "@/components/layout/BackLink";
-import {
-  DetailPager,
-  PAGER_BACK_LINK,
-} from "@/components/layout/DetailPager";
+import { DetailPager, PAGER_BACK_LINK } from "@/components/layout/DetailPager";
 import { PageShell } from "@/components/layout/PageShell";
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { ArticleShare } from "@/components/blog/ArticleShare";

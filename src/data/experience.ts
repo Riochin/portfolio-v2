@@ -159,7 +159,10 @@ export const EXPERIENCES = {
   },
 
   "cyberagent-tech-lounge": {
-    organization: { ja: "株式会社サイバーエージェント", en: "CyberAgent, Inc." },
+    organization: {
+      ja: "株式会社サイバーエージェント",
+      en: "CyberAgent, Inc.",
+    },
     position: { ja: "CA Tech Lounge", en: "CA Tech Lounge" },
     period: { start: "2025-10", end: null },
     kind: "program",
@@ -206,7 +209,10 @@ export const EXPERIENCES = {
   },
 
   "cyberagent-go-college": {
-    organization: { ja: "株式会社サイバーエージェント", en: "CyberAgent, Inc." },
+    organization: {
+      ja: "株式会社サイバーエージェント",
+      en: "CyberAgent, Inc.",
+    },
     position: { ja: "CA Go College", en: "CA Go College" },
     period: { start: "2026-02", end: "2026-03" },
     kind: "program",
@@ -286,7 +292,10 @@ export const EXPERIENCES = {
   },
 
   "cyberagent-universe": {
-    organization: { ja: "株式会社サイバーエージェント", en: "CyberAgent, Inc." },
+    organization: {
+      ja: "株式会社サイバーエージェント",
+      en: "CyberAgent, Inc.",
+    },
     position: {
       ja: "CA UNIVERSE（バックエンドインターン）",
       en: "CA UNIVERSE (Backend Internship)",

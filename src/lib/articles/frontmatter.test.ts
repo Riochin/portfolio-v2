@@ -13,7 +13,7 @@ describe("serializeArticleFile", () => {
   it("書き出しの形を固定する (コミット済みの .md の diff に効く)", () => {
     expect(
       serializeArticleFile(
-        { title: "タイトル: 記号 # と \"引用\" 入り", publishedAt: "2026-09-03" },
+        { title: 'タイトル: 記号 # と "引用" 入り', publishedAt: "2026-09-03" },
         "\n本文\n\n",
       ),
     ).toBe(
@@ -40,7 +40,7 @@ describe("serializeArticleFile", () => {
 describe("parseArticleFile", () => {
   it("書き出したものを読み戻すと同じになる", () => {
     const frontmatter = {
-      title: "タイトル: 記号 # と \"引用\" 入り",
+      title: 'タイトル: 記号 # と "引用" 入り',
       publishedAt: "2026-09-03",
       draft: true,
     } as const;
@@ -81,7 +81,10 @@ describe("parseArticleFile", () => {
     ["frontmatter が無い", "本文だけ"],
     ["title が空", '---\ntitle: ""\npublishedAt: "2026-09-03"\n---\n'],
     ["実在しない日付", '---\ntitle: t\npublishedAt: "2026-02-31"\n---\n'],
-    ["draft が文字列", '---\ntitle: t\npublishedAt: "2026-09-03"\ndraft: "yes"\n---\n'],
+    [
+      "draft が文字列",
+      '---\ntitle: t\npublishedAt: "2026-09-03"\ndraft: "yes"\n---\n',
+    ],
     ["object でない", "---\n- a\n---\n"],
   ])("%s なら投げる", (_, raw) => {
     expect(() => parseArticleFile(raw, "sample")).toThrow(/sample\.md/);
@@ -103,9 +106,12 @@ describe("parseArticleFile", () => {
 });
 
 describe("isValidSlug", () => {
-  it.each(["hello", "pnpm-npm", "a1-b2", "a".repeat(64)])("%s は通す", (slug) => {
-    expect(isValidSlug(slug)).toBe(true);
-  });
+  it.each(["hello", "pnpm-npm", "a1-b2", "a".repeat(64)])(
+    "%s は通す",
+    (slug) => {
+      expect(isValidSlug(slug)).toBe(true);
+    },
+  );
 
   it.each([
     "new",
@@ -130,10 +136,14 @@ describe("isYearMonthDay", () => {
     expect(isYearMonthDay(value)).toBe(true);
   });
 
-  it.each(["2026-02-31", "2025-02-29", "2026-13-01", "2026-9-3", "2026/09/03", 20260903])(
-    "%s は弾く",
-    (value) => {
-      expect(isYearMonthDay(value)).toBe(false);
-    },
-  );
+  it.each([
+    "2026-02-31",
+    "2025-02-29",
+    "2026-13-01",
+    "2026-9-3",
+    "2026/09/03",
+    20260903,
+  ])("%s は弾く", (value) => {
+    expect(isYearMonthDay(value)).toBe(false);
+  });
 });

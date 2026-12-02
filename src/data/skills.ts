@@ -1,5 +1,9 @@
 export type SkillCategory =
-  "language" | "framework" | "infra" | "service" | "concept";
+  | "language"
+  | "framework"
+  | "infra"
+  | "service"
+  | "concept";
 
 export type SkillDef = {
   /** ブランド名。日英で変わらないので Localized にしない。 */

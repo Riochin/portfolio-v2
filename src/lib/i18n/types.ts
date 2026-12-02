@@ -15,7 +15,7 @@ export type Translator = <T>(value: Localized<T>) => T;
 
 /** 描画側で `const t = translator(locale)` として使う。 */
 export function translator(locale: Locale): Translator {
-  return <T,>(value: Localized<T>) => value[locale];
+  return <T>(value: Localized<T>) => value[locale];
 }
 
 /** 単発で解決したいとき用。 */

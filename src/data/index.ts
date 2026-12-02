@@ -100,8 +100,8 @@ export function getFeaturedWorks(): readonly Work[] {
 
 /** トップに並べる作品。順は HOME_WORKS の記述順のまま。 */
 export function getHomeWorks(): readonly Work[] {
-  return HOME_WORKS.map(
-    (slug) => ALL_WORKS.find((work) => work.slug === slug)!,
+  return HOME_WORKS.map((slug) =>
+    ALL_WORKS.find((work) => work.slug === slug)!,
   );
 }
 

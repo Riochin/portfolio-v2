@@ -41,7 +41,9 @@ export function LinkCard({
         <span className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
           <span className="truncate">{siteName}</span>
           {/* 外部への遷移だけ印を付ける。本文中のインラインリンクと同じ扱い。 */}
-          {!internal && <ExternalLink size={12} className="shrink-0 opacity-60" />}
+          {!internal && (
+            <ExternalLink size={12} className="shrink-0 opacity-60" />
+          )}
         </span>
       </span>
 

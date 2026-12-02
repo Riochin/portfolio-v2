@@ -64,7 +64,9 @@ export class FsStore implements ArticleStore {
   }
 
   async read(slug: string): Promise<StoredArticle | null> {
-    const bytes = await readIfExists(inside(ARTICLES_DIR, `${slug}${EXTENSION}`));
+    const bytes = await readIfExists(
+      inside(ARTICLES_DIR, `${slug}${EXTENSION}`),
+    );
     if (bytes === null) return null;
     return {
       article: parseArticleFile(bytes.toString("utf8"), slug),
@@ -72,7 +74,11 @@ export class FsStore implements ArticleStore {
     };
   }
 
-  async write(slug: string, file: string, expect: Expect): Promise<{ sha: string }> {
+  async write(
+    slug: string,
+    file: string,
+    expect: Expect,
+  ): Promise<{ sha: string }> {
     const path = inside(ARTICLES_DIR, `${slug}${EXTENSION}`);
     const current = await readIfExists(path);
     checkConflict(expect, current === null ? null : gitBlobSha(current));

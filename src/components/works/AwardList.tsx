@@ -35,7 +35,9 @@ export function AwardList({ items }: { items: readonly AwardListItem[] }) {
             </time>
             {/* 詰まったときに折り返すのは作品名の側。賞名を縮めると
                 「最優/秀賞」のように賞の名前が割れて読めなくなる。 */}
-            <span className="shrink-0 text-base font-medium">{award.prize}</span>
+            <span className="shrink-0 text-base font-medium">
+              {award.prize}
+            </span>
             {/* 英語の賞名 (Japan Research Institute Award) は日付と並べただけで
                 行を埋めてしまう。flex-1 だけだと作品名の箱が幅 0 まで潰れ、
                 中の文字が箱からはみ出して 1 文字ずつ割れる。basis を持たせて

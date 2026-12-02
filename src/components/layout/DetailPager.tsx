@@ -52,10 +52,7 @@ export function DetailPager({
   ariaLabel: string;
 }) {
   return (
-    <nav
-      aria-label={ariaLabel}
-      className="mt-16 text-sm"
-    >
+    <nav aria-label={ariaLabel} className="mt-16 text-sm">
       <div className="flex flex-col gap-3">
         {(prev || next) && (
           // 列を col-start-* で固定する。自動配置に任せると、前が無いページ
@@ -63,10 +60,7 @@ export function DetailPager({
           // 固定しておけば欠けた側が空くだけで、左右の意味がずれない。
           <div className="grid grid-cols-2 gap-3">
             {prev && (
-              <Link
-                href={prev.href}
-                className={`col-start-1 ${NEIGHBOR_LINK}`}
-              >
+              <Link href={prev.href} className={`col-start-1 ${NEIGHBOR_LINK}`}>
                 <ArrowLeft size={16} className="shrink-0" />
                 <span className="truncate">{prev.label}</span>
               </Link>

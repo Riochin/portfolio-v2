@@ -1,9 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "nextjs",
-    "typescript"
-  ],
+  "plugins": ["nextjs", "typescript"],
   "categories": {
     "correctness": "off"
   },
@@ -63,9 +60,7 @@
   },
   "overrides": [
     {
-      "files": [
-        "**/*.{js,jsx,mjs,ts,tsx,mts,cts}"
-      ],
+      "files": ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
       "rules": {
         "react/display-name": "error",
         "react/jsx-key": "error",
@@ -88,12 +83,8 @@
         "jsx-a11y/alt-text": [
           "warn",
           {
-            "elements": [
-              "img"
-            ],
-            "img": [
-              "Image"
-            ]
+            "elements": ["img"],
+            "img": ["Image"]
           }
         ],
         "jsx-a11y/aria-props": "warn",
@@ -116,23 +107,14 @@
         "react/set-state-in-render": "error",
         "react/unsupported-syntax": "warn"
       },
-      "plugins": [
-        "react",
-        "import",
-        "jsx-a11y"
-      ],
+      "plugins": ["react", "import", "jsx-a11y"],
       "env": {
         "browser": true,
         "node": true
       }
     },
     {
-      "files": [
-        "**/*.ts",
-        "**/*.tsx",
-        "**/*.mts",
-        "**/*.cts"
-      ],
+      "files": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
       "rules": {
         "constructor-super": "off",
         "getter-return": "off",
@@ -157,22 +139,13 @@
       }
     },
     {
-      "files": [
-        "**/*.{js,jsx,mjs,ts,tsx}"
-      ],
+      "files": ["**/*.{js,jsx,mjs,ts,tsx}"],
       "rules": {
         "jsx-a11y/alt-text": [
           "error",
           {
-            "elements": [
-              "img",
-              "object",
-              "area",
-              "input[type=\"image\"]"
-            ],
-            "img": [
-              "Image"
-            ]
+            "elements": ["img", "object", "area", "input[type=\"image\"]"],
+            "img": ["Image"]
           }
         ],
         "jsx-a11y/anchor-ambiguous-text": "off",
@@ -213,13 +186,8 @@
         "jsx-a11y/no-interactive-element-to-noninteractive-role": [
           "error",
           {
-            "tr": [
-              "none",
-              "presentation"
-            ],
-            "canvas": [
-              "img"
-            ]
+            "tr": ["none", "presentation"],
+            "canvas": ["img"]
           }
         ],
         "jsx-a11y/no-noninteractive-element-interactions": [
@@ -235,28 +203,11 @@
               "onKeyDown",
               "onKeyUp"
             ],
-            "alert": [
-              "onKeyUp",
-              "onKeyDown",
-              "onKeyPress"
-            ],
-            "body": [
-              "onError",
-              "onLoad"
-            ],
-            "dialog": [
-              "onKeyUp",
-              "onKeyDown",
-              "onKeyPress"
-            ],
-            "iframe": [
-              "onError",
-              "onLoad"
-            ],
-            "img": [
-              "onError",
-              "onLoad"
-            ]
+            "alert": ["onKeyUp", "onKeyDown", "onKeyPress"],
+            "body": ["onError", "onLoad"],
+            "dialog": ["onKeyUp", "onKeyDown", "onKeyPress"],
+            "iframe": ["onError", "onLoad"],
+            "img": ["onError", "onLoad"]
           }
         ],
         "jsx-a11y/no-noninteractive-element-to-interactive-role": [
@@ -289,25 +240,16 @@
               "tab",
               "treeitem"
             ],
-            "table": [
-              "grid"
-            ],
-            "td": [
-              "gridcell"
-            ],
-            "fieldset": [
-              "radiogroup",
-              "presentation"
-            ]
+            "table": ["grid"],
+            "td": ["gridcell"],
+            "fieldset": ["radiogroup", "presentation"]
           }
         ],
         "jsx-a11y/no-noninteractive-tabindex": [
           "error",
           {
             "tags": [],
-            "roles": [
-              "tabpanel"
-            ],
+            "roles": ["tabpanel"],
             "allowExpressionValues": true
           }
         ],
@@ -331,9 +273,7 @@
         "jsx-a11y/scope": "error",
         "jsx-a11y/tabindex-no-positive": "error"
       },
-      "plugins": [
-        "jsx-a11y"
-      ]
+      "plugins": ["jsx-a11y"]
     }
   ]
 }

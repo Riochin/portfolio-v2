@@ -197,8 +197,7 @@ function pickTracks(lists: readonly TopTrack[][]): TopTrack[] {
 function byArtistName(a: TopTrack, b: TopTrack): number {
   const lead = (track: TopTrack) => track.artists.split(",")[0]?.trim() ?? "";
   return (
-    lead(a).localeCompare(lead(b), "ja") ||
-    a.title.localeCompare(b.title, "ja")
+    lead(a).localeCompare(lead(b), "ja") || a.title.localeCompare(b.title, "ja")
   );
 }
 

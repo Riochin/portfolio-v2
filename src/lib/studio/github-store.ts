@@ -53,7 +53,11 @@ export class GitHubStore implements ArticleStore {
   async #request(
     method: "GET" | "PUT",
     path: string,
-    init: { accept?: string; body?: unknown; query?: Record<string, string> } = {},
+    init: {
+      accept?: string;
+      body?: unknown;
+      query?: Record<string, string>;
+    } = {},
   ): Promise<Response> {
     const url = new URL(`${API}/repos/${this.#repo}/contents/${path}`);
     for (const [key, value] of Object.entries(init.query ?? {})) {
@@ -82,7 +86,9 @@ export class GitHubStore implements ArticleStore {
     } catch {
       // 本文が JSON でないときは status だけで十分。
     }
-    return new Error(`GitHub で${what}できませんでした (${response.status}${detail})`);
+    return new Error(
+      `GitHub で${what}できませんでした (${response.status}${detail})`,
+    );
   }
 
   /** ファイル 1 つを取る。無ければ null。 */
@@ -137,7 +143,9 @@ export class GitHubStore implements ArticleStore {
 
     const articles = await Promise.all(
       entries
-        .filter((entry) => entry.type === "file" && entry.name.endsWith(EXTENSION))
+        .filter(
+          (entry) => entry.type === "file" && entry.name.endsWith(EXTENSION),
+        )
         .map(async (entry) => {
           const bytes = await this.#getRaw(entry.path);
           if (bytes === null) throw new Error(`${entry.path} が読めません`);

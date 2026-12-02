@@ -238,7 +238,8 @@ function Editor({
     if (!slugValid) {
       setStatus({
         kind: "error",
-        message: "slug は小文字英数とハイフンだけにしてください (⋯ から直せます)",
+        message:
+          "slug は小文字英数とハイフンだけにしてください (⋯ から直せます)",
       });
       setMenuOpen(true);
       return;
@@ -308,7 +309,8 @@ function Editor({
     } catch (error) {
       setStatus({
         kind: "error",
-        message: error instanceof Error ? error.message : "保存できませんでした",
+        message:
+          error instanceof Error ? error.message : "保存できませんでした",
       });
     }
   }, [doc, sha, slugValid, key, existing, locale, router]);
@@ -346,7 +348,6 @@ function Editor({
     window.location.reload();
   };
 
-
   return (
     <div className="studio-editor fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-background text-foreground">
       <header className="sticky top-0 z-10 flex h-14 items-center justify-between gap-2 bg-background/90 px-2 backdrop-blur-md sm:px-4">
@@ -377,7 +378,11 @@ function Editor({
                 保存中
               </>
             ) : dirty ? (
-              publishing ? "公開" : "保存"
+              publishing ? (
+                "公開"
+              ) : (
+                "保存"
+              )
             ) : (
               <>
                 <Check size={14} />
@@ -456,7 +461,8 @@ function Editor({
                     />
                     {existing && (
                       <span className="mt-1 block text-[11px] leading-snug text-muted-foreground">
-                        変えたいときは git mv で (画像の置き場も一緒に動かすため)
+                        変えたいときは git mv で
+                        (画像の置き場も一緒に動かすため)
                       </span>
                     )}
                   </label>

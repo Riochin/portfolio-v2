@@ -48,7 +48,8 @@ function watch(page: Page, errors: string[]) {
     const source = message.location().url;
     if (source && !isLocal(source)) return;
     // わざと踏んだ 404 は、ブラウザも「読み込めなかった」と console に出す
-    if (source && allowed.get(errors)?.includes(new URL(source).pathname)) return;
+    if (source && allowed.get(errors)?.includes(new URL(source).pathname))
+      return;
     errors.push(`console.error: ${message.text()}`);
   });
   page.on("response", (response) => {

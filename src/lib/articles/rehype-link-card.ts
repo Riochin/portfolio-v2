@@ -59,7 +59,9 @@ function cardElement(card: LinkCard): Element {
       href: card.href,
       "data-card-title": card.title,
       "data-card-site": card.siteName,
-      ...(card.description ? { "data-card-description": card.description } : {}),
+      ...(card.description
+        ? { "data-card-description": card.description }
+        : {}),
       ...(card.image ? { "data-card-image": card.image } : {}),
       ...(card.internal ? { "data-card-internal": "true" } : {}),
     },

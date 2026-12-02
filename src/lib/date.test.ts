@@ -16,7 +16,10 @@ import {
   type Period,
 } from "@/lib/date";
 
-const p = (start: Period["start"], end: Period["end"]): Period => ({ start, end });
+const p = (start: Period["start"], end: Period["end"]): Period => ({
+  start,
+  end,
+});
 
 describe("並べ替え", () => {
   it("継続中は遠い未来として扱う", () => {
@@ -63,7 +66,9 @@ describe("表示", () => {
   });
 
   it("期間は en ダッシュでつなぎ、継続中はロケールの語にする", () => {
-    expect(formatPeriod(p("2024-11", "2025-12"), "ja")).toBe("2024.11 – 2025.12");
+    expect(formatPeriod(p("2024-11", "2025-12"), "ja")).toBe(
+      "2024.11 – 2025.12",
+    );
     expect(formatPeriod(p("2024-11", null), "ja")).toBe("2024.11 – 現在");
     expect(formatPeriod(p("2024-11", null), "en")).toBe("2024.11 – Present");
   });
@@ -107,21 +112,31 @@ describe("日単位の期間 (ハッカソン)", () => {
   });
 
   it("同じ年なら終わりの年を省き、長さを括弧で添える", () => {
-    expect(formatDayPeriod("2026-07-04", "2026-08-23", "ja")).toBe("2026.07.04 – 08.23（約7週間）");
-    expect(formatDayPeriod("2026-07-04", "2026-08-23", "en")).toBe("2026.07.04 – 08.23 (about 7 weeks)");
+    expect(formatDayPeriod("2026-07-04", "2026-08-23", "ja")).toBe(
+      "2026.07.04 – 08.23（約7週間）",
+    );
+    expect(formatDayPeriod("2026-07-04", "2026-08-23", "en")).toBe(
+      "2026.07.04 – 08.23 (about 7 weeks)",
+    );
   });
 
   it("年をまたぐときは終わりにも年を付ける", () => {
-    expect(formatDayPeriod("2024-12-13", "2025-01-18", "ja")).toBe("2024.12.13 – 2025.01.18（約5週間）");
+    expect(formatDayPeriod("2024-12-13", "2025-01-18", "ja")).toBe(
+      "2024.12.13 – 2025.01.18（約5週間）",
+    );
   });
 
   it("開発中 (終わりが null) は長さを出さない", () => {
     expect(formatDayPeriod("2026-05-18", null, "ja")).toBe("2026.05.18 – 現在");
-    expect(formatDayPeriod("2026-05-18", null, "en")).toBe("2026.05.18 – Present");
+    expect(formatDayPeriod("2026-05-18", null, "en")).toBe(
+      "2026.05.18 – Present",
+    );
   });
 
   it("月単位の期間に丸める", () => {
-    expect(toMonthPeriod("2024-12-13", "2025-01-18")).toEqual(p("2024-12", "2025-01"));
+    expect(toMonthPeriod("2024-12-13", "2025-01-18")).toEqual(
+      p("2024-12", "2025-01"),
+    );
     expect(toMonthPeriod("2026-05-18", null)).toEqual(p("2026-05", null));
   });
 });

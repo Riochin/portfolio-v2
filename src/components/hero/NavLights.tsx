@@ -83,10 +83,7 @@ export function NavLights({ animated }: { animated: boolean }) {
     () => new Float32Array(LIGHTS).fill(NAV_LIGHTS.size),
     [],
   );
-  const roles = useMemo(
-    () => Float32Array.from([0, 0, 1]),
-    [],
-  );
+  const roles = useMemo(() => Float32Array.from([0, 0, 1]), []);
   const colors = useMemo(() => {
     const array = new Float32Array(LIGHTS * 3);
     const color = new THREE.Color();
@@ -99,7 +96,11 @@ export function NavLights({ animated }: { animated: boolean }) {
     write(PORT, NAV_LIGHTS.port, NAV_LIGHTS.intensity);
     write(STARBOARD, NAV_LIGHTS.starboard, NAV_LIGHTS.intensity);
     // ストロボは閃光の瞬間だけ出るので、そのぶん強く積んでおく
-    write(STROBE, NAV_LIGHTS.strobe, NAV_LIGHTS.intensity * NAV_LIGHTS.strobeGain);
+    write(
+      STROBE,
+      NAV_LIGHTS.strobe,
+      NAV_LIGHTS.intensity * NAV_LIGHTS.strobeGain,
+    );
     return array;
   }, []);
 
@@ -246,7 +247,10 @@ export function NavLights({ animated }: { animated: boolean }) {
     >
       <planeGeometry args={[1, 1]}>
         <instancedBufferAttribute attach="attributes-aSize" args={[sizes, 1]} />
-        <instancedBufferAttribute attach="attributes-aColor" args={[colors, 3]} />
+        <instancedBufferAttribute
+          attach="attributes-aColor"
+          args={[colors, 3]}
+        />
         <instancedBufferAttribute attach="attributes-aRole" args={[roles, 1]} />
       </planeGeometry>
       <shaderMaterial

@@ -17,7 +17,8 @@ const article: Article = {
   slug: "hello",
   title: "ブログをはじめました！",
   publishedAt: "2026-09-03",
-  markdown: "## 見出し\n\n<br />\n\n[サイト](https://example.com)を**公開**しました。",
+  markdown:
+    "## 見出し\n\n<br />\n\n[サイト](https://example.com)を**公開**しました。",
 };
 
 type Node = Record<string, unknown>;

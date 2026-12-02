@@ -14,10 +14,18 @@ type SimpleIcon = { path: string; title: string };
  */
 export function findSimpleIcon(slug: string): SimpleIcon | undefined {
   const key = `si${slug.charAt(0).toUpperCase()}${slug.slice(1)}`;
-  return (simpleIcons as unknown as Record<string, SimpleIcon | undefined>)[key];
+  return (simpleIcons as unknown as Record<string, SimpleIcon | undefined>)[
+    key
+  ];
 }
 
-export function SkillIcon({ skill, size = 22 }: { skill: Skill; size?: number }) {
+export function SkillIcon({
+  skill,
+  size = 22,
+}: {
+  skill: Skill;
+  size?: number;
+}) {
   const icon = skill.icon ? findSimpleIcon(skill.icon) : undefined;
 
   // AWS などブランド都合でアイコンが配られていない技術は文字にフォールバックする。

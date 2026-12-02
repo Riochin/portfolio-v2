@@ -81,7 +81,10 @@ for (const char of TEXT) {
 }
 
 // インクの実寸で囲む。フォントの em ボックスではなく、この一文の外接矩形にする
-let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+let minX = Infinity,
+  maxX = -Infinity,
+  minY = Infinity,
+  maxY = -Infinity;
 for (const line of strokes) {
   for (const [x, y] of line) {
     if (x < minX) minX = x;

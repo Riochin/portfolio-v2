@@ -35,42 +35,44 @@ export function SocialLinks({
     >
       {/* as const で literal 型に潰れると省略した brandDark が型に出てこないので、
           ここで SocialLink として受け直す。 */}
-      {SOCIAL_LINKS.map(({ key, href, label, brand, brandDark }: SocialLink) => {
-        const Icon = ICONS[key];
-        return (
-          <li key={key}>
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              /* ブランド色は数が増えるので Tailwind の任意値ではなく CSS 変数で渡す。
+      {SOCIAL_LINKS.map(
+        ({ key, href, label, brand, brandDark }: SocialLink) => {
+          const Icon = ICONS[key];
+          return (
+            <li key={key}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                /* ブランド色は数が増えるので Tailwind の任意値ではなく CSS 変数で渡す。
                  クラス名は静的なままにしておかないと Tailwind が拾えない。 */
-              style={
-                {
-                  "--brand": brand,
-                  "--brand-dark": brandDark ?? brand,
-                } as CSSProperties
-              }
-              /* アイコンは 30px。見た目を変えずに当たり判定だけ 44x44 へ
+                style={
+                  {
+                    "--brand": brand,
+                    "--brand-dark": brandDark ?? brand,
+                  } as CSSProperties
+                }
+                /* アイコンは 30px。見た目を変えずに当たり判定だけ 44x44 へ
                  広げる (透明な擬似要素なので矩形も並びも動かない)。
                  gap-6 (24px) から 7px x 2 を引いて 10px 残るので、隣どうしの
                  判定は重ならない。 */
-              className="group relative block text-foreground before:absolute before:-inset-[7px] before:content-['']"
-            >
-              {/* fill を currentColor から差し替えるので、色の変化は svg 側で受ける。
+                className="group relative block text-foreground before:absolute before:-inset-[7px] before:content-['']"
+              >
+                {/* fill を currentColor から差し替えるので、色の変化は svg 側で受ける。
                   ブランド色が url(#...) のときも fill なら同じ書き方で通る。
                   拡大はやめて、待機中に少し落とした濃度をホバーで戻す
                   フェードだけにしてある。fill と opacity が同じ長さで
                   重なるので、色がじわっと差してくるように見える。 */}
-              <Icon
-                size={30}
-                className="opacity-70 transition-[fill,opacity] duration-300 ease-out group-hover:fill-[var(--brand)] group-hover:opacity-100 dark:group-hover:fill-[var(--brand-dark)]"
-              />
-            </a>
-          </li>
-        );
-      })}
+                <Icon
+                  size={30}
+                  className="opacity-70 transition-[fill,opacity] duration-300 ease-out group-hover:fill-[var(--brand)] group-hover:opacity-100 dark:group-hover:fill-[var(--brand-dark)]"
+                />
+              </a>
+            </li>
+          );
+        },
+      )}
     </ul>
   );
 }

@@ -44,7 +44,9 @@ const experience: Experience = {
 const input: LlmsTxtInput = {
   works: [work],
   experiences: [experience],
-  articles: [{ slug: "hello", title: "はじめまして", publishedAt: "2026-09-03" }],
+  articles: [
+    { slug: "hello", title: "はじめまして", publishedAt: "2026-09-03" },
+  ],
   skills: [{ slug: "go", label: "Go", category: "language" }],
 };
 
@@ -89,7 +91,9 @@ describe("buildLlmsTxt", () => {
         {
           ...work,
           tagline: { ja: "説明", en: "Wow!" },
-          awards: [{ ...work.awards![0], prize: { ja: "賞", en: "Acme Award" } }],
+          awards: [
+            { ...work.awards![0], prize: { ja: "賞", en: "Acme Award" } },
+          ],
         },
       ],
     });
@@ -109,7 +113,9 @@ describe("buildLlmsTxt", () => {
   });
 
   it("記事が無ければ節ごと出さない", () => {
-    expect(buildLlmsTxt({ ...input, articles: [] })).not.toContain("## Blog posts");
+    expect(buildLlmsTxt({ ...input, articles: [] })).not.toContain(
+      "## Blog posts",
+    );
   });
 
   it("連絡先と SNS は Optional に置く", () => {
@@ -144,7 +150,9 @@ describe("実データでの /llms.txt", () => {
     const items = text.split("\n").filter((l) => l.startsWith("- ["));
     expect(items.length).toBeGreaterThan(0);
     for (const item of items) {
-      expect(item).toMatch(/^- \[(?:\\.|[^\]\\])+\]\((?:https:\/\/|mailto:)[^)\s]+\)(?:: .+)?$/);
+      expect(item).toMatch(
+        /^- \[(?:\\.|[^\]\\])+\]\((?:https:\/\/|mailto:)[^)\s]+\)(?:: .+)?$/,
+      );
     }
   });
 });

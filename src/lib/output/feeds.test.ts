@@ -73,7 +73,9 @@ describe("Zenn", () => {
       title: "レポ：mixi2のインターンに参加しました！",
       url: "https://zenn.dev/riochin/articles/mixi2-intern-2026",
       publishedAt: "2026-10-15T02:09:26.000Z",
-      thumbnail: expect.stringMatching(/^https:\/\/res\.cloudinary\.com\/zenn\//),
+      thumbnail: expect.stringMatching(
+        /^https:\/\/res\.cloudinary\.com\/zenn\//,
+      ),
     });
   });
 
@@ -104,9 +106,15 @@ describe("SpeakerDeck", () => {
         "2026-09-25",
       ],
       // 取れなければ <published> のまま
-      ["乗り越えるゲーム、Getting Over It with Bennet Foddyについて。", "2026-09-10T07:17:34-04:00"],
+      [
+        "乗り越えるゲーム、Getting Over It with Bennet Foddyについて。",
+        "2026-09-10T07:17:34-04:00",
+      ],
       // 2 ページ目は entry が 1 件だけ (配列にならない)
-      ["初対面からでも、心理的安全性の高いチームを作ろう", "2026-08-26T07:39:14-04:00"],
+      [
+        "初対面からでも、心理的安全性の高いチームを作ろう",
+        "2026-08-26T07:39:14-04:00",
+      ],
     ]);
     expect(items[0]).toMatchObject({
       source: "speakerdeck",

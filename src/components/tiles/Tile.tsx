@@ -1,6 +1,10 @@
 "use client";
 
-import { ViewTransition, type ReactNode, type ViewTransitionClass } from "react";
+import {
+  ViewTransition,
+  type ReactNode,
+  type ViewTransitionClass,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";

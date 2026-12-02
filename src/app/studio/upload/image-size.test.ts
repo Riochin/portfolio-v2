@@ -21,7 +21,11 @@ describe("image-size", () => {
     ["pixel.gif", "gif"],
     ["pixel.avif", "avif"],
   ])("%s を %s として 3x2 で読む", (file, type) => {
-    expect(imageSize(fixture(file))).toMatchObject({ width: 3, height: 2, type });
+    expect(imageSize(fixture(file))).toMatchObject({
+      width: 3,
+      height: 2,
+      type,
+    });
   });
 
   it("画像でないものは投げる", () => {

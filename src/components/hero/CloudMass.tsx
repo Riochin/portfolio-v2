@@ -79,8 +79,7 @@ function buildLobes(mass: CloudMass, rand: () => number): Lobe[] {
       const k = steps === 1 ? 0 : s / (steps - 1);
       const y = -1 + (top + 1) * k;
       // 入道雲は頭が湧き上がって太る。crown はその膨らみ
-      const swell =
-        1 + mass.crown * Math.exp(-Math.pow((k - 0.82) / 0.24, 2));
+      const swell = 1 + mass.crown * Math.exp(-Math.pow((k - 0.82) / 0.24, 2));
       lobes.push({
         center: new THREE.Vector3(
           foot + mass.lean * (y + 1) + (rand() - 0.5) * 0.35 * mass.girth,

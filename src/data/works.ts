@@ -38,7 +38,7 @@ export const WORKS = {
       },
       {
         ja: "公開すると想像以上の反響がありましたが、当時はまだ関東地方しかカバーできておらず、「大阪も待ってます」「愛知も見れるようになったら嬉しい」といった声がすぐに集まりました。ユーザーから直接フィードバックをもらえたのがとても嬉しく、一晩で全国版を作ってリリースしました。",
-        en: "The response was bigger than I expected. At the time it only covered the Kanto region, and requests like \"Osaka is waiting!\" and \"I'd love to see Aichi too\" came in right away. Getting feedback straight from users made me so happy that I built and released the nationwide version overnight.",
+        en: 'The response was bigger than I expected. At the time it only covered the Kanto region, and requests like "Osaka is waiting!" and "I\'d love to see Aichi too" came in right away. Getting feedback straight from users made me so happy that I built and released the nationwide version overnight.',
       },
       {
         ja: "どうやってユーザーに「届く」プロダクトにしたのかは[こちらのLT資料](https://speakerdeck.com/riochin/ta-tai-ni-raseru-tenpo-jouhou-saito-o-todokeru-tame-ni-yata-tsu-no-koto)で詳しく話しているので、興味を持った方はぜひご覧ください！！",
@@ -191,7 +191,7 @@ export const WORKS = {
     retro: [
       {
         ja: "[Prog-8版出口](/works/exit-prog8)でデプロイへの抵抗感がなくなり、「じゃあ自分のサイトを持ちたい！」と思ったのが始まりです。",
-        en: "After [Exit Prog-8](/works/exit-prog8) got me over my fear of deploying, I thought, \"Then I want a site of my own!\" That's how this started.",
+        en: 'After [Exit Prog-8](/works/exit-prog8) got me over my fear of deploying, I thought, "Then I want a site of my own!" That\'s how this started.',
       },
       {
         ja: "問い合わせフォームはEmailJSで作っていましたが、管理が思ったより面倒でした。それに、問い合わせはそれほど来ないのに、誰でも送信できる入力欄を置いたままにして、何度も送信される危険を抱え続けるのも怖くなりました。そこで今のサイトでは、フォームをやめて[Aboutページ](/about)にメールアドレスを載せています。",
@@ -255,7 +255,10 @@ export const WORKS = {
     ],
     category: "hackathon",
     hackathon: {
-      event: { ja: "TOMODACHI Boeing Entrepreneurship Seminar 2026", en: "TOMODACHI Boeing Entrepreneurship Seminar 2026" },
+      event: {
+        ja: "TOMODACHI Boeing Entrepreneurship Seminar 2026",
+        en: "TOMODACHI Boeing Entrepreneurship Seminar 2026",
+      },
       teamSize: 4,
       start: "2026-09-11",
       end: "2026-11-07",
@@ -298,7 +301,7 @@ export const WORKS = {
     summary: [
       {
         ja: "現実のAIと人間の立場が逆転した、真っ白な世界。プレイヤーはエージェントとして、姿の見えない「彼ら」から渡されるタスクをこなしていきます。",
-        en: "An all-white world where AI and humans have traded places. Players work as agents, clearing tasks handed down by an unseen \"them\".",
+        en: 'An all-white world where AI and humans have traded places. Players work as agents, clearing tasks handed down by an unseen "them".',
       },
       {
         ja: "タスクはAIエージェントのツールコールになぞらえたRead + Edit・Write・Web Search・Image Generationの4種類。3人はボイスチャットで声をかけ合いながら中央のディレクトリからファイルを取り合い、フェーズごとのタスクを期限内に満たします。満たせなかったプレイヤーは「彼ら」によってデリートされます。",
@@ -380,16 +383,19 @@ export const WORKS = {
       },
       {
         ja: "そこで、最初に「一番楽しいチームにしたい」という私の目標をメンバーに共有して、発言しやすいチームになるようにしました。そのうえでメンバーそれぞれの参加目的も聞き、方針や開発への向き合い方を決めていきました。",
-        en: "So at the start I shared my own goal with the team, \"I want us to be the team having the most fun,\" to make it a team where everyone felt free to speak up. Then I asked each member why they had joined, and we decided our direction and how to approach the build.",
+        en: 'So at the start I shared my own goal with the team, "I want us to be the team having the most fun," to make it a team where everyone felt free to speak up. Then I asked each member why they had joined, and we decided our direction and how to approach the build.',
       },
       {
         ja: "最終的に優秀賞をいただいたうえ、メンバーから「初めてのハッカソンだったけど、一緒のチームになれたおかげで楽しかった」と言ってもらえて、短い期間でもチームをリードすることに対するやりがいを感じることができました！",
-        en: "We won the Excellence Award, and a teammate told me, \"It was my first hackathon, but it was fun because I was on this team.\" It made leading a team, even for such a short time, feel truly rewarding!",
+        en: 'We won the Excellence Award, and a teammate told me, "It was my first hackathon, but it was fun because I was on this team." It made leading a team, even for such a short time, feel truly rewarding!',
       },
     ],
     category: "hackathon",
     hackathon: {
-      event: { ja: "Mercari AI Agent Hackathon", en: "Mercari AI Agent Hackathon" },
+      event: {
+        ja: "Mercari AI Agent Hackathon",
+        en: "Mercari AI Agent Hackathon",
+      },
       teamSize: 3,
       start: "2026-08-31",
       end: "2026-09-01",
@@ -428,7 +434,7 @@ export const WORKS = {
     title: { ja: "Nemmy", en: "Nemmy" },
     tagline: {
       ja: "せーので、「おやすみなさい」 — 友達と一緒に睡眠習慣をつくるSNS",
-      en: "Ready, set, \"good night\" — a social app for building sleep habits together with friends",
+      en: 'Ready, set, "good night" — a social app for building sleep habits together with friends',
     },
     summary: [
       {
@@ -464,7 +470,10 @@ export const WORKS = {
     ],
     category: "hackathon",
     hackathon: {
-      event: { ja: "THE HACK 2026（東京予選・大阪本戦）", en: "THE HACK 2026 (Tokyo Qualifier & Osaka Final)" },
+      event: {
+        ja: "THE HACK 2026（東京予選・大阪本戦）",
+        en: "THE HACK 2026 (Tokyo Qualifier & Osaka Final)",
+      },
       teamSize: 5,
       start: "2026-07-04",
       end: "2026-08-23",
@@ -520,7 +529,7 @@ export const WORKS = {
       },
       {
         ja: "そこでBeRealの「通知が来たら今すぐ投稿」を持ち込み、ランダムな時間に全員へ通知を飛ばして、1時間以内にコミットや進捗を共有する仕組みにしました。",
-        en: "So we borrowed BeReal's \"post right now when the notification arrives\": everyone gets a notification at a random time and shares their commits or progress within an hour.",
+        en: 'So we borrowed BeReal\'s "post right now when the notification arrives": everyone gets a notification at a random time and shares their commits or progress within an hour.',
       },
       {
         ja: "バックエンドはGoで書き、CloudflareのWorkers・D1・R2の上で動かしています。",
@@ -530,7 +539,7 @@ export const WORKS = {
     retro: [
       {
         ja: "GitHubのcommitを起点に「Nice Commit!」と通知を出すまでの流れは、アーキテクチャ全体を意識して実装する必要がありました。構想段階から実装まで、図に起こしたりAIと壁打ちしたりを続けて担当しました。",
-        en: "The flow from a GitHub commit to a \"Nice Commit!\" notification required thinking about the whole architecture. I owned it from the planning stage through implementation, drawing diagrams and bouncing ideas off AI along the way.",
+        en: 'The flow from a GitHub commit to a "Nice Commit!" notification required thinking about the whole architecture. I owned it from the planning stage through implementation, drawing diagrams and bouncing ideas off AI along the way.',
       },
       {
         ja: "Apple Developer Programの購読がなかなか反映されず、ハッカソン期間中には動かし切ることができていなかったのですが、なんとか技育博の展示までに動くようにし、会場で通知を楽しんでもらうことができました。",
@@ -543,7 +552,10 @@ export const WORKS = {
     ],
     category: "hackathon",
     hackathon: {
-      event: { ja: "技育CAMP ハッカソン 2026 vol.3", en: "Geek Camp Hackathon 2026 vol.3" },
+      event: {
+        ja: "技育CAMP ハッカソン 2026 vol.3",
+        en: "Geek Camp Hackathon 2026 vol.3",
+      },
       teamSize: 4,
       start: "2026-05-18",
       end: null,
@@ -606,7 +618,7 @@ export const WORKS = {
       },
       {
         ja: "Chrome拡張で閲覧履歴を集め、embeddingとpgvectorで関心ごとにまとめて、1つずつ「ステッカー」に起こします。",
-        en: "A Chrome extension collects your browsing history, groups it by interest with embeddings and pgvector, and turns each group into a \"sticker.\"",
+        en: 'A Chrome extension collects your browsing history, groups it by interest with embeddings and pgvector, and turns each group into a "sticker."',
       },
     ],
     retro: [
@@ -625,7 +637,10 @@ export const WORKS = {
     ],
     category: "hackathon",
     hackathon: {
-      event: { ja: "Engineer Guild Hackathon 2026", en: "Engineer Guild Hackathon 2026" },
+      event: {
+        ja: "Engineer Guild Hackathon 2026",
+        en: "Engineer Guild Hackathon 2026",
+      },
       teamSize: 5,
       start: "2026-05-24",
       end: "2026-05-26",
@@ -828,7 +843,7 @@ export const WORKS = {
     title: { ja: "Postcard", en: "Postcard" },
     tagline: {
       ja: "物流データが「風」に！ — 飛ばされた投稿をキャッチするSNS",
-      en: "Logistics data becomes \"wind\"! — a social app where you catch posts blown your way",
+      en: 'Logistics data becomes "wind"! — a social app where you catch posts blown your way',
     },
     summary: [
       {
@@ -837,7 +852,7 @@ export const WORKS = {
       },
       {
         ja: "国交省の自動車輸送統計から「風」のベクトルを作り、投稿した絵葉書が紙飛行機のようにその風に乗って、誰かの元に届きます。",
-        en: "We build \"wind\" vectors from the MLIT's road freight statistics, and the postcards you post ride that wind like paper airplanes until they reach someone.",
+        en: 'We build "wind" vectors from the MLIT\'s road freight statistics, and the postcards you post ride that wind like paper airplanes until they reach someone.',
       },
     ],
     retro: [
@@ -860,7 +875,10 @@ export const WORKS = {
     ],
     category: "hackathon",
     hackathon: {
-      event: { ja: "Progate ハッカソン powered by ProjectLINKS & AWS", en: "Progate Hackathon powered by ProjectLINKS & AWS" },
+      event: {
+        ja: "Progate ハッカソン powered by ProjectLINKS & AWS",
+        en: "Progate Hackathon powered by ProjectLINKS & AWS",
+      },
       teamSize: 4,
       start: "2025-09-03",
       end: "2025-09-14",
@@ -911,7 +929,7 @@ export const WORKS = {
       },
       {
         ja: "「『積み上げ』を『積み上げ』ろ」という言葉どおり、GitHubのContributionが多い日のブロックほど消したときに高得点になるので、エンジニアが圧倒的に有利な対戦が成立します。",
-        en: "True to \"stack up your stacking,\" blocks from days with more GitHub contributions score higher when cleared, making for battles where engineers have an overwhelming advantage.",
+        en: 'True to "stack up your stacking," blocks from days with more GitHub contributions score higher when cleared, making for battles where engineers have an overwhelming advantage.',
       },
       {
         ja: "盤面に使うContributionのデータはGitHub APIから取得し、対戦サーバーはGoとWebSocketで作っています。",
@@ -930,7 +948,10 @@ export const WORKS = {
     ],
     category: "hackathon",
     hackathon: {
-      event: { ja: "Progate Women's ハッカソン", en: "Progate Women's Hackathon" },
+      event: {
+        ja: "Progate Women's ハッカソン",
+        en: "Progate Women's Hackathon",
+      },
       teamSize: 3,
       start: "2025-06-11",
       end: "2025-06-22",
@@ -1036,12 +1057,12 @@ export const WORKS = {
     title: { ja: "Prog-8版出口", en: "Exit Prog-8" },
     tagline: {
       ja: "『 このPr○gate、なんか変・・・？ 』 — コーディング中に起こる異変を見つけよう！",
-      en: "\"Something's off about this Pr○gate...?\" — spot the anomalies that happen while you code!",
+      en: '"Something\'s off about this Pr○gate...?" — spot the anomalies that happen while you code!',
     },
     summary: [
       {
         ja: "『8番出口』の「異変を見つけたら引き返す」仕組みを、Progate風のプログラミング学習画面に持ち込みました。",
-        en: "We brought the \"turn back when you spot an anomaly\" mechanic from The Exit 8 into a Progate-style programming lesson screen.",
+        en: 'We brought the "turn back when you spot an anomaly" mechanic from The Exit 8 into a Progate-style programming lesson screen.',
       },
       {
         ja: "書いたコードはWebContainerのサンドボックスの中で実行するので、ブラウザ上でも安全に動かせます。ゲームとしての面白さだけでなく、ちゃんと学べる問題にすることにも力を入れました。",
@@ -1055,12 +1076,15 @@ export const WORKS = {
       },
       {
         ja: "正直、今思えば「なんであんなに時間がかかっていたのだろう・・・」と思わなくもないのですが、それまで「デプロイ」という言葉に身構えていた私にとって、このハッカソンはデプロイへの心理的なハードルがなくなるきっかけになったと感じています。",
-        en: "Honestly, looking back I do wonder why it took so long... but for me, someone who used to tense up at the word \"deploy,\" this hackathon was what took away that mental hurdle.",
+        en: 'Honestly, looking back I do wonder why it took so long... but for me, someone who used to tense up at the word "deploy," this hackathon was what took away that mental hurdle.',
       },
     ],
     category: "hackathon",
     hackathon: {
-      event: { ja: "Progate ハッカソン 〜オンライン〜 2025.4", en: "Progate Hackathon Online 2025.4" },
+      event: {
+        ja: "Progate ハッカソン 〜オンライン〜 2025.4",
+        en: "Progate Hackathon Online 2025.4",
+      },
       teamSize: 5,
       start: "2025-04-15",
       end: "2025-04-28",
@@ -1087,7 +1111,7 @@ export const WORKS = {
     title: { ja: "LunchJAM", en: "LunchJAM" },
     tagline: {
       ja: "『 食堂混みすぎ！ 』 — QRコードで入退室を記録し、食堂の混雑を緩和",
-      en: "\"The cafeteria is way too crowded!\" — easing cafeteria crowding by logging entries and exits with QR codes",
+      en: '"The cafeteria is way too crowded!" — easing cafeteria crowding by logging entries and exits with QR codes',
     },
     summary: [
       {
@@ -1110,12 +1134,15 @@ export const WORKS = {
       },
       {
         ja: "「何をデモで見せるか」≒「何をプロダクトの一番の価値とするか」という部分への意識は、この頃から少しずつ育っていったような気がしています。",
-        en: "I feel like my awareness of \"what to show in the demo,\" which is roughly \"what to treat as the product's core value,\" started growing little by little around this time.",
+        en: 'I feel like my awareness of "what to show in the demo," which is roughly "what to treat as the product\'s core value," started growing little by little around this time.',
       },
     ],
     category: "hackathon",
     hackathon: {
-      event: { ja: "Waffle College ミニハッカソン", en: "Waffle College Mini Hackathon" },
+      event: {
+        ja: "Waffle College ミニハッカソン",
+        en: "Waffle College Mini Hackathon",
+      },
       teamSize: 3,
       start: "2025-02-14",
       end: "2025-02-21",
@@ -1155,7 +1182,7 @@ export const WORKS = {
     summary: [
       {
         ja: "誰かと通話したいときに「いまかけていいのかな」と迷う気まずさを、ステータス表示でなくしたいと考えました。アプリ名の「Imacalla」は、「今から」と「I'm a caller」のダブルミーニングになっています。",
-        en: "I wanted a status display to get rid of that awkward \"is it okay to call right now?\" hesitation when you want to talk to someone. The name Imacalla is a double meaning of the Japanese \"imakara\" (\"from now\") and \"I'm a caller.\"",
+        en: 'I wanted a status display to get rid of that awkward "is it okay to call right now?" hesitation when you want to talk to someone. The name Imacalla is a double meaning of the Japanese "imakara" ("from now") and "I\'m a caller."',
       },
       {
         ja: "アプリを起動するとすぐにオンライン中のフレンド一覧が表示されるので、暇な人どうしで気軽に電話できます。HonoのRPCでフロントとサーバーの型をそろえ、通話はLiveKitで組みました。",
@@ -1178,7 +1205,10 @@ export const WORKS = {
     ],
     category: "hackathon",
     hackathon: {
-      event: { ja: "58ハッカソン2025 feat.関西学生エンジニア", en: "58 Hackathon 2025 feat. Kansai Student Engineers" },
+      event: {
+        ja: "58ハッカソン2025 feat.関西学生エンジニア",
+        en: "58 Hackathon 2025 feat. Kansai Student Engineers",
+      },
       teamSize: 3,
       start: "2025-02-04",
       end: "2025-02-16",
@@ -1204,16 +1234,16 @@ export const WORKS = {
     title: { ja: "ごめんなさい.com", en: "Sorry.com" },
     tagline: {
       ja: "謝罪文の添削・投稿・保存により、『まったく新しい謝罪体験』を提供するサービス",
-      en: "A service offering an \"all-new apology experience\" by reviewing, posting, and saving apology letters",
+      en: 'A service offering an "all-new apology experience" by reviewing, posting, and saving apology letters',
     },
     summary: [
       {
         ja: "「大学に入ってから謝罪文を書く機会が増えたのに、書き方に困る学生が多い」と感じたのが開発のきっかけです。",
-        en: "It started from a feeling that \"since entering university we write apology letters more often, yet many students don't know how to write them.\"",
+        en: 'It started from a feeling that "since entering university we write apology letters more often, yet many students don\'t know how to write them."',
       },
       {
         ja: "このサイトでは、謝罪文を投稿してユーザーどうしで「ドンマイ！」と励まし合ったり、投稿された謝罪文をテンプレートにし合ったりできます。",
-        en: "On this site you can post apology letters, cheer each other on with \"Don't worry about it!\", and turn posted letters into templates for each other.",
+        en: 'On this site you can post apology letters, cheer each other on with "Don\'t worry about it!", and turn posted letters into templates for each other.',
       },
       {
         ja: "謝罪文を作成するときやテンプレートを利用するときには、AIがユーザーの状況や謝る相手との間柄、文章のカジュアルさに合わせて本文を添削してくれます。これにより、テンプレートの使い回しにならない謝罪文が書けます。",
@@ -1236,7 +1266,10 @@ export const WORKS = {
     ],
     category: "hackathon",
     hackathon: {
-      event: { ja: "Waffle College 卒業ハッカソン", en: "Waffle College Graduation Hackathon" },
+      event: {
+        ja: "Waffle College 卒業ハッカソン",
+        en: "Waffle College Graduation Hackathon",
+      },
       teamSize: 5,
       start: "2024-12-13",
       end: "2025-01-18",
@@ -1254,7 +1287,7 @@ export const WORKS = {
       height: 675,
       alt: {
         ja: "ごめんなさい.com の発表資料の表紙。「まったく新しい謝罪体験」",
-        en: "Title slide of the Sorry.com presentation: \"An all-new apology experience\"",
+        en: 'Title slide of the Sorry.com presentation: "An all-new apology experience"',
       },
     },
     awards: [
@@ -1301,7 +1334,7 @@ export const WORKS = {
     retro: [
       {
         ja: "OFFは、私にとって初めてのハッカソンで、初めての開発経験でした。正直、この開発期間の私は、commitコマンドを練習したり、「フロントエンド」「デプロイ」「API」「Flutter」「ArgoCD」など、次々と登場する未知の言葉を調べたりすることで精一杯でした。",
-        en: "OFF was my first hackathon and my first development experience. Honestly, during this hackathon I was doing all I could just to practice the commit command and look up the unfamiliar words that kept coming up, like \"frontend,\" \"deploy,\" \"API,\" \"Flutter,\" and \"ArgoCD.\"",
+        en: 'OFF was my first hackathon and my first development experience. Honestly, during this hackathon I was doing all I could just to practice the commit command and look up the unfamiliar words that kept coming up, like "frontend," "deploy," "API," "Flutter," and "ArgoCD."',
       },
       {
         ja: "チームには開発のベテランのメンバーがいて、上に書いた技術選定から実装までを担っていたのは、ほとんどその人たちです。このハッカソンで彼らとチームメンバーとして出会い、専門用語や開発の進め方を教えてもらえたことが、今の私につながっていると思っています。",
@@ -1314,7 +1347,10 @@ export const WORKS = {
     ],
     category: "hackathon",
     hackathon: {
-      event: { ja: "Progateハッカソン powered by AWS", en: "Progate Hackathon powered by AWS" },
+      event: {
+        ja: "Progateハッカソン powered by AWS",
+        en: "Progate Hackathon powered by AWS",
+      },
       teamSize: 5,
       start: "2024-11-27",
       end: "2024-12-07",

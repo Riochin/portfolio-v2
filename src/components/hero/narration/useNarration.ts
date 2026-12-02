@@ -241,8 +241,7 @@ export function useNarration(mode: "light" | "dark") {
       setUtterance(current);
 
       const ms =
-        opts.ms ??
-        READ_BASE_MS + [...text].length * READ_PER_CHAR_MS[locale];
+        opts.ms ?? READ_BASE_MS + [...text].length * READ_PER_CHAR_MS[locale];
       hideTimer = setTimeout(() => {
         hideTimer = setTimeout(() => {
           hideTimer = null;
@@ -407,7 +406,9 @@ export function useNarration(mode: "light" | "dark") {
     const quiet: Line[] = [
       ...QUIET_TALK[mode],
       ...QUIET_TALK.both,
-      ...(clockLine(new Date().getHours()) ? [clockLine(new Date().getHours())!] : []),
+      ...(clockLine(new Date().getHours())
+        ? [clockLine(new Date().getHours())!]
+        : []),
     ];
     const drawQuiet = bag(quiet.length);
     let quietGap = QUIET_FIRST_MS;
@@ -418,7 +419,10 @@ export function useNarration(mode: "light" | "dark") {
       const now = Date.now();
       const elapsed = elapsedNow();
 
-      while (nextSlot < SCRIPT.length && elapsed >= SCRIPT[nextSlot].at * 1000) {
+      while (
+        nextSlot < SCRIPT.length &&
+        elapsed >= SCRIPT[nextSlot].at * 1000
+      ) {
         const slot = SCRIPT[nextSlot++];
         // 黙らせてある間もスロットは進める。戻したときに昔の行から
         // 喋り直すと、居なかった時間まで巻き戻ることになる
@@ -451,7 +455,11 @@ export function useNarration(mode: "light" | "dark") {
       )
         nextMilestone++;
 
-      if (current === null && pending.length === 0 && now - silentSince >= quietGap) {
+      if (
+        current === null &&
+        pending.length === 0 &&
+        now - silentSince >= quietGap
+      ) {
         if (say(t(quiet[drawQuiet()]))) {
           quietGap = Math.min(quietGap + QUIET_STEP_MS, QUIET_MAX_MS);
         }

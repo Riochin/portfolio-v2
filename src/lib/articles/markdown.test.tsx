@@ -98,11 +98,15 @@ describe("画像", () => {
     const html = await render("![水面](/water-normals.webp)");
     // React 19 が img の手前に preload の link を足すので、img だけを見る
     expect(html).not.toContain("<p>");
-    expect(html).toContain('<img src="/water-normals.webp" alt="水面" width="512" height="512"/>');
+    expect(html).toContain(
+      '<img src="/water-normals.webp" alt="水面" width="512" height="512"/>',
+    );
   });
 
   it("studio が書く生の img も data-scale と title を持ったまま届く", async () => {
-    await render('<img src="/water-normals.webp" alt="" title="キャプション" data-scale="0.5" />');
+    await render(
+      '<img src="/water-normals.webp" alt="" title="キャプション" data-scale="0.5" />',
+    );
     const img = received.find((r) => r.tag === "img");
     expect(img?.props).toMatchObject({
       src: "/water-normals.webp",
@@ -137,7 +141,9 @@ describe("リンクカード", () => {
   });
 
   it("<url> と [url](url) も同じくカードになる", async () => {
-    await render("<https://example.com/page>\n\n[https://example.com/page](https://example.com/page)");
+    await render(
+      "<https://example.com/page>\n\n[https://example.com/page](https://example.com/page)",
+    );
     const cards = received.filter((r) => r.props["data-card-title"]);
     expect(cards).toHaveLength(2);
     // 同じ URL は 1 回しか取りに行かない
@@ -175,7 +181,9 @@ describe("リンクカード", () => {
 describe("コードブロック (shiki)", () => {
   it("ライトとダークの色が CSS 変数で両方載る (globals.css が読む)", async () => {
     const html = await render("```ts\nconst a = 1;\n```");
-    expect(html).toMatch(/^<pre class="shiki shiki-themes rose-pine-dawn dracula"/);
+    expect(html).toMatch(
+      /^<pre class="shiki shiki-themes rose-pine-dawn dracula"/,
+    );
     expect(html).toContain("--shiki-light:");
     expect(html).toContain("--shiki-dark:");
     expect(html).toContain("--shiki-light-bg:");
@@ -199,7 +207,9 @@ describe("コードブロック (shiki)", () => {
   });
 
   it("出力の形をまるごと固定する", async () => {
-    const html = await render("```tsx\nexport const A = () => <div>{1}</div>;\n```");
+    const html = await render(
+      "```tsx\nexport const A = () => <div>{1}</div>;\n```",
+    );
     await expect(html).toMatchFileSnapshot("__snapshots__/code-block.html");
   });
 });

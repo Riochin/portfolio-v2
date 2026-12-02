@@ -3,7 +3,8 @@ import { XMLParser } from "fast-xml-parser";
 
 import { buildRss, toRfc822 } from "./rss";
 
-const parse = (xml: string) => new XMLParser({ ignoreAttributes: false }).parse(xml);
+const parse = (xml: string) =>
+  new XMLParser({ ignoreAttributes: false }).parse(xml);
 
 describe("buildRss", () => {
   it("記事を新しい順のまま item にし、リンクは ja の記事ページを指す", () => {

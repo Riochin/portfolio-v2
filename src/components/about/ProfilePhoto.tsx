@@ -15,7 +15,6 @@ import { PROFILE_PHOTO_TRANSITION_NAME } from "./profilePhotoTransition";
 /** 拡大したときの一辺。ビューポートからはみ出さない範囲で、顔が見える大きさ。 */
 const EXPANDED_SIZE = "min(80vw, 80vh, 30rem)";
 
-
 /**
  * プロフィール写真。押すと画面中央で拡大する。
  *
@@ -95,7 +94,11 @@ export function ProfilePhoto({
             いると、スナップショットは抜かれる前の四角い絵になり、モーフの
             あいだだけ写真が角張って見える。 */}
         {!open && (
-          <ViewTransition name={PROFILE_PHOTO_TRANSITION_NAME} share="morph" default="none">
+          <ViewTransition
+            name={PROFILE_PHOTO_TRANSITION_NAME}
+            share="morph"
+            default="none"
+          >
             <div className="photo-frame h-full w-full overflow-hidden rounded-full">
               <Image
                 src={photo.src}
@@ -128,7 +131,11 @@ export function ProfilePhoto({
           onClick={close}
           className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 p-6 backdrop-blur-sm"
         >
-          <ViewTransition name={PROFILE_PHOTO_TRANSITION_NAME} share="morph" default="none">
+          <ViewTransition
+            name={PROFILE_PHOTO_TRANSITION_NAME}
+            share="morph"
+            default="none"
+          >
             <div
               style={{ width: EXPANDED_SIZE, height: EXPANDED_SIZE }}
               className="photo-frame overflow-hidden rounded-full"
