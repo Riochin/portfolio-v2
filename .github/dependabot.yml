@@ -19,9 +19,9 @@ updates:
 
     # バラバラに上がると壊れる組があるので、まとめる。
     groups:
-      # next と eslint-config-next は同じバージョンにピン留めしてある。
+      # next と @next/* は同じバージョンで揃える。
       next:
-        patterns: ["next", "eslint-config-next", "@next/*"]
+        patterns: ["next", "@next/*"]
       # react と react-dom もピン留め。型定義も一緒に動かす。
       react:
         patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
