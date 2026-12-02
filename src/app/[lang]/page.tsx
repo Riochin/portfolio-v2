@@ -86,29 +86,29 @@ export default async function Home() {
           data-hero-stage
           className="relative h-[var(--hero-lh,100lvh)] overflow-hidden"
         >
-        <div className="relative flex h-[var(--hero-h,100svh)] flex-col items-center justify-center px-6 short:pb-30 max-md:short:pt-[3.875rem]">
-        <HeroSection
-          labels={{
-            // 挨拶文だけは日本語ロケールでも en を出すので、t() を通さない。
-            // ここは意味を運ぶ前に絵の一部で、仮名と漢字は字面の濃さがまちまちな
-            // ぶん水平線の上で「文章」として立ってしまうが、ラテン字なら字の高さが
-            // 揃って白い帯のまま馴染む。一言の挨拶なので、日本語で来た人も
-            // 読み落とすことはない。
-            //
-            // t() を外したぶん、文書の lang (ja) と中身がずれる。日本語の音で
-            // 英文を読み上げられないよう、HeroSection の h1 に lang="en" を
-            // 立ててある ── ここを t() に戻すときは、あちらも対で外すこと。
-            welcome: DICT.hero.welcome.en,
-            closer: t(DICT.hero.closer),
-            expand: t(DICT.aria.expandHero),
-            close: t(DICT.aria.closeFullscreen),
-          }}
-        />
+          <div className="relative flex h-[var(--hero-h,100svh)] flex-col items-center justify-center px-6 short:pb-30 max-md:short:pt-[3.875rem]">
+            <HeroSection
+              labels={{
+                // 挨拶文だけは日本語ロケールでも en を出すので、t() を通さない。
+                // ここは意味を運ぶ前に絵の一部で、仮名と漢字は字面の濃さがまちまちな
+                // ぶん水平線の上で「文章」として立ってしまうが、ラテン字なら字の高さが
+                // 揃って白い帯のまま馴染む。一言の挨拶なので、日本語で来た人も
+                // 読み落とすことはない。
+                //
+                // t() を外したぶん、文書の lang (ja) と中身がずれる。日本語の音で
+                // 英文を読み上げられないよう、HeroSection の h1 に lang="en" を
+                // 立ててある ── ここを t() に戻すときは、あちらも対で外すこと。
+                welcome: DICT.hero.welcome.en,
+                closer: t(DICT.hero.closer),
+                expand: t(DICT.aria.expandHero),
+                close: t(DICT.aria.closeFullscreen),
+              }}
+            />
 
-          <div className="absolute bottom-16 left-1/2 -translate-x-1/2 md:bottom-12 short:bottom-10">
-            <ThemeToggle ariaLabel={t(DICT.aria.themeToggle)} />
+            <div className="absolute bottom-16 left-1/2 -translate-x-1/2 md:bottom-12 short:bottom-10">
+              <ThemeToggle ariaLabel={t(DICT.aria.themeToggle)} />
+            </div>
           </div>
-        </div>
         </section>
 
         {/* 海の下は「誰が」「どう来たか」「何を作ったか」「何を話し、書いたか」の順。
@@ -166,9 +166,7 @@ export default async function Home() {
               見出しは中身の名前の「経歴」(ページ名の Experience ではなく、
               「主な作品」などと同じ決まり)。 */}
           <section className="mt-16">
-            <h2 className="text-lg font-bold">
-              {t(DICT.experience.heading)}
-            </h2>
+            <h2 className="text-lg font-bold">{t(DICT.experience.heading)}</h2>
             <ol className="mt-6 space-y-2 text-sm">
               {ABOUT.journey.map((step) => {
                 const external =

@@ -1,0 +1,3 @@
+# oxfmt で全体を整形したコミット。中身は変えていないので blame からは飛ばす。
+# 手元で効かせるには: git config blame.ignoreRevsFile .git-blame-ignore-revs
+d0e9a76ccc7bed6201a06d02025bcadbf4075fa1

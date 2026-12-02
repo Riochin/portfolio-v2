@@ -77,7 +77,10 @@ export async function POST(request: Request) {
   try {
     const written = await store.write(
       slug,
-      serializeArticleFile({ title: title.trim(), publishedAt, draft }, markdown),
+      serializeArticleFile(
+        { title: title.trim(), publishedAt, draft },
+        markdown,
+      ),
       expect,
       `${sha === null ? "記事を書く" : "記事を直す"}: ${title.trim()}`,
     );
@@ -94,7 +97,9 @@ export async function POST(request: Request) {
       );
     }
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : "保存できませんでした" },
+      {
+        error: error instanceof Error ? error.message : "保存できませんでした",
+      },
       { status: 500 },
     );
   }

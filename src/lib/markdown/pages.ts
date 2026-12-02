@@ -135,14 +135,20 @@ async function home(locale: Locale, t: Translator): Promise<string> {
     talks.length > 0 && outputList(talks, ""),
     articles.length > 0 && `## ${t(DICT.home.recentArticles)}`,
     articles.length > 0 && outputList(articles, ""),
-    link(t(DICT.home.allArticles), `${url(locale, "/output")}#${ARTICLES_ANCHOR}`),
+    link(
+      t(DICT.home.allArticles),
+      `${url(locale, "/output")}#${ARTICLES_ANCHOR}`,
+    ),
     siteNav(locale, t),
   );
 }
 
 function about(locale: Locale, t: Translator): string {
   const facts = ABOUT.facts
-    .map((fact) => `- **${t(fact.label)}**: ${t(fact.value).replaceAll("\n", " / ")}`)
+    .map(
+      (fact) =>
+        `- **${t(fact.label)}**: ${t(fact.value).replaceAll("\n", " / ")}`,
+    )
     .join("\n");
 
   return blocks(
@@ -237,7 +243,12 @@ function experience(locale: Locale, t: Translator): string {
           "",
           ...exp.highlights.map((highlight) => `- ${t(highlight)}`),
           ...(exp.stack
-            ? ["", `Stack: ${getSkills(exp.stack).map((skill) => skill.label).join(", ")}`]
+            ? [
+                "",
+                `Stack: ${getSkills(exp.stack)
+                  .map((skill) => skill.label)
+                  .join(", ")}`,
+              ]
             : []),
           ...(exp.url ? ["", link(t(DICT.experience.report), exp.url)] : []),
         ].join("\n"),
@@ -266,7 +277,11 @@ async function output(locale: Locale, t: Translator): Promise<string> {
  * 頭に付けるのはタイトルと公開日だけ (HTML のページが本文の上に出すもの)。
  * 本文の h1 は HTML 側では h2 に落とすが、ここでは元の Markdown を崩さない。
  */
-function article(locale: Locale, t: Translator, slug: string): string | undefined {
+function article(
+  locale: Locale,
+  t: Translator,
+  slug: string,
+): string | undefined {
   const entry = getArticleBySlug(slug);
   if (!entry) return undefined;
 

@@ -69,7 +69,9 @@ describe("renderMarkdown", () => {
 
   it("一覧は外部の登壇資料と自前記事を載せる", async () => {
     const { body } = await renderMarkdown("/ja/output");
-    expect(body).toContain("[登壇資料のテスト](https://speakerdeck.com/riochin/test)");
+    expect(body).toContain(
+      "[登壇資料のテスト](https://speakerdeck.com/riochin/test)",
+    );
     expect(body).toContain(`(https://riochin.dev/ja/blog/${article.slug})`);
   });
 

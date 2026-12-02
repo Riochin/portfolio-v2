@@ -62,7 +62,9 @@ export function parseArticleFile(raw: string, slug: string): Article {
 
   const parsed: unknown = YAML.parse(matched[1]);
   if (typeof parsed !== "object" || parsed === null) {
-    throw new Error(`[articles] ${slug}.md: frontmatter が object ではありません`);
+    throw new Error(
+      `[articles] ${slug}.md: frontmatter が object ではありません`,
+    );
   }
   const { title, publishedAt, draft } = parsed as Record<string, unknown>;
 

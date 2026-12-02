@@ -117,7 +117,9 @@ export function useCollapseMotion(ref: RefObject<HTMLElement | null>) {
     const button = ref.current;
     const list = button?.closest("ul");
     const buttonItem = button?.closest("li");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     const commit = () => {
       if (list && buttonItem && !reduced) {
@@ -134,7 +136,9 @@ export function useCollapseMotion(ref: RefObject<HTMLElement | null>) {
       return;
     }
 
-    const leaving = tilesOf(list, buttonItem).slice(keepCount).filter(isOnScreen);
+    const leaving = tilesOf(list, buttonItem)
+      .slice(keepCount)
+      .filter(isOnScreen);
     if (leaving.length === 0) {
       commit();
       return;

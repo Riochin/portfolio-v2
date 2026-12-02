@@ -96,7 +96,10 @@ const NIGHT_BACKGROUND_HEIGHT = 470;
 const NIGHT_BACKGROUND_FADE = 170;
 
 /** public/ の画像をディスクから data URI で読む。読めなければ null。 */
-async function loadPublicImage(file: string, mime: string): Promise<string | null> {
+async function loadPublicImage(
+  file: string,
+  mime: string,
+): Promise<string | null> {
   try {
     const { readFile } = await import("node:fs/promises");
     const { join } = await import("node:path");
@@ -134,56 +137,54 @@ export async function renderOgImage() {
     : [];
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        position: "relative",
+        background: BACKGROUND_DARK,
+      }}
+    >
+      {background && (
+        <img
+          src={background}
+          width={ogSize.width}
+          height={NIGHT_BACKGROUND_HEIGHT}
+          alt=""
+          style={{ position: "absolute", left: 0, top: 0 }}
+        />
+      )}
+      {/* 絵の下端を紺へ溶かす。境目を直線で切ると水平線と平行な線が
+            2 本並んで硬く見えるので、海が手前に向かって暗くなるように消す。 */}
       <div
         style={{
-          width: "100%",
-          height: "100%",
+          position: "absolute",
+          left: 0,
+          right: 0,
+          top: NIGHT_BACKGROUND_HEIGHT - NIGHT_BACKGROUND_FADE,
+          bottom: 0,
           display: "flex",
-          position: "relative",
-          background: BACKGROUND_DARK,
+          background: `linear-gradient(180deg, rgba(7, 13, 30, 0) 0px, ${BACKGROUND_DARK} ${NIGHT_BACKGROUND_FADE}px, ${BACKGROUND_DARK} 100%)`,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          bottom: 44,
+          display: "flex",
+          justifyContent: "center",
+          fontFamily: FONT_CURSIVE,
+          fontSize: 80,
+          lineHeight: 1.2,
+          color: "#ffffff",
         }}
       >
-        {background && (
-          <img
-            src={background}
-            width={ogSize.width}
-            height={NIGHT_BACKGROUND_HEIGHT}
-            alt=""
-            style={{ position: "absolute", left: 0, top: 0 }}
-          />
-        )}
-        {/* 絵の下端を紺へ溶かす。境目を直線で切ると水平線と平行な線が
-            2 本並んで硬く見えるので、海が手前に向かって暗くなるように消す。 */}
-        <div
-          style={{
-            position: "absolute",
-            left: 0,
-            right: 0,
-            top: NIGHT_BACKGROUND_HEIGHT - NIGHT_BACKGROUND_FADE,
-            bottom: 0,
-            display: "flex",
-            background: `linear-gradient(180deg, rgba(7, 13, 30, 0) 0px, ${BACKGROUND_DARK} ${NIGHT_BACKGROUND_FADE}px, ${BACKGROUND_DARK} 100%)`,
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            left: 0,
-            right: 0,
-            bottom: 44,
-            display: "flex",
-            justifyContent: "center",
-            fontFamily: FONT_CURSIVE,
-            fontSize: 80,
-            lineHeight: 1.2,
-            color: "#ffffff",
-          }}
-        >
-          {SITE.wordmark}
-        </div>
+        {SITE.wordmark}
       </div>
-    ),
+    </div>,
     { ...ogSize, ...(fonts.length > 0 && { fonts }) },
   );
 }
@@ -278,7 +279,10 @@ const CHARS_PER_LINE = 14;
 
 /** 半角を 0.5 として数えた「見た目の長さ」。 */
 const displayWidth = (text: string) =>
-  [...text].reduce((sum, char) => sum + (/^[\x00-\x7F]$/.test(char) ? 0.5 : 1), 0);
+  [...text].reduce(
+    (sum, char) => sum + (/^[\x00-\x7F]$/.test(char) ? 0.5 : 1),
+    0,
+  );
 
 /**
  * 4 行に収まらない見出しを省略する。
@@ -341,129 +345,127 @@ export async function renderArticleOgImage({ title }: { title: string }) {
   ].filter((font) => font !== null);
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        position: "relative",
+        // 外周に見える帯がそのまま枠になり、そこに星が出る。
+        padding: FRAME,
+        // 上が夜空の紺、下が天の川の紫。ダークモードの地色とアクセントそのもの。
+        // 紺を厚めに取ってから紫へ渡す。中点を下げないと紫が支配的になり、
+        // 夜空というより紫のカードに見えてしまう。
+        background: `linear-gradient(180deg, ${BACKGROUND_DARK} 0%, ${BACKGROUND_DARK} 48%, ${ACCENT_DARK} 100%)`,
+        fontFamily: FONT_SANS,
+      }}
+    >
+      {STARS.map((star) => (
+        <div
+          key={`${star.x}-${star.y}`}
+          style={{
+            position: "absolute",
+            left: star.x,
+            top: star.y,
+            width: star.size,
+            height: star.size,
+            borderRadius: star.size,
+            background: "#ffffff",
+            opacity: star.opacity,
+          }}
+        />
+      ))}
       <div
         style={{
-          width: "100%",
-          height: "100%",
+          flex: 1,
           display: "flex",
-          position: "relative",
-          // 外周に見える帯がそのまま枠になり、そこに星が出る。
-          padding: FRAME,
-          // 上が夜空の紺、下が天の川の紫。ダークモードの地色とアクセントそのもの。
-          // 紺を厚めに取ってから紫へ渡す。中点を下げないと紫が支配的になり、
-          // 夜空というより紫のカードに見えてしまう。
-          background: `linear-gradient(180deg, ${BACKGROUND_DARK} 0%, ${BACKGROUND_DARK} 48%, ${ACCENT_DARK} 100%)`,
-          fontFamily: FONT_SANS,
+          flexDirection: "column",
+          justifyContent: "space-between",
+          // 4 行まで埋まったときに、見出しの最終行と名乗りが接しないぶんの逃げ。
+          gap: FOOTER_GAP,
+          borderRadius: 24,
+          background: COLOR.surface,
+          padding: CARD_PADDING,
         }}
       >
-        {STARS.map((star) => (
-          <div
-            key={`${star.x}-${star.y}`}
-            style={{
-              position: "absolute",
-              left: star.x,
-              top: star.y,
-              width: star.size,
-              height: star.size,
-              borderRadius: star.size,
-              background: "#ffffff",
-              opacity: star.opacity,
-            }}
-          />
-        ))}
         <div
           style={{
-            flex: 1,
             display: "flex",
-            flexDirection: "column",
+            // ちょうど 4 行ぶんで頭打ちにする。単に overflow: hidden だけだと
+            // 5 行目が半分だけ覗いて「欠けている」ように見えるので、
+            // 行の高さの整数倍で切る (satori は -webkit-line-clamp を解さない)。
+            maxHeight: TITLE_LINES * TITLE_FONT_SIZE * TITLE_LINE_HEIGHT,
+            overflow: "hidden",
+            fontSize: TITLE_FONT_SIZE,
+            fontWeight: 700,
+            lineHeight: TITLE_LINE_HEIGHT,
+            color: COLOR.foreground,
+          }}
+        >
+          {clampTitle(title)}
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
             justifyContent: "space-between",
-            // 4 行まで埋まったときに、見出しの最終行と名乗りが接しないぶんの逃げ。
-            gap: FOOTER_GAP,
-            borderRadius: 24,
-            background: COLOR.surface,
-            padding: CARD_PADDING,
           }}
         >
           <div
             style={{
               display: "flex",
-              // ちょうど 4 行ぶんで頭打ちにする。単に overflow: hidden だけだと
-              // 5 行目が半分だけ覗いて「欠けている」ように見えるので、
-              // 行の高さの整数倍で切る (satori は -webkit-line-clamp を解さない)。
-              maxHeight: TITLE_LINES * TITLE_FONT_SIZE * TITLE_LINE_HEIGHT,
-              overflow: "hidden",
-              fontSize: TITLE_FONT_SIZE,
+              alignItems: "center",
+              gap: 20,
+              fontSize: 30,
               fontWeight: 700,
-              lineHeight: TITLE_LINE_HEIGHT,
-              color: COLOR.foreground,
+              letterSpacing: "0.08em",
+              color: COLOR.mutedForeground,
             }}
           >
-            {clampTitle(title)}
+            {avatar && (
+              // Zenn / Qiita が名前の前に顔を置くのと同じ並び。
+              // img に直接 borderRadius を掛けても satori は角を落とすだけで
+              // 円にしないので、丸く切り抜いた入れ物に入れる。
+              <div
+                style={{
+                  display: "flex",
+                  width: AVATAR_SIZE,
+                  height: AVATAR_SIZE,
+                  borderRadius: AVATAR_SIZE / 2,
+                  overflow: "hidden",
+                }}
+              >
+                <img
+                  src={avatar}
+                  width={AVATAR_SIZE}
+                  height={AVATAR_SIZE}
+                  alt=""
+                />
+              </div>
+            )}
+            {SITE.name}
           </div>
 
+          {/* Zenn / Qiita が右下にサービス名を置くのと同じ位置に、
+                こちらはサイトのワードマークを置く。 */}
           <div
             style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
+              fontFamily: FONT_CURSIVE,
+              fontSize: 62,
+              lineHeight: 1.2,
+              color: ACCENT_DARK,
+              // 筆記体は字面が本文より高い位置に乗るので、名乗りの行と
+              // 目線を揃えるぶんだけ下げる。transform にしてあるのは、
+              // margin だと行の高さが伸びて見出しに使える高さが減るため。
+              transform: "translateY(10px)",
             }}
           >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 20,
-                fontSize: 30,
-                fontWeight: 700,
-                letterSpacing: "0.08em",
-                color: COLOR.mutedForeground,
-              }}
-            >
-              {avatar && (
-                // Zenn / Qiita が名前の前に顔を置くのと同じ並び。
-                // img に直接 borderRadius を掛けても satori は角を落とすだけで
-                // 円にしないので、丸く切り抜いた入れ物に入れる。
-                <div
-                  style={{
-                    display: "flex",
-                    width: AVATAR_SIZE,
-                    height: AVATAR_SIZE,
-                    borderRadius: AVATAR_SIZE / 2,
-                    overflow: "hidden",
-                  }}
-                >
-                  <img
-                    src={avatar}
-                    width={AVATAR_SIZE}
-                    height={AVATAR_SIZE}
-                    alt=""
-                  />
-                </div>
-              )}
-              {SITE.name}
-            </div>
-
-            {/* Zenn / Qiita が右下にサービス名を置くのと同じ位置に、
-                こちらはサイトのワードマークを置く。 */}
-            <div
-              style={{
-                fontFamily: FONT_CURSIVE,
-                fontSize: 62,
-                lineHeight: 1.2,
-                color: ACCENT_DARK,
-                // 筆記体は字面が本文より高い位置に乗るので、名乗りの行と
-                // 目線を揃えるぶんだけ下げる。transform にしてあるのは、
-                // margin だと行の高さが伸びて見出しに使える高さが減るため。
-                transform: "translateY(10px)",
-              }}
-            >
-              {SITE.wordmark}
-            </div>
+            {SITE.wordmark}
           </div>
         </div>
       </div>
-    ),
+    </div>,
     { ...ogSize, ...(fonts.length > 0 && { fonts }) },
   );
 }

@@ -104,7 +104,10 @@ const LANGS = [
  * (defaultColor: false)。切り替えは globals.css の .dark が行うので、
  * 実行時の再変換もクライアント側の JS も要らない。
  */
-export const CODE_THEMES = { light: "rose-pine-dawn", dark: "dracula" } as const;
+export const CODE_THEMES = {
+  light: "rose-pine-dawn",
+  dark: "dracula",
+} as const;
 
 /** 生成は 1 回きり。記事の本数だけ文法を読み直さない。 */
 let instance: Promise<HighlighterCore> | undefined;

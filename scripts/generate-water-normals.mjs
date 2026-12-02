@@ -17,7 +17,9 @@ const octaves = [
 const flatness = 40;
 
 const hash = (i, j, L, seed) => {
-  const x = Math.sin(((i % L) + L) % L * 127.1 + (((j % L) + L) % L) * 311.7 + seed) * 43758.5453;
+  const x =
+    Math.sin((((i % L) + L) % L) * 127.1 + (((j % L) + L) % L) * 311.7 + seed) *
+    43758.5453;
   return x - Math.floor(x);
 };
 
@@ -38,7 +40,8 @@ const vnoise = (x, y, L, seed) => {
 // uv(0..1) の高さ場
 const height = (u, v) => {
   let h = 0;
-  for (const [L, amp, seed] of octaves) h += amp * vnoise(u * L, v * L, L, seed);
+  for (const [L, amp, seed] of octaves)
+    h += amp * vnoise(u * L, v * L, L, seed);
   return h;
 };
 

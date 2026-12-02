@@ -150,8 +150,7 @@ export function FishingLights({ animated }: { animated: boolean }) {
       fleet.count = Math.round(pick(FISHING_LIGHTS.count));
       fleet.life = pick(FISHING_LIGHTS.stay);
       fleet.elapsed = 0;
-      fleet.drift =
-        pick(FISHING_LIGHTS.drift) * (Math.random() < 0.5 ? 1 : -1);
+      fleet.drift = pick(FISHING_LIGHTS.drift) * (Math.random() < 0.5 ? 1 : -1);
       fleet.lit = true;
       group.position.x = 0;
 
@@ -204,7 +203,12 @@ export function FishingLights({ animated }: { animated: boolean }) {
     const fade = FISHING_LIGHTS.fade;
     material.uniforms.uFade.value =
       THREE.MathUtils.smoothstep(fleet.elapsed, 0, fade) *
-      (1 - THREE.MathUtils.smoothstep(fleet.elapsed, fleet.life - fade, fleet.life));
+      (1 -
+        THREE.MathUtils.smoothstep(
+          fleet.elapsed,
+          fleet.life - fade,
+          fleet.life,
+        ));
 
     group.position.x += fleet.drift * dt;
     instance.count = fleet.count;
@@ -225,7 +229,10 @@ export function FishingLights({ animated }: { animated: boolean }) {
         renderOrder={2}
       >
         <planeGeometry args={[1, 1]}>
-          <instancedBufferAttribute attach="attributes-aSize" args={[sizes, 1]} />
+          <instancedBufferAttribute
+            attach="attributes-aSize"
+            args={[sizes, 1]}
+          />
           <instancedBufferAttribute
             attach="attributes-aColor"
             args={[colors, 3]}
@@ -234,7 +241,10 @@ export function FishingLights({ animated }: { animated: boolean }) {
             attach="attributes-aPhase"
             args={[phases, 1]}
           />
-          <instancedBufferAttribute attach="attributes-aRate" args={[rates, 1]} />
+          <instancedBufferAttribute
+            attach="attributes-aRate"
+            args={[rates, 1]}
+          />
         </planeGeometry>
         <shaderMaterial
           ref={materialRef}

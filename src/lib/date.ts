@@ -145,7 +145,9 @@ export function daySpan(start: YearMonthDay, end: YearMonthDay): number {
  */
 export function formatDuration(days: number, locale: Locale): string {
   if (days <= 6) {
-    return locale === "ja" ? `${days}日間` : `${days} day${days === 1 ? "" : "s"}`;
+    return locale === "ja"
+      ? `${days}日間`
+      : `${days} day${days === 1 ? "" : "s"}`;
   }
   if (days < 60) {
     const weeks = Math.round(days / 7);

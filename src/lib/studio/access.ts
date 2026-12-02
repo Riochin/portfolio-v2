@@ -48,7 +48,10 @@ export type AccessResult =
 
 export async function verifyAccess(headers: Headers): Promise<AccessResult> {
   if (!TEAM_DOMAIN || !AUD) {
-    return { ok: false, reason: "CF_ACCESS_TEAM_DOMAIN / CF_ACCESS_AUD が無い" };
+    return {
+      ok: false,
+      reason: "CF_ACCESS_TEAM_DOMAIN / CF_ACCESS_AUD が無い",
+    };
   }
 
   const token = readToken(headers);

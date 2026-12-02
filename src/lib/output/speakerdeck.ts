@@ -58,7 +58,9 @@ async function fetchDeckDate(url: string): Promise<string | undefined> {
     if (!res.ok) return undefined;
     const match = (await res.text()).match(LD_JSON);
     if (!match) return undefined;
-    const { datePublished } = JSON.parse(match[1]) as { datePublished?: string };
+    const { datePublished } = JSON.parse(match[1]) as {
+      datePublished?: string;
+    };
     return datePublished && DATE_ONLY.test(datePublished)
       ? datePublished
       : undefined;

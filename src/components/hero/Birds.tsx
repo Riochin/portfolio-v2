@@ -256,14 +256,8 @@ export function Birds({ animated }: { animated: boolean }) {
       renderOrder={2}
     >
       <planeGeometry args={[1, 1]}>
-        <instancedBufferAttribute
-          attach="attributes-aSize"
-          args={[sizes, 1]}
-        />
-        <instancedBufferAttribute
-          attach="attributes-aFlap"
-          args={[flaps, 2]}
-        />
+        <instancedBufferAttribute attach="attributes-aSize" args={[sizes, 1]} />
+        <instancedBufferAttribute attach="attributes-aFlap" args={[flaps, 2]} />
       </planeGeometry>
       <shaderMaterial
         uniforms={uniforms}

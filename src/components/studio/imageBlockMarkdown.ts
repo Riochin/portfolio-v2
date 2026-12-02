@@ -62,7 +62,10 @@ function buildImgTag(attrs: {
   caption: string;
   ratio: number;
 }): string {
-  const parts = [`src="${escapeHtml(attrs.src)}"`, `alt="${escapeHtml(attrs.alt)}"`];
+  const parts = [
+    `src="${escapeHtml(attrs.src)}"`,
+    `alt="${escapeHtml(attrs.alt)}"`,
+  ];
   if (attrs.caption) parts.push(`title="${escapeHtml(attrs.caption)}"`);
   parts.push(`data-scale="${attrs.ratio.toFixed(2)}"`);
   return `<img ${parts.join(" ")} />`;

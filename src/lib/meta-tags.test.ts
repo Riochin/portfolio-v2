@@ -13,17 +13,20 @@ const encoder = new TextEncoder();
 /** 渡した塊を 1 つずつ流し、どこまで読まれたかを数える Response。 */
 function streamed(chunks: string[], init?: ResponseInit) {
   let pulled = 0;
-  const body = new ReadableStream<Uint8Array>({
-    pull(controller) {
-      if (pulled < chunks.length) {
-        controller.enqueue(encoder.encode(chunks[pulled]));
-        pulled += 1;
-      } else {
-        controller.close();
-      }
+  const body = new ReadableStream<Uint8Array>(
+    {
+      pull(controller) {
+        if (pulled < chunks.length) {
+          controller.enqueue(encoder.encode(chunks[pulled]));
+          pulled += 1;
+        } else {
+          controller.close();
+        }
+      },
+      // 先読みさせない。読まれた分だけ pull が呼ばれるようにする。
     },
-    // 先読みさせない。読まれた分だけ pull が呼ばれるようにする。
-  }, { highWaterMark: 0 });
+    { highWaterMark: 0 },
+  );
   return { response: new Response(body, init), pulled: () => pulled };
 }
 
@@ -77,9 +80,10 @@ describe("fetchHeadMeta", () => {
 
   it("</head> が来なくても 256KB で打ち切る", async () => {
     const chunk = "x".repeat(64 * 1024);
-    const { response, pulled } = streamed(
-      ["<head><title>t</title>", ...Array<string>(10).fill(chunk)],
-    );
+    const { response, pulled } = streamed([
+      "<head><title>t</title>",
+      ...Array<string>(10).fill(chunk),
+    ]);
     fetchMock.mockResolvedValue(response);
 
     const head = await fetchHeadMeta("https://example.com/");
@@ -96,7 +100,9 @@ describe("fetchHeadMeta", () => {
       ...encoder.encode("</title></head>"),
     ]);
     fetchMock.mockResolvedValue(
-      new Response(html, { headers: { "content-type": "text/html; charset=Shift_JIS" } }),
+      new Response(html, {
+        headers: { "content-type": "text/html; charset=Shift_JIS" },
+      }),
     );
 
     expect((await fetchHeadMeta("https://example.com/"))?.title).toBe("テスト");
@@ -116,7 +122,9 @@ describe("fetchHeadMeta", () => {
     fetchMock.mockResolvedValueOnce(new Response("", { status: 500 }));
     expect(await fetchHeadMeta("https://example.com/")).toBeUndefined();
 
-    fetchMock.mockRejectedValueOnce(new DOMException("timeout", "TimeoutError"));
+    fetchMock.mockRejectedValueOnce(
+      new DOMException("timeout", "TimeoutError"),
+    );
     expect(await fetchHeadMeta("https://example.com/")).toBeUndefined();
   });
 });

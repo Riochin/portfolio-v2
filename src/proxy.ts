@@ -1,6 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { LOCALES, DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
-import { MARKDOWN_ROUTE_PREFIX, prefersMarkdown } from "@/lib/markdown/negotiate";
+import {
+  LOCALES,
+  DEFAULT_LOCALE,
+  isLocale,
+  type Locale,
+} from "@/lib/i18n/config";
+import {
+  MARKDOWN_ROUTE_PREFIX,
+  prefersMarkdown,
+} from "@/lib/markdown/negotiate";
 
 const LOCALE_COOKIE = "NEXT_LOCALE";
 

@@ -7,7 +7,7 @@
 .DEFAULT_GOAL := help
 
 .PHONY: help install dev build start \
-        lint typecheck test e2e check \
+        lint format format-check typecheck test e2e check \
         icons water-normals signature \
         clean
 
@@ -22,10 +22,12 @@ help:
 	@echo ""
 	@echo "  検証 -----------------------"
 	@echo "  make typecheck       # tsc --noEmit"
-	@echo "  make lint            # eslint"
+	@echo "  make lint            # oxlint"
+	@echo "  make format          # oxfmt で整形"
+	@echo "  make format-check    # 整形漏れがないか見るだけ"
 	@echo "  make test            # vitest"
 	@echo "  make e2e             # playwright (build して 3210 番で開く)"
-	@echo "  make check           # typecheck + lint + test + build"
+	@echo "  make check           # typecheck + lint + format-check + test + build"
 	@echo ""
 	@echo "  素材の焼き直し -------------"
 	@echo "  make icons           # ホーム画面のアイコン 3 枚"
@@ -54,13 +56,19 @@ typecheck:
 lint:
 	pnpm lint
 
+format:
+	pnpm format
+
+format-check:
+	pnpm format:check
+
 test:
 	pnpm test
 
 e2e:
 	pnpm test:e2e
 
-check: typecheck lint test build
+check: typecheck lint format-check test build
 
 # ── 素材の焼き直し ────────────────────────────────────────
 # 生成物はいずれもコミット済み。素材や係数を変えたときだけ叩く。

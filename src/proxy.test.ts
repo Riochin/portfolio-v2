@@ -41,7 +41,9 @@ describe("proxy", () => {
 
   it("ロケールが無ければ付けてリダイレクトする (クエリは保つ)", () => {
     const res = proxy(request("/works?x=1"));
-    expect(res?.headers.get("location")).toBe("https://riochin.dev/ja/works?x=1");
+    expect(res?.headers.get("location")).toBe(
+      "https://riochin.dev/ja/works?x=1",
+    );
   });
 
   it("トップは /<locale> へ", () => {
@@ -100,7 +102,9 @@ describe("Accept で Markdown に振り分ける", () => {
   );
 
   it("ブラウザの Accept はページへ素通し", () => {
-    expect(proxy(request("/ja/works", { accept: BROWSER_ACCEPT }))).toBeUndefined();
+    expect(
+      proxy(request("/ja/works", { accept: BROWSER_ACCEPT })),
+    ).toBeUndefined();
   });
 
   it("Accept が無ければ HTML", () => {
@@ -118,7 +122,9 @@ describe("Accept で Markdown に振り分ける", () => {
 
   it("ロケールの無いパスは Markdown でも先にリダイレクトする", () => {
     expect(redirectedTo(request("/", { accept: "text/markdown" }))).toBe("/ja");
-    expect(rewrittenTo(request("/", { accept: "text/markdown" }))).toBeUndefined();
+    expect(
+      rewrittenTo(request("/", { accept: "text/markdown" })),
+    ).toBeUndefined();
   });
 });
 

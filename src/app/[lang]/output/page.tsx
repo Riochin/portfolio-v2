@@ -40,7 +40,10 @@ export default async function OutputPage() {
       {/* scroll-mt は #articles で飛んできたときの着地位置。モバイルは固定
           ヘッダー (3.875rem) が上に乗るので、その下に見出しが出る高さまで
           逃がす。md 以上はヘッダーが無いので、本文の天の余白ぶんだけ。 */}
-      <section id={ARTICLES_ANCHOR} className="mt-16 scroll-mt-24 md:scroll-mt-16">
+      <section
+        id={ARTICLES_ANCHOR}
+        className="mt-16 scroll-mt-24 md:scroll-mt-16"
+      >
         <h2 className="text-lg font-bold">{t(DICT.output.articles)}</h2>
         <div className="mt-4">
           <OutputGrid sectionKey="articles" items={articles} {...gridLabels} />

@@ -2,10 +2,7 @@ import { ViewTransition } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
-import {
-  DetailPager,
-  PAGER_BACK_LINK,
-} from "@/components/layout/DetailPager";
+import { DetailPager, PAGER_BACK_LINK } from "@/components/layout/DetailPager";
 import { BackLink } from "@/components/layout/BackLink";
 import { PageShell } from "@/components/layout/PageShell";
 import { InlineText } from "@/components/works/InlineText";
@@ -117,7 +114,8 @@ export default async function WorkDetailPage({
                 data-vt-name は名前を手で付けるときの目印 (workBackMorph)。 */}
             <div
               data-vt-name={workImageTransitionName(work.slug)}
-              className="photo-frame relative mb-8 aspect-[16/9] overflow-hidden rounded-xl bg-gradient-to-br from-accent/25 to-accent/5">
+              className="photo-frame relative mb-8 aspect-[16/9] overflow-hidden rounded-xl bg-gradient-to-br from-accent/25 to-accent/5"
+            >
               <Image
                 src={work.image.src}
                 alt={t(work.image.alt)}

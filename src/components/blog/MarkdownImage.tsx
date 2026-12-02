@@ -37,7 +37,9 @@ export function MarkdownImage({
 
   const parsed = Number((rest as Record<string, unknown>)["data-scale"]);
   const scale =
-    Number.isFinite(parsed) && parsed > 0 && Math.abs(parsed - 1) > FULL_SIZE_EPSILON
+    Number.isFinite(parsed) &&
+    parsed > 0 &&
+    Math.abs(parsed - 1) > FULL_SIZE_EPSILON
       ? parsed
       : 1;
   const style = { width: `${scale * 100}%` };

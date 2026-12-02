@@ -12,7 +12,9 @@ test.describe("ロケールの振り分け", () => {
       maxRedirects: 0,
     });
     expect(res.status()).toBe(307);
-    expect(new URL(res.headers().location, res.url()).pathname).toBe("/en/works");
+    expect(new URL(res.headers().location, res.url()).pathname).toBe(
+      "/en/works",
+    );
   });
 
   test("cookie で選んだ言語を優先する", async ({ request }) => {
@@ -35,7 +37,9 @@ test.describe("ロケールの振り分け", () => {
 });
 
 test.describe("検索エンジン向け", () => {
-  test("robots.txt は開発用のページを閉じ、sitemap を指す", async ({ request }) => {
+  test("robots.txt は開発用のページを閉じ、sitemap を指す", async ({
+    request,
+  }) => {
     const text = await (await request.get("/robots.txt")).text();
     expect(text).toMatch(/Disallow: \/studio/);
     expect(text).toMatch(/Disallow: \/hero-capture/);

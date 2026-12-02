@@ -190,7 +190,11 @@ export function Contrail({ animated }: { animated: boolean }) {
       const progress = Math.min(t.elapsed / t.draw, 1);
       material.uniforms.uProgress.value = progress;
       // 出はじめの機影がいきなり点かないよう、2 秒かけて濃くする
-      material.uniforms.uFade.value = THREE.MathUtils.smoothstep(t.elapsed, 0, 2);
+      material.uniforms.uFade.value = THREE.MathUtils.smoothstep(
+        t.elapsed,
+        0,
+        2,
+      );
 
       // 板は画角 (±42.8°) より広い ±54° を覆っていて、機影が枠に入るまで
       // 引き始めから 10 秒以上かかる。外へ知らせるのはそこから。
@@ -217,8 +221,7 @@ export function Contrail({ animated }: { animated: boolean }) {
       material.uniforms.uProgress.value = 1;
       material.uniforms.uExtra.value = t.elapsed;
       material.uniforms.uFade.value =
-        1 -
-        THREE.MathUtils.smoothstep(t.elapsed, t.linger * 0.5, t.linger);
+        1 - THREE.MathUtils.smoothstep(t.elapsed, t.linger * 0.5, t.linger);
       if (t.elapsed >= t.linger) {
         t.phase = "wait";
         t.wait = pick(CONTRAIL.gap);

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { bandMask, extinction } from "./galaxy";
+import { rng } from "./rng";
 import { registerStarMaterial, setStarHeightScale } from "./starPass";
 import { STAR_RADIUS, STARS } from "./sceneConfig";
 
@@ -77,7 +78,9 @@ function useStarGeometry() {
       twinkle,
       twinkleShare,
       twinkleCalm,
+      seed,
     } = STARS;
+    const random = rng(seed);
 
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
@@ -97,15 +100,15 @@ function useStarGeometry() {
       // y を一様に取ると球面上で面積一様になる
       let tries = 0;
       for (;;) {
-        const y = Math.random();
-        const azimuth = Math.random() * Math.PI * 2;
+        const y = random();
+        const azimuth = random() * Math.PI * 2;
         const r = Math.sqrt(1 - y * y);
         dir.set(r * Math.cos(azimuth), y, r * Math.sin(azimuth));
         // 天の川の帯へ寄せる。帯は星が濃い場所であって、
         // 上に乗った霞ではないので、密度そのものを上げる
         tries += 1;
         if (tries >= 8) break;
-        if (Math.random() * accept <= 1 + bandBias * bandMask(dir)) break;
+        if (random() * accept <= 1 + bandBias * bandMask(dir)) break;
       }
 
       positions[i * 3] = dir.x * STAR_RADIUS;
@@ -113,10 +116,10 @@ function useStarGeometry() {
       positions[i * 3 + 2] = dir.z * STAR_RADIUS;
 
       // 等級。pow で 0 側へ寄せると、暗い星が大多数で明るい星が希少になる
-      const lum = dimmest + (1 - dimmest) * Math.pow(Math.random(), falloff);
+      const lum = dimmest + (1 - dimmest) * Math.pow(random(), falloff);
       const dimmed = lum * extinction(dir.y);
 
-      const t = Math.random();
+      const t = random();
       if (t < 0.62) {
         color.copy(COOL).lerp(WHITE, t / 0.62);
       } else {
@@ -136,8 +139,8 @@ function useStarGeometry() {
       // 明るい星ほど大きく、ただし差は平方根で抑える
       sizes[i] = size * (0.62 + 1.5 * Math.sqrt(lum));
 
-      phases[i] = Math.random() * Math.PI * 2;
-      rates[i] = STARS.twinkleSpeed * (0.6 + Math.random() * 0.9);
+      phases[i] = random() * Math.PI * 2;
+      rates[i] = STARS.twinkleSpeed * (0.6 + random() * 0.9);
       // 低いところほど大気の層を長く通るので瞬きが強い。ここは素直に効かせる。
       // 明るさの側は逆で、視直径のぶん均されるのは面積を持つ惑星の話。
       // 恒星はどれだけ明るくても点光源なので、実際いちばん派手に瞬くのは
@@ -145,7 +148,7 @@ function useStarGeometry() {
       const low = 1 - THREE.MathUtils.smoothstep(dir.y, 0.05, 0.55);
       // 全部を振ると空が砂嵐になる。強く瞬くのは一部だけにして、
       // 残りは同じ式のまま振れ幅を落とす
-      const share = Math.random() < twinkleShare ? 1 : twinkleCalm;
+      const share = random() < twinkleShare ? 1 : twinkleCalm;
       twinkles[i] =
         twinkle * (0.6 + 0.4 * (1 - lum)) * (0.35 + 0.65 * low) * share;
     }

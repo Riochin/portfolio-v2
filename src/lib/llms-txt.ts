@@ -55,7 +55,8 @@ function award(a: Award): string {
 }
 
 function workNote(work: Work): string {
-  const kind = work.category === "hackathon" ? "Hackathon project" : "Personal project";
+  const kind =
+    work.category === "hackathon" ? "Hackathon project" : "Personal project";
   const awards = (work.awards ?? []).map(award);
   return [
     `${kind}, ${period(work.period)}.`,
@@ -117,8 +118,16 @@ export function buildLlmsTxt({
         url("/en/about"),
         `Profile, interests, skills, and contact. Skills highlighted there: ${skills.map((s) => s.label).join(", ")}.`,
       ),
-      link("Works", url("/en/works"), "All works, grouped into personal and hackathon projects."),
-      link("Experience", url("/en/experience"), "Education, internships, and programs by year."),
+      link(
+        "Works",
+        url("/en/works"),
+        "All works, grouped into personal and hackathon projects.",
+      ),
+      link(
+        "Experience",
+        url("/en/experience"),
+        "Education, internships, and programs by year.",
+      ),
       link(
         "Output",
         url("/en/output"),
@@ -151,7 +160,11 @@ export function buildLlmsTxt({
         "## Blog posts",
         "",
         ...articles.map((a) =>
-          link(a.title, url(`/ja/blog/${a.slug}`), `Published ${a.publishedAt}. In Japanese.`),
+          link(
+            a.title,
+            url(`/ja/blog/${a.slug}`),
+            `Published ${a.publishedAt}. In Japanese.`,
+          ),
         ),
       ].join("\n"),
 

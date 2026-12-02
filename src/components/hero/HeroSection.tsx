@@ -60,7 +60,11 @@ function Welcome({
   /** 空が開ききったか。開いている途中の線と字を重ねない */
   shown: boolean;
 }) {
-  let index = 0;
+  const words = (text.match(WORD) ?? []).map((word) => [...word]);
+  // 各まとまりの 1 文字目が、文全体の何文字目にあたるか。空白も 1 文字に数える
+  const starts = words.map((_, w) =>
+    words.slice(0, w).reduce((sum, chars) => sum + chars.length, 0),
+  );
 
   return (
     <span>
@@ -69,15 +73,13 @@ function Welcome({
       <span className="sr-only">{text}</span>
       <span aria-hidden>
         {shown &&
-          (text.match(WORD) ?? []).map((word, w) => {
-            const chars = [...word];
-            const delay = index * CHAR_STAGGER_MS;
-            index += chars.length;
+          words.map((chars, w) => {
+            const delay = starts[w] * CHAR_STAGGER_MS;
 
             // 単語のあいだの空白は素のテキストのまま置く。ここが唯一の
             // 折り返しどころになり、行末に来たぶんは中央揃えから外れて
             // 消えてくれる (inline-block の中に入れると幅を持ったまま残る)。
-            return /\s/.test(word) ? (
+            return /\s/.test(chars.join("")) ? (
               " "
             ) : (
               <span key={w} className="whitespace-nowrap">

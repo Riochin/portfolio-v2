@@ -64,7 +64,10 @@ export const SCRIPT_LINES = {
   },
   /** 2:30。ここだけ「！」が無い ── 元気だった人が一段声を落とすので、
       静けさが効く。意図的に守ること */
-  hush: { ja: "ここ、けっこう静かですよね。", en: "It's quiet here, isn't it." },
+  hush: {
+    ja: "ここ、けっこう静かですよね。",
+    en: "It's quiet here, isn't it.",
+  },
   works: {
     ja: "つくったものが、向こうにあります。\nよかったらそっちも見てってください！",
     en: "The things I've made are just over there.\nCome see them if you'd like!",
@@ -152,7 +155,10 @@ export const NAV_LIGHTS_RECALL = {
  */
 export const WISHES = [
   { ja: "おっ流れ星！！！", en: "Ooh, a shooting star!!!" },
-  { ja: "めっっちゃ楽しく過ごせますように！", en: "I hope every day is super fun!" },
+  {
+    ja: "めっっちゃ楽しく過ごせますように！",
+    en: "I hope every day is super fun!",
+  },
   { ja: "健康に暮らせますように！", en: "I hope everyone stays healthy!" },
   {
     ja: "次のハッカソンも、うまくいきますように！",
@@ -328,7 +334,10 @@ export const CLOCK_TALK = {
     ja: "そっちはもう朝ですか？ いいなあ。",
     en: "Is it morning where you are? Nice.",
   },
-  night: { ja: "そっちも、もう夜ですか？", en: "Is it night where you are too?" },
+  night: {
+    ja: "そっちも、もう夜ですか？",
+    en: "Is it night where you are too?",
+  },
   lateNight: {
     ja: "まだ起きてるんですか！？ 私もです。",
     en: "You're still up!? Same here.",

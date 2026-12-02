@@ -33,7 +33,8 @@ function write(store: Storage | undefined, key: string, value: string) {
   }
 }
 
-const local = () => (typeof window === "undefined" ? undefined : window.localStorage);
+const local = () =>
+  typeof window === "undefined" ? undefined : window.localStorage;
 const session = () =>
   typeof window === "undefined" ? undefined : window.sessionStorage;
 

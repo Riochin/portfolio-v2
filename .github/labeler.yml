@@ -138,7 +138,8 @@ config:
       - any-glob-to-any-file:
           - next.config.ts
           - tsconfig.json
-          - eslint.config.mjs
+          - .oxlintrc.json
+          - .oxfmtrc.json
           - Makefile
           - .gitignore
           # エージェント向けの設定と skill。

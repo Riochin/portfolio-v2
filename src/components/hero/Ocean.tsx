@@ -68,7 +68,10 @@ export function Ocean({
            float flatten = 1.0 - exp( -length( eye - worldPosition.xyz ) / ${OCEAN.flatten.toFixed(1)} );
            surfaceNormal = normalize( mix( surfaceNormal, vec3( 0.0, 1.0, 0.0 ), flatten ) );`,
         )
-        .replace("float rf0 = 0.3;", `float rf0 = ${OCEAN.reflectance.toFixed(3)};`)
+        .replace(
+          "float rf0 = 0.3;",
+          `float rf0 = ${OCEAN.reflectance.toFixed(3)};`,
+        )
         // 反射側に足される定数。夜はこれが効いて海が灰色に浮くので下げる
         .replace("vec3( 0.1 ) +", `vec3( ${palette.ambient.toFixed(3)} ) +`)
         .replace(

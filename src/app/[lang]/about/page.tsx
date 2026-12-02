@@ -181,10 +181,7 @@ export default async function AboutPage() {
           取得に失敗したときや連携前はセクションごと出さない ──
           空の枠が残る方が「壊れている」ように見えるため。 */}
       {tracks.length > 0 && (
-        <section
-          className="reveal-rise mt-16"
-          style={revealDelay(tracksIndex)}
-        >
+        <section className="reveal-rise mt-16" style={revealDelay(tracksIndex)}>
           <h2 className="text-lg font-bold">{t(DICT.about.tracks)}</h2>
           <div className="mt-4">
             {/* ジャケットは 1 枚ずつずれて出る。その 1 枚目をセクション自身と

@@ -36,8 +36,14 @@ export function useFrozenViewportHeight() {
       if (touch && window.innerWidth === width) return;
       width = window.innerWidth;
       document.body.append(small, large);
-      root.style.setProperty("--hero-h", `${small.getBoundingClientRect().height}px`);
-      root.style.setProperty("--hero-lh", `${large.getBoundingClientRect().height}px`);
+      root.style.setProperty(
+        "--hero-h",
+        `${small.getBoundingClientRect().height}px`,
+      );
+      root.style.setProperty(
+        "--hero-lh",
+        `${large.getBoundingClientRect().height}px`,
+      );
       small.remove();
       large.remove();
     };

@@ -40,14 +40,14 @@ Output                      中央: 筆記体ロゴ "Riochin"
 
 ## ルーティング / IA
 
-| ルート | 内容 |
-|---|---|
-| `/about` | About me |
-| `/works` | 制作物(ハッカソン作品など、プロジェクト単位)。上部に作品横断の受賞一覧 |
-| `/works/[slug]` | 作品の詳細。本文・受賞・技術スタック・関連 Experience。作品ごとに OGP 生成 |
-| `/experience` | 経験(インターンなど、所属単位) |
-| `/output` | 登壇(SpeakerDeck) + 記事(Zenn/Qiita/自前)の統合一覧。登壇が主戦場なので登壇を上位表示 |
-| `/blog/[slug]` | 自前記事の本文。一覧は持たず、`/output` の「書いた記事」から入る |
+| ルート                      | 内容                                                                                                        |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `/about`                    | About me                                                                                                    |
+| `/works`                    | 制作物(ハッカソン作品など、プロジェクト単位)。上部に作品横断の受賞一覧                                      |
+| `/works/[slug]`             | 作品の詳細。本文・受賞・技術スタック・関連 Experience。作品ごとに OGP 生成                                  |
+| `/experience`               | 経験(インターンなど、所属単位)                                                                              |
+| `/output`                   | 登壇(SpeakerDeck) + 記事(Zenn/Qiita/自前)の統合一覧。登壇が主戦場なので登壇を上位表示                       |
+| `/blog/[slug]`              | 自前記事の本文。一覧は持たず、`/output` の「書いた記事」から入る                                            |
 | `/studio`, `/studio/[slug]` | 記事を書く画面。dev は誰でも、本番は `studio.riochin.dev` を Cloudflare Access で守り、通っていなければ 404 |
 
 `/contact` なし。`/output` は当初 `/articles` を検討したが、登壇 > 執筆という実態に合わせて改名。
@@ -64,14 +64,14 @@ Output                      中央: 筆記体ロゴ "Riochin"
 // src/data/types.ts
 type WorkEntry = {
   title: Localized<string>;
-  tagline: Localized<string>;              // 一覧の1行説明
-  body: readonly Localized<string>[];      // 詳細ページの本文(段落ごと)
-  period: Period;                          // { start: YearMonth; end: YearMonth | null }
+  tagline: Localized<string>; // 一覧の1行説明
+  body: readonly Localized<string>[]; // 詳細ページの本文(段落ごと)
+  period: Period; // { start: YearMonth; end: YearMonth | null }
   role?: Localized<string>;
-  stack: readonly SkillSlug[];             // 自由文字列ではなく skills マスタへの参照
+  stack: readonly SkillSlug[]; // 自由文字列ではなく skills マスタへの参照
   links: { repo?; demo?; article?; slides? };
-  image?: ImageRef;                        // { src, width, height, alt: Localized<string> }
-  awards?: readonly Award[];               // { event, prize, rank, sponsor?, date }
+  image?: ImageRef; // { src, width, height, alt: Localized<string> }
+  awards?: readonly Award[]; // { event, prize, rank, sponsor?, date }
   relatedExperience?: ExperienceSlug;
   featured?: boolean;
 };
@@ -109,25 +109,25 @@ type ExperienceEntry = {
 
 ### Light mode
 
-| トークン | 値 | 用途 |
-|---|---|---|
-| background | `#FBF3F5` | ページ背景(淡いラベンダー寄りの白) |
-| card / surface | `#FFFFFF` | 中央ブロックなどのカード面 |
-| border | `#E4D9DD` | 境界線 |
-| foreground | `#171717` | 本文テキスト |
-| muted foreground | `#6B6560` | 補助テキスト(コピーライトなど) |
-| accent | `#3D8FD9` | 青空の青。リンクやアイコンのアクセント |
+| トークン         | 値        | 用途                                   |
+| ---------------- | --------- | -------------------------------------- |
+| background       | `#FBF3F5` | ページ背景(淡いラベンダー寄りの白)     |
+| card / surface   | `#FFFFFF` | 中央ブロックなどのカード面             |
+| border           | `#E4D9DD` | 境界線                                 |
+| foreground       | `#171717` | 本文テキスト                           |
+| muted foreground | `#6B6560` | 補助テキスト(コピーライトなど)         |
+| accent           | `#3D8FD9` | 青空の青。リンクやアイコンのアクセント |
 
 ### Dark mode
 
-| トークン | 値 | 用途 |
-|---|---|---|
-| background | `#07070F` | ページ背景(ほぼ黒に近い紺) |
-| card / surface | `#12121F` | 中央ブロックなどのカード面 |
-| border | `#23233A` | 境界線 |
-| foreground | `#F5F5F5` | 本文テキスト |
-| muted foreground | `#8B8B99` | 補助テキスト |
-| accent | `#BD93E8` | 天の川の紫。リンクやアイコンのアクセント |
+| トークン         | 値        | 用途                                     |
+| ---------------- | --------- | ---------------------------------------- |
+| background       | `#07070F` | ページ背景(ほぼ黒に近い紺)               |
+| card / surface   | `#12121F` | 中央ブロックなどのカード面               |
+| border           | `#23233A` | 境界線                                   |
+| foreground       | `#F5F5F5` | 本文テキスト                             |
+| muted foreground | `#8B8B99` | 補助テキスト                             |
+| accent           | `#BD93E8` | 天の川の紫。リンクやアイコンのアクセント |
 
 > 実際のモック画像ファイルを共有できれば、ドミナントカラー抽出で数値を精緻化する。
 
@@ -154,8 +154,8 @@ type ExperienceEntry = {
 
 ### トップの文言
 
-| ja | en |
-|---|---|
+| ja                           | en                                |
+| ---------------------------- | --------------------------------- |
 | ようこそ、どこにもない海へ。 | Welcome to a sea that is nowhere. |
 
 昼も夜も同じ一行。夜だけ `night` を足していた時期もあったが、空を見れば夜なのは分かるので、言葉で言い直さない。
@@ -174,12 +174,12 @@ type ExperienceEntry = {
 
 ナビ自体は英語のまま。短く硬いほうが機能するので崩さず、ホバーのときだけ言い換えを添える。
 
-| ナビ | ja | en |
-|---|---|---|
-| About me | 私のこと | Who I am |
-| Works | つくったもの | Things I've made |
-| Experience | これまでのこと | Where I've been |
-| Output | 伝えたこと | What I've shared |
+| ナビ       | ja             | en               |
+| ---------- | -------------- | ---------------- |
+| About me   | 私のこと       | Who I am         |
+| Works      | つくったもの   | Things I've made |
+| Experience | これまでのこと | Where I've been  |
+| Output     | 伝えたこと     | What I've shared |
 
 - 4 つ全部に用意する (2 つだけだと壊れて見える)。レイアウトは動かさない (場所を先に確保する)
 - モバイルはハンバーガーの中で最初から両方出す。場所があるので隠す理由が無い
@@ -200,16 +200,16 @@ type ExperienceEntry = {
 
 ### 台本
 
-| 時間 | ja | en |
-|---|---|---|
-| 0:00 | *(黙っている)* | |
-| 0:03 | こんにちは、Riochin です！ | Hi, I'm Riochin! |
-| 0:15 | *(昼=鳥 / 夜=流れ星 への反応)* | |
+| 時間 | ja                                                                               | en                                                                                                 |
+| ---- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| 0:00 | _(黙っている)_                                                                   |                                                                                                    |
+| 0:03 | こんにちは、Riochin です！                                                       | Hi, I'm Riochin!                                                                                   |
+| 0:15 | _(昼=鳥 / 夜=流れ星 への反応)_                                                   |                                                                                                    |
 | 0:30 | この海には、モチーフがありません。いつかこんな景色を見てみたくて、つくりました。 | This sea isn't based on any real place. I made it because I want to see something like it someday. |
-| 0:45 | 私がうるさかったら、右上のボタンで黙ります！ | If I'm talking too much, the button up there will shut me up! |
-| 1:30 | まだ見ててくれてるんですね！！うれしいです。 | You're still here!! That makes me really happy. |
-| 2:30 | ここ、けっこう静かですよね。 | It's quiet here, isn't it. |
-| 4:00 | つくったものが、向こうにあります。よかったらそっちも見てってください！ | The things I've made are just over there. Come see them if you'd like! |
+| 0:45 | 私がうるさかったら、右上のボタンで黙ります！                                     | If I'm talking too much, the button up there will shut me up!                                      |
+| 1:30 | まだ見ててくれてるんですね！！うれしいです。                                     | You're still here!! That makes me really happy.                                                    |
+| 2:30 | ここ、けっこう静かですよね。                                                     | It's quiet here, isn't it.                                                                         |
+| 4:00 | つくったものが、向こうにあります。よかったらそっちも見てってください！           | The things I've made are just over there. Come see them if you'd like!                             |
 
 - **最初の 3 秒は黙る。**空が広がった瞬間に文字を乗せない
 - **0:15 の反応だけクールダウンを無視して 0:03 に続けてよい。**名乗った直後に世界を指させば「解説者ではなく隣にいる人」が伝わる
@@ -226,38 +226,38 @@ type ExperienceEntry = {
 
 ### 反応 (昼)
 
-| きっかけ | ja | en |
-|---|---|---|
-| 鳥 | あ、みてください！海鳥が来ました！ | Look! A seabird came by! |
-| 飛行機雲 | 飛行機だ！私も乗せてくださ〜い！ | A plane! Take me with youuu! |
-| 船 | 見えますか？船が通ってる。どこまで行くんだろう... | Can you see it? A ship. I wonder how far it's going... |
-| 雲 (静かな時間に) | 雲、ゆっくりだなあ。 | The clouds are so slow. |
-| 水平線 (静かな時間に) | 水平線、まっすぐすぎる。 | That horizon is way too straight. |
+| きっかけ              | ja                                                 | en                                                                                               |
+| --------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 鳥                    | あ、みてください！海鳥が来ました！                 | Look! A seabird came by!                                                                         |
+| 飛行機雲              | 飛行機だ！私も乗せてくださ〜い！                   | A plane! Take me with youuu!                                                                     |
+| 船                    | 見えますか？船が通ってる。どこまで行くんだろう...  | Can you see it? A ship. I wonder how far it's going...                                           |
+| 雲 (静かな時間に)     | 雲、ゆっくりだなあ。                               | The clouds are so slow.                                                                          |
+| 水平線 (静かな時間に) | 水平線、まっすぐすぎる。                           | That horizon is way too straight.                                                                |
 | 入道雲 (静かな時間に) | ここで一句。真っ白な　もくもく雲が　めちゃデカい。 | Here's a haiku: Pure white and fluffy / that big cloud piled over there / it's like, super huge. |
 
 ### 反応 (夜)
 
-| きっかけ | ja | en |
-|---|---|---|
-| 夜行便 | おっ、夜行フライト！どんな人が乗ってるんだろう・・・ | Ooh, a red-eye! I wonder who's on board... |
-| 夜行便 (1 分後) | さっきの飛行機、まだ飛んでますよ。いいなあ、旅行・・・ | That plane from earlier is still up there. Lucky... I want to travel too... |
-| 天の川 | 天の川、見たことありますか？ここなら、街の灯りがないからめちゃくちゃ綺麗に見えますね！！ | Have you ever seen the Milky Way? Out here there are no city lights, so it looks incredible!! |
+| きっかけ        | ja                                                                                       | en                                                                                            |
+| --------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| 夜行便          | おっ、夜行フライト！どんな人が乗ってるんだろう・・・                                     | Ooh, a red-eye! I wonder who's on board...                                                    |
+| 夜行便 (1 分後) | さっきの飛行機、まだ飛んでますよ。いいなあ、旅行・・・                                   | That plane from earlier is still up there. Lucky... I want to travel too...                   |
+| 天の川          | 天の川、見たことありますか？ここなら、街の灯りがないからめちゃくちゃ綺麗に見えますね！！ | Have you ever seen the Milky Way? Out here there are no city lights, so it looks incredible!! |
 
 1 分後の呼び戻しが成立するのは `NAV_LIGHTS.duration = [150, 230]` で、夜行便が渡り切るのに 2 分半〜4 分かかるため。**まだ絶対にそこにいるので、セリフが必ず本当になる。**
 
 ### 流れ星 (1 本目だけ決め打ち / 以降シャッフル / 毎回反応する)
 
-| ja | en |
-|---|---|
-| おっ流れ星！！！ *(出だし専用)* | Ooh, a shooting star!!! |
-| めっっちゃ楽しく過ごせますように！ | I hope every day is super fun! |
-| 健康に暮らせますように！ | I hope everyone stays healthy! |
-| 次のハッカソンも、うまくいきますように！ | I hope the next hackathon goes well too! |
-| 朝起きれますように！ | I hope I can get up in the morning! |
-| 夜ちゃんと寝れますように！ | I hope I actually sleep tonight! |
-| 美味しいものいっぱい食べられますように！ | I hope I get to eat lots of good food! |
+| ja                                         | en                                               |
+| ------------------------------------------ | ------------------------------------------------ |
+| おっ流れ星！！！ _(出だし専用)_            | Ooh, a shooting star!!!                          |
+| めっっちゃ楽しく過ごせますように！         | I hope every day is super fun!                   |
+| 健康に暮らせますように！                   | I hope everyone stays healthy!                   |
+| 次のハッカソンも、うまくいきますように！   | I hope the next hackathon goes well too!         |
+| 朝起きれますように！                       | I hope I can get up in the morning!              |
+| 夜ちゃんと寝れますように！                 | I hope I actually sleep tonight!                 |
+| 美味しいものいっぱい食べられますように！   | I hope I get to eat lots of good food!           |
 | ……あっ、願い事って言うと叶わないんだっけ？ | ...oh wait. Doesn't saying it out loud break it? |
-| 願い事！！……言い忘れちゃった！ | A wish!! ...ah, I forgot to actually make one! |
+| 願い事！！……言い忘れちゃった！             | A wish!! ...ah, I forgot to actually make one!   |
 
 **全画面に入って最初の 1 本は `おっ流れ星！！！` に決め打つ。**まず驚いて、願い事はその次から ── 抽選任せだと、いきなり願い事から始まる回や、落ちから始まる回ができて、**この人が流れ星に何を言う人なのかが分からないまま終わる**。決め打つのは 1 本目だけで、この一言は抽選の袋に入れない。袋に残るのは願い事の 6 本 (大小 3 対 3) と落ちの 2 つで、**2 本目でまた同じ驚き方をすることもない** ── 同じ驚きが繰り返されると、1 本目が「決めてある一言」だったことのほうが見えてしまう。言えたときだけ数えるので、黙らせてある間に降った 1 本では消費しない。全画面を出入りすると数え直す (挨拶が `また来てくれた！` になるのと同じ粒度)。
 
@@ -267,10 +267,10 @@ type ExperienceEntry = {
 
 ### 反応 (レア / 状態)
 
-| きっかけ | ja | en |
-|---|---|---|
+| きっかけ                            | ja                                 | en                               |
+| ----------------------------------- | ---------------------------------- | -------------------------------- |
 | タブから戻った (`visibilitychange`) | あ、戻ってきた！おかえりなさーい！ | Oh, you're back! Welcome baaack! |
-| 同セッションで 2 回目の全画面 | また来てくれた！ | You came back in! |
+| 同セッションで 2 回目の全画面       | また来てくれた！                   | You came back in!                |
 
 音の素材が入るまでの期間限定で、静かな時間に `波の音も聞こえたらいいのになあ。` / `I wish you could hear the waves too.` を出す。**足りないものを隠さず願いに変える。**音が入ったらこの行だけ消す。
 
@@ -280,12 +280,12 @@ type ExperienceEntry = {
 
 ### 長くいてくれた人
 
-| 滞在 | ja | en |
-|---|---|---|
-| 10 分 | まだいる！！！ もう友達ですね。 | You're STILL here!! I think we're friends now. |
-| 30 分 | 30分！すごい。よく飽きないですね。……私も同じです。 | Thirty minutes! Wow. You really don't get bored, do you. ...Same here, though. |
-| 45 分 | いつか、ほんとうにこんな景色を見に行けたらいいですね。 | I hope we get to see something like this for real someday. |
-| 1 時間 | ありがとうございます。……なんか、そう言いたくなりました！ | Thank you. ...I don't know, I just wanted to say that! |
+| 滞在   | ja                                                       | en                                                                             |
+| ------ | -------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| 10 分  | まだいる！！！ もう友達ですね。                          | You're STILL here!! I think we're friends now.                                 |
+| 30 分  | 30分！すごい。よく飽きないですね。……私も同じです。       | Thirty minutes! Wow. You really don't get bored, do you. ...Same here, though. |
+| 45 分  | いつか、ほんとうにこんな景色を見に行けたらいいですね。   | I hope we get to see something like this for real someday.                     |
+| 1 時間 | ありがとうございます。……なんか、そう言いたくなりました！ | Thank you. ...I don't know, I just wanted to say that!                         |
 
 - **音量は上げない。**「！！！」→「！」→ 無し →「！」と落ちていく。上げ続けると 4:00 以降の「時間とともに静かになる」と逆走するので、近づくのは距離のほうだけにする。最後の「！」はお礼のひと押しで、驚きの続きではない
 - **45 分は 0:30 の種明かしへの折り返し。**「いつかこんな景色を見てみたくて、つくりました。」で始まった願いが、ここで主語を増やして戻ってくる
@@ -298,11 +298,11 @@ type ExperienceEntry = {
 
 ブラウザから読めるので、相手の国の時間に反応する。「全世界に見てほしい」がそのまま機能になる。
 
-| 相手の時刻 | ja | en |
-|---|---|---|
-| 朝 | そっちはもう朝ですか？ いいなあ。 | Is it morning where you are? Nice. |
-| 夜 | そっちも、もう夜ですか？ | Is it night where you are too? |
-| 深夜 2〜4 時 | まだ起きてるんですか！？ 私もです。 | You're still up!? Same here. |
+| 相手の時刻   | ja                                  | en                                 |
+| ------------ | ----------------------------------- | ---------------------------------- |
+| 朝           | そっちはもう朝ですか？ いいなあ。   | Is it morning where you are? Nice. |
+| 夜           | そっちも、もう夜ですか？            | Is it night where you are too?     |
+| 深夜 2〜4 時 | まだ起きてるんですか！？ 私もです。 | You're still up!? Same here.       |
 
 ### 反応の総量
 
@@ -316,14 +316,15 @@ type ExperienceEntry = {
 - 反応は出来事から 1 秒以内。遅れたら出さない
 
 減衰が要るのは夜の事情による。流れ星は 2 本が別々に間隔を数える (`SHOOTING_STAR.count = 2` × `interval [14, 34]`) ので**平均 12 秒に 1 本**降り、しかも流れ星には毎回反応すると決めてある。実際に回すと **22 秒に 1 回喋り続け、沈黙が 90 秒に届かないので静かな時間の独り言が一度も出ない** ── 天の川の行も波の音も、夜は全部死んでいた。減衰を入れると 0〜5 分は 27 秒に 1 回、15 分以降は 105 秒に 1 回まで落ちて、独り言も出るようになる。昼は鳥が `[10, 40]` 秒間隔 + 渡り 16〜25 秒で 3〜4 割しか拾わないので、もともとこうはならない。
+
 - 静かな時間の独り言は、**90 秒黙ってから 1 つ。出すたびに次に要る沈黙が 30 秒ずつ延びる** (上限 5 分)。引いたら戻さない袋から選ぶので、使い切るまで同じ独り言は回ってこない
 - **手札が増えてもお喋りにはならない。**増えるのは繰り返しまでの距離だけで、口を開く条件は変わらない
 
 ### 静かにするボタン
 
-| 状態 | アイコン (lucide) | ラベル |
-|---|---|---|
-| 話す | `message-circle` | 静かにする / Quiet |
+| 状態       | アイコン (lucide)    | ラベル                  |
+| ---------- | -------------------- | ----------------------- |
+| 話す       | `message-circle`     | 静かにする / Quiet      |
 | 黙っている | `message-circle-off` | 話しかける / Talk to me |
 
 **アイコンは今の状態を映し、押すと何が起きるかはラベル (`aria-label`) が言う。**アイコンにも行き先を持たせると、話している最中に斜線付きが出て「もう黙っている」ように読める。
@@ -335,11 +336,11 @@ type ExperienceEntry = {
 
 ### 再訪した人
 
-| | 初回 | 2 回目以降 |
-|---|---|---|
-| 挨拶 | こんにちは、Riochin です！ | おかえりなさい！また来てくれて嬉しいです。 / *Welcome back! I'm so glad you came again.* |
-| 種明かし (0:30) | 出す | **出さない** |
-| ボタンの案内 (0:45) | 出す | **出さない** |
+|                     | 初回                       | 2 回目以降                                                                               |
+| ------------------- | -------------------------- | ---------------------------------------------------------------------------------------- |
+| 挨拶                | こんにちは、Riochin です！ | おかえりなさい！また来てくれて嬉しいです。 / _Welcome back! I'm so glad you came again._ |
+| 種明かし (0:30)     | 出す                       | **出さない**                                                                             |
+| ボタンの案内 (0:45) | 出す                       | **出さない**                                                                             |
 
 種明かしは**一度きりだから価値がある**。ボタンの説明も知っている人にはただの雑音。結果として**通うほどこの海は静かになる**。
 
@@ -360,6 +361,7 @@ type ExperienceEntry = {
 ### 閉じるとき
 
 見える文字は `もどる` / `Head back` (`aria-label` は「全画面表示を閉じる」のまま)。閉じ際に `またきてください。` / `Come back anytime.`
+
 ## SEO / OGP
 
 - ページごとに `next/og` で動的生成(固定画像は使わない)。作品詳細は作品タイトル入りの OGP を slug × ロケールで事前生成する

@@ -19,7 +19,11 @@ export type WorkFact = {
  * 担当が無い作品は担当を出さない。詳細ページと Markdown 出力が
  * 同じ並びになるよう、ここで組み立てる。
  */
-export function workFacts(work: Work, locale: Locale, t: Translator): WorkFact[] {
+export function workFacts(
+  work: Work,
+  locale: Locale,
+  t: Translator,
+): WorkFact[] {
   const fact = (key: WorkFact["key"], value: string): WorkFact => ({
     key,
     label: t(DICT.works[key]),

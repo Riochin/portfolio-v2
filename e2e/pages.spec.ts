@@ -78,7 +78,9 @@ test("記事のコードブロックはすべて shiki で色付けされてい�
 });
 
 test("OG 画像が PNG で返る", async ({ page, request }) => {
-  const paths = (await sitemapPaths(request)).filter((p) => p.startsWith("/ja"));
+  const paths = (await sitemapPaths(request)).filter((p) =>
+    p.startsWith("/ja"),
+  );
   for (const path of paths) {
     await page.goto(path);
     const og = await page
@@ -89,6 +91,8 @@ test("OG 画像が PNG で返る", async ({ page, request }) => {
 
     const res = await request.get(new URL(og!).pathname);
     expect(res.status(), `${path} → ${og}`).toBe(200);
-    expect(res.headers()["content-type"], `${path} → ${og}`).toContain("image/png");
+    expect(res.headers()["content-type"], `${path} → ${og}`).toContain(
+      "image/png",
+    );
   }
 });

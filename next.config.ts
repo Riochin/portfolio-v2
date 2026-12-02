@@ -19,7 +19,10 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       fallback: [
-        { source: "/articles/:slug/:name", destination: "/studio/image/:slug/:name" },
+        {
+          source: "/articles/:slug/:name",
+          destination: "/studio/image/:slug/:name",
+        },
       ],
     };
   },

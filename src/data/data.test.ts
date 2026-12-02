@@ -34,10 +34,16 @@ describe("スキルのアイコン (simple-icons)", () => {
 
 describe("画像の寸法", () => {
   const images: [string, ImageRef][] = [
-    ...getWorks().flatMap((w) => (w.image ? [[`works/${w.slug}`, w.image] as [string, ImageRef]] : [])),
+    ...getWorks().flatMap((w) =>
+      w.image ? [[`works/${w.slug}`, w.image] as [string, ImageRef]] : [],
+    ),
     ...getExperiencesByYear()
       .flatMap((g) => g.experiences)
-      .flatMap((e) => (e.image ? [[`experience/${e.slug}`, e.image] as [string, ImageRef]] : [])),
+      .flatMap((e) =>
+        e.image
+          ? [[`experience/${e.slug}`, e.image] as [string, ImageRef]]
+          : [],
+      ),
   ];
 
   it("1 枚以上ある", () => {
@@ -45,14 +51,17 @@ describe("画像の寸法", () => {
   });
 
   // 寸法は next/image に渡して CLS を防ぐためのもの。ずれると縦横比が崩れる。
-  it.each(images)("%s の width/height が public/ の実ファイルと合う", (_, image) => {
-    const bytes = readFileSync(join(process.cwd(), "public", image.src));
-    const actual = imageSize(bytes);
-    expect({ width: image.width, height: image.height }).toEqual({
-      width: actual.width,
-      height: actual.height,
-    });
-  });
+  it.each(images)(
+    "%s の width/height が public/ の実ファイルと合う",
+    (_, image) => {
+      const bytes = readFileSync(join(process.cwd(), "public", image.src));
+      const actual = imageSize(bytes);
+      expect({ width: image.width, height: image.height }).toEqual({
+        width: actual.width,
+        height: actual.height,
+      });
+    },
+  );
 });
 
 describe("作品", () => {
@@ -77,7 +86,14 @@ describe("作品の本文", () => {
   const works = getWorks();
   const slugs = new Set(works.map((w) => w.slug));
   // ロケールの接頭辞を付けずに書くサイト内のページ。
-  const PAGES = new Set(["/", "/about", "/blog", "/output", "/works", "/experience"]);
+  const PAGES = new Set([
+    "/",
+    "/about",
+    "/blog",
+    "/output",
+    "/works",
+    "/experience",
+  ]);
 
   const links = works.flatMap((w) =>
     [...w.summary, ...w.retro].flatMap((paragraph) =>
@@ -101,7 +117,9 @@ describe("作品の本文", () => {
     for (const w of works) {
       for (const paragraph of [...w.summary, ...w.retro]) {
         const hrefs = (text: string) =>
-          splitInlineLinks(text).flatMap((s) => (s.kind === "link" ? [s.href] : []));
+          splitInlineLinks(text).flatMap((s) =>
+            s.kind === "link" ? [s.href] : [],
+          );
         expect(hrefs(paragraph.en), w.slug).toEqual(hrefs(paragraph.ja));
       }
     }
