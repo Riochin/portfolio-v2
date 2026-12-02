@@ -7,7 +7,7 @@
 .DEFAULT_GOAL := help
 
 .PHONY: help install dev build start \
-        lint typecheck test e2e check \
+        lint format typecheck test e2e check \
         icons water-normals signature \
         clean
 
@@ -23,6 +23,7 @@ help:
 	@echo "  検証 -----------------------"
 	@echo "  make typecheck       # tsc --noEmit"
 	@echo "  make lint            # oxlint"
+	@echo "  make format          # oxfmt で整形"
 	@echo "  make test            # vitest"
 	@echo "  make e2e             # playwright (build して 3210 番で開く)"
 	@echo "  make check           # typecheck + lint + test + build"
@@ -53,6 +54,9 @@ typecheck:
 
 lint:
 	pnpm lint
+
+format:
+	pnpm format
 
 test:
 	pnpm test

@@ -12,6 +12,8 @@
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "test": "vitest run",
     "test:e2e": "playwright test"
   },
@@ -59,6 +61,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.185.4",
+    "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
     "tailwindcss": "^4",
     "typescript": "^6",
