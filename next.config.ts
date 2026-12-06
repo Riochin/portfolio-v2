@@ -3,6 +3,7 @@ import { OG_IMAGE_HOSTS } from "./src/lib/output/images";
 import { SPOTIFY_IMAGE_HOSTS } from "./src/lib/spotify/images";
 import { linkHeaders } from "./src/lib/link-headers";
 import { VARY_ACCEPT_HEADERS } from "./src/lib/markdown/negotiate";
+import { cspHeaders } from "./src/lib/csp";
 
 const nextConfig: NextConfig = {
   // dev のインジケータ (左下の N)。studio が文字数を左下に置くので右下へ。
@@ -54,8 +55,9 @@ const nextConfig: NextConfig = {
   // エージェント向けの Link ヘッダー (RFC 8288) と、同じ URL が Accept で
   // HTML と Markdown に分かれることを伝える Vary (proxy.ts)。
   // 中身は lib/link-headers.ts と lib/markdown/negotiate.ts。
+  // CSP はまだ Report-Only (lib/csp.ts)。違反は GA に送って様子を見る。
   async headers() {
-    return [...linkHeaders(), ...VARY_ACCEPT_HEADERS];
+    return [...linkHeaders(), ...VARY_ACCEPT_HEADERS, ...cspHeaders()];
   },
 
   images: {
