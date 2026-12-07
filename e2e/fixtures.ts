@@ -3,8 +3,10 @@ import { test as base, expect, type Page } from "@playwright/test";
 /**
  * 各テストの間に起きたエラーを集め、終わったら 0 件であることを確かめる。
  *
- * 拾うのは、ページの未処理の例外、console.error、それと自分のサイトから返った
- * 4xx / 5xx。外部のホスト (Spotify のジャケット、OGP の画像など) から来たものは
+ * 拾うのは、ページの未処理の例外、console.error、自分のサイトから返った
+ * 4xx / 5xx、それと CSP の違反。CSP はまだ Report-Only (lib/csp.ts) で、
+ * 違反は console に info でしか出ないので、イベントを直接拾う。
+ * ここで 0 件にしておけば、効かせたときに壊れるものが無いと言える。外部のホスト (Spotify のジャケット、OGP の画像など) から来たものは
  * 数えない ── 他所のサイトの都合で落ちるテストにしないため。
  */
 type Fixtures = {
@@ -28,6 +30,7 @@ export const test = base.extend<Fixtures>({
     async ({ page }, provide) => {
       const errors: string[] = [];
       watch(page, errors);
+      await watchCsp(page, errors);
       await provide(errors);
     },
     { auto: true },
@@ -57,6 +60,19 @@ function watch(page: Page, errors: string[]) {
     if (url.hostname !== "localhost" || response.status() < 400) return;
     if (allowed.get(errors)?.includes(url.pathname)) return;
     errors.push(`${response.status()} ${url.pathname}${url.search}`);
+  });
+}
+
+async function watchCsp(page: Page, errors: string[]) {
+  await page.exposeFunction("__reportCspViolation", (message: string) =>
+    errors.push(`csp: ${message}`),
+  );
+  await page.addInitScript(() => {
+    document.addEventListener("securitypolicyviolation", (e) => {
+      const report = (window as unknown as Record<string, unknown>)
+        .__reportCspViolation as (message: string) => void;
+      report(`${e.effectiveDirective} ${e.blockedURI} (${location.pathname})`);
+    });
   });
 }
 

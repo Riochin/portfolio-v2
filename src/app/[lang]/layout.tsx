@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Zen_Maru_Gothic, Alex_Brush } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { CspViolationReporter } from "@/components/analytics/CspViolationReporter";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { MorphHistoryBridge } from "@/components/layout/MorphHistoryBridge";
@@ -103,6 +104,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         </ThemeProvider>
       </body>
       {GA_ID ? <GoogleAnalytics gaId={GA_ID} /> : null}
+      {/* CSP (Report-Only) の違反を GA に送る。送り先がない dev では
+          ブラウザのコンソールに出る分で足りるので置かない。 */}
+      {GA_ID ? <CspViolationReporter /> : null}
     </html>
   );
 }

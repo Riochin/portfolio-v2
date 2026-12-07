@@ -94,3 +94,17 @@ test.describe("本番では閉じている", () => {
     await expect(page.locator("h1")).toBeVisible();
   });
 });
+
+test.describe("CSP", () => {
+  test("ページに Report-Only の CSP が付いている", async ({ request }) => {
+    const res = await request.get("/ja");
+    const headers = res.headers();
+    // まだ効かせていない。効かせるときはこのテストも書き換える。
+    expect(headers["content-security-policy"]).toBeUndefined();
+    const csp = headers["content-security-policy-report-only"];
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("frame-ancestors 'none'");
+    // 本番ビルドに dev 用の緩みが混じっていない
+    expect(csp).not.toContain("'unsafe-eval'");
+  });
+});
