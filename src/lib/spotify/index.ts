@@ -1,4 +1,4 @@
-import { PER_RANGE, POOL_SIZE, TIME_RANGES } from "./config";
+import { PER_RANGE, POOL_SIZE, RETRY_DELAYS_MS, TIME_RANGES } from "./config";
 import { allowArtworkUrl } from "./images";
 import type { TopTrack } from "./types";
 
@@ -20,6 +20,51 @@ type Credentials = {
   clientSecret: string;
   refreshToken: string;
 };
+
+const sleep = (ms: number) =>
+  new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/**
+ * もう一度頼めば通る見込みのある応答か。
+ *
+ * 5xx は Spotify 側の一時的な不調 (実際に踏んだのは 503)。429 は叩きすぎ。
+ * どちらも同じ要求をそのまま送り直せる。4xx のうち 429 以外 ──
+ * invalid_grant で 400、スコープ違いで 403 ── は何度送っても同じなので、
+ * 待つだけ無駄に終わる。
+ */
+function isRetryable(status: number): boolean {
+  return status === 429 || status >= 500;
+}
+
+/**
+ * 一時的な失敗なら少し待って取り直す fetch。待ち方は config.ts。
+ *
+ * 429 の Retry-After は見ない。Spotify が数十秒を指してくることがあり、
+ * 素直に従うとビルドがその分止まる ── ビルド時に 1 回取るだけの用途では、
+ * 待たされるより曲の欄が消える方がましなので、固定の待ち時間で諦める。
+ *
+ * 最後の試行の応答と例外はそのまま返す・投げる。呼び出し側が組み立てる
+ * エラーの文面 (状態コード入り) をここで奪わないため。
+ */
+async function fetchWithRetry(
+  label: string,
+  input: URL | string,
+  init?: RequestInit,
+): Promise<Response> {
+  for (let attempt = 0; ; attempt++) {
+    const isLast = attempt >= RETRY_DELAYS_MS.length;
+    try {
+      const res = await fetch(input, init);
+      if (isLast || res.ok || !isRetryable(res.status)) return res;
+      console.warn(`[spotify] ${label} failed: ${res.status}, retrying`);
+    } catch (error) {
+      // 名前解決やコネクションの失敗。これも取り直す対象にする。
+      if (isLast) throw error;
+      console.warn(`[spotify] ${label} threw, retrying:`, error);
+    }
+    await sleep(RETRY_DELAYS_MS[attempt]);
+  }
+}
 
 /**
  * 認可情報。3 つ揃っていなければ「Spotify 連携なし」として扱う。
@@ -51,7 +96,7 @@ async function fetchAccessToken(credentials: Credentials): Promise<string> {
     `${credentials.clientId}:${credentials.clientSecret}`,
   ).toString("base64");
 
-  const res = await fetch(TOKEN_ENDPOINT, {
+  const res = await fetchWithRetry("token refresh", TOKEN_ENDPOINT, {
     method: "POST",
     headers: {
       authorization: `Basic ${basic}`,
@@ -105,7 +150,7 @@ async function fetchRange(
   url.searchParams.set("time_range", timeRange);
   url.searchParams.set("limit", String(POOL_SIZE));
 
-  const res = await fetch(url, {
+  const res = await fetchWithRetry(`top tracks (${timeRange})`, url, {
     headers: { authorization: `Bearer ${accessToken}` },
   });
   if (!res.ok) {
