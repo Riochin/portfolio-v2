@@ -1,6 +1,4 @@
-import { fetchSpeakerDeckItems } from "./speakerdeck";
-import { fetchZennItems } from "./zenn";
-import { fetchQiitaItems } from "./qiita";
+import { createOutputFeeds } from "./feeds";
 import { fetchOgImage } from "./ogp";
 import { getSelfOutputItems } from "./self";
 import type { Locale } from "@/lib/i18n/config";
@@ -30,29 +28,31 @@ export type OutputData = {
 };
 
 /**
+ * 外部フィードを全部取りに行き、category ごとに分ける。
+ * どれか 1 つが落ちても他は出す (落ちたものはログだけ残して空扱い)。
+ */
+async function fetchFeeds(): Promise<OutputData> {
+  const feeds = createOutputFeeds();
+  const results = await Promise.allSettled(feeds.map((feed) => feed.fetch()));
+
+  const data: OutputData = { talks: [], articles: [] };
+  results.forEach((result, i) => {
+    if (result.status === "rejected") {
+      console.error("[output] source fetch failed:", result.reason);
+      return;
+    }
+    data[feeds[i].category].push(...result.value);
+  });
+  return data;
+}
+
+/**
  * locale を取るのは自前記事のリンク先を組み立てるためだけ。
  * 呼び出し元は /[lang]/output/page.tsx とトップ (getRecentOutputs) だけなので、
  * src/data/ のアクセサ層に課している「同期・ロケール非依存」の制約はここには及ばない。
  */
 export async function getOutputItems(locale: Locale): Promise<OutputData> {
-  const [speakerdeck, zenn, qiita] = await Promise.allSettled([
-    fetchSpeakerDeckItems(),
-    fetchZennItems(),
-    fetchQiitaItems(),
-  ]);
-
-  for (const result of [speakerdeck, zenn, qiita]) {
-    if (result.status === "rejected") {
-      console.error("[output] source fetch failed:", result.reason);
-    }
-  }
-
-  const talks =
-    speakerdeck.status === "fulfilled" ? [...speakerdeck.value] : [];
-  const articles = [
-    ...(zenn.status === "fulfilled" ? zenn.value : []),
-    ...(qiita.status === "fulfilled" ? qiita.value : []),
-  ];
+  const { talks, articles } = await fetchFeeds();
 
   const [talksWithThumbnails, articlesWithThumbnails] = await Promise.all([
     withThumbnails(talks),
@@ -82,29 +82,11 @@ export async function getRecentOutputs(
   locale: Locale,
   counts: { talks: number; articles: number },
 ): Promise<OutputData> {
-  const [speakerdeck, zenn, qiita] = await Promise.allSettled([
-    fetchSpeakerDeckItems(),
-    fetchZennItems(),
-    fetchQiitaItems(),
-  ]);
-
-  for (const result of [speakerdeck, zenn, qiita]) {
-    if (result.status === "rejected") {
-      console.error("[output] source fetch failed:", result.reason);
-    }
-  }
+  const { talks, articles } = await fetchFeeds();
 
   return {
-    talks: await withThumbnails(
-      (speakerdeck.status === "fulfilled" ? [...speakerdeck.value] : [])
-        .sort(byDateDesc)
-        .slice(0, counts.talks),
-    ),
-    articles: [
-      ...(zenn.status === "fulfilled" ? zenn.value : []),
-      ...(qiita.status === "fulfilled" ? qiita.value : []),
-      ...getSelfOutputItems(locale),
-    ]
+    talks: await withThumbnails(talks.sort(byDateDesc).slice(0, counts.talks)),
+    articles: [...articles, ...getSelfOutputItems(locale)]
       .sort(byDateDesc)
       .slice(0, counts.articles),
   };
