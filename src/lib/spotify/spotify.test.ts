@@ -69,9 +69,11 @@ beforeEach(() => {
   });
   vi.stubGlobal("fetch", fetchMock);
   vi.spyOn(console, "error").mockImplementation(() => {});
+  vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
@@ -161,5 +163,76 @@ describe("getTopTracks", () => {
       async () => new Response("bad", { status: 400 }),
     );
     expect(await getTopTracks()).toEqual([]);
+    // 400 は何度送っても同じなので、取り直さずその場で諦める
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  describe("一時的な失敗", () => {
+    /** time_range が range の呼び出しだけ、最初の times 回を status で返す。 */
+    const failFirst = (range: string, times: number, status: number) => {
+      let left = times;
+      const flaky = vi.fn(async (input: string | URL, init?: RequestInit) => {
+        const url = new URL(String(input));
+        if (url.searchParams.get("time_range") === range && left > 0) {
+          left--;
+          return new Response("busy", { status });
+        }
+        // fetchMock の型は引数を持たないので、素の fetch として呼ぶ
+        return (fetchMock as unknown as typeof fetch)(input, init);
+      });
+      vi.stubGlobal("fetch", flaky);
+      return flaky;
+    };
+
+    /** 待ち時間を飛ばして取得を終わらせる。 */
+    const runWithTimersSkipped = async () => {
+      vi.useFakeTimers();
+      const pending = getTopTracks();
+      await vi.advanceTimersByTimeAsync(10_000);
+      return pending;
+    };
+
+    it("503 なら待って取り直す", async () => {
+      const flaky = failFirst("long_term", 1, 503);
+      const tracks = await runWithTimersSkipped();
+
+      // 取り直しが通るので、1 回も落ちなかったときと同じ 6 曲になる
+      expect(tracks.map((t) => t.id)).toEqual([
+        "l5",
+        "l3",
+        "s1",
+        "s2",
+        "s3",
+        "l4",
+      ]);
+      // トークン 1 + short 1 + long 2 (503 と取り直し)
+      expect(flaky).toHaveBeenCalledTimes(4);
+    });
+
+    it("429 も取り直す", async () => {
+      const flaky = failFirst("short_term", 1, 429);
+      const tracks = await runWithTimersSkipped();
+      expect(tracks.map((t) => t.id)).toEqual([
+        "l5",
+        "l3",
+        "s1",
+        "s2",
+        "s3",
+        "l4",
+      ]);
+      expect(flaky).toHaveBeenCalledTimes(4);
+    });
+
+    it("取り直しても駄目なら空にする。回数は打ち止めになる", async () => {
+      const flaky = failFirst("long_term", 99, 503);
+      expect(await runWithTimersSkipped()).toEqual([]);
+
+      const longCalls = flaky.mock.calls.filter(
+        ([input]) =>
+          new URL(String(input)).searchParams.get("time_range") === "long_term",
+      );
+      // 1 回目 + 取り直し 2 回で打ち止め
+      expect(longCalls).toHaveLength(3);
+    });
   });
 });
