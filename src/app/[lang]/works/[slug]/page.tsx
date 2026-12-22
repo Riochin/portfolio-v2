@@ -141,7 +141,9 @@ export default async function WorkDetailPage({
         {workFacts(work, locale, t).map((fact) => (
           <section key={fact.key} className="mt-8">
             <h2 className={LABEL_HEADING}>{fact.label}</h2>
-            <p className="mt-2">{fact.value}</p>
+            <p className="mt-2">
+              <InlineText text={fact.value} locale={locale} />
+            </p>
           </section>
         ))}
 
