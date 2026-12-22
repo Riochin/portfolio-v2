@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { useCollapseMotion } from "@/lib/useCollapseMotion";
+import { usePreloadTileImages } from "./usePreloadTileImages";
 
 /** 1 件ごとの出現ディレイ。DOM 順 = 左上から右下の順になる。 */
 const STAGGER_MS = 60;
@@ -25,6 +26,12 @@ const PREVIEW_COUNT = 5;
  * ハイドレーションの瞬間に 5 件が 3 件へ縮む瞬きが出る。
  */
 const MOBILE_PREVIEW_COUNT = 3;
+
+/** いまの画面幅で、畳んだときに残る件数。 */
+const previewCountNow = () =>
+  window.matchMedia("(width < 40rem)").matches
+    ? MOBILE_PREVIEW_COUNT
+    : PREVIEW_COUNT;
 
 /**
  * 「もっとみる」を開いているかをセクションごとに控えておく場所。
@@ -52,6 +59,7 @@ export function TileGrid<T>({
   items,
   getKey,
   renderTile,
+  getImageSrc,
   moreLabel,
   lessLabel,
   priorityCount = 0,
@@ -62,6 +70,8 @@ export function TileGrid<T>({
   items: readonly T[];
   getKey: (item: T) => string;
   renderTile: (item: T, options: { priority: boolean }) => ReactNode;
+  /** タイルに敷く写真。畳んだぶんを先に読むのに使う。 */
+  getImageSrc: (item: T) => string | undefined;
   moreLabel: string;
   lessLabel: string;
   /**
@@ -87,6 +97,13 @@ export function TileGrid<T>({
   // 降りる)。視点をボタンに固定するのもこの中。
   const buttonRef = useRef<HTMLButtonElement>(null);
   const collapse = useCollapseMotion(buttonRef);
+  usePreloadTileImages({
+    buttonRef,
+    enabled: !expanded,
+    items,
+    getKeepCount: previewCountNow,
+    getImageSrc,
+  });
   const toggle = () => {
     if (!expanded) {
       // 開く側は今までどおり。1 件ずつ reveal-rise で出す手応えを残す。
@@ -96,10 +113,7 @@ export function TileGrid<T>({
     }
     // 1 列では 3 件しか残らない (4 件目以降は max-sm:hidden で伏せる)。
     // どこから先が消えるかは押した時点の幅で決まる。
-    const keepCount = window.matchMedia("(width < 40rem)").matches
-      ? MOBILE_PREVIEW_COUNT
-      : PREVIEW_COUNT;
-    collapse(keepCount, () => {
+    collapse(previewCountNow(), () => {
       expandedBySection.set(sectionKey, false);
       setExpanded(false);
     });

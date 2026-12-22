@@ -8,7 +8,8 @@ import { ClampedTitle } from "@/components/tiles/ClampedTitle";
 import { MorphFrame } from "@/components/tiles/MorphFrame";
 
 /** 一覧 (2〜3 列) に並べるときの sizes。 */
-const SIZES_GRID = "(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw";
+export const SIZES_GRID =
+  "(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw";
 /** トップの compact (2 列〜xl で 4 列) に並べるときの sizes。 */
 const SIZES_COMPACT = "(max-width: 1280px) 50vw, 25vw";
 
