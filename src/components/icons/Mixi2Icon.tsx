@@ -1,8 +1,12 @@
+import { useId, type CSSProperties } from "react";
+
 /**
  * mixi2 のシンボル。他のブランドと違い単色ではなくグラデーションなので、
- * ホバー時のブランド色を site.ts が `url(#mixi2-brand)` で指せるよう defs を持たせる。
- * サイドバーとモバイルメニューで 2 回描かれ id が重複するが、
- * 中身が同一なのでどちらを参照しても見た目は変わらない。
+ * ホバー時のブランド色 (--brand) は site.ts ではなくここで自分の defs に向ける。
+ *
+ * id は描画ごとに分ける。サイドバー・フッター・モバイルメニューで同じ id を
+ * 使い回すと、url(#...) は文書の先頭 ── モバイルでは display: none の
+ * サイドバー側 ── を指し、塗りが無効になってホバー中に消える。
  */
 export function Mixi2Icon({
   size = 24,
@@ -11,6 +15,9 @@ export function Mixi2Icon({
   size?: number;
   className?: string;
 }) {
+  const id = useId();
+  const brand = `url(#${id})`;
+
   return (
     <svg
       width={size}
@@ -18,11 +25,12 @@ export function Mixi2Icon({
       viewBox="0 0 24 24"
       fill="currentColor"
       className={className}
+      style={{ "--brand": brand, "--brand-dark": brand } as CSSProperties}
       aria-hidden="true"
     >
       <defs>
         <linearGradient
-          id="mixi2-brand"
+          id={id}
           x1="5.95987"
           y1="6.31969"
           x2="20.0358"

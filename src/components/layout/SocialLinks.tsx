@@ -60,7 +60,8 @@ export function SocialLinks({
                 className="group relative block text-foreground before:absolute before:-inset-[7px] before:content-['']"
               >
                 {/* fill を currentColor から差し替えるので、色の変化は svg 側で受ける。
-                  ブランド色が url(#...) のときも fill なら同じ書き方で通る。
+                  グラデーションの mixi2 も fill なら同じ書き方で通る
+                  (--brand はアイコン側が自分の url(#...) で上書きする)。
                   拡大はやめて、待機中に少し落とした濃度をホバーで戻す
                   フェードだけにしてある。fill と opacity が同じ長さで
                   重なるので、色がじわっと差してくるように見える。 */}
