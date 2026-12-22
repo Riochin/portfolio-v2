@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { DetailPager, PAGER_BACK_LINK } from "@/components/layout/DetailPager";
 import { BackLink } from "@/components/layout/BackLink";
 import { PageShell } from "@/components/layout/PageShell";
 import { ExpandableImage } from "@/components/media/ExpandableImage";
 import { InlineText } from "@/components/works/InlineText";
 import { workImageTransitionName } from "@/components/works/workImageTransition";
+import { WorkLinkList } from "@/components/works/WorkLinkList";
 import { workFacts } from "@/lib/work-meta";
 import {
   getExperienceBySlug,
@@ -14,7 +15,6 @@ import {
   getWorkNeighbors,
   getWorkSlugs,
 } from "@/data";
-import type { WorkLinks } from "@/data/types";
 import { formatYearMonth } from "@/lib/date";
 import { DICT } from "@/lib/i18n/dictionary";
 import { buildPageMetadata } from "@/lib/i18n/metadata";
@@ -48,13 +48,6 @@ export async function generateMetadata({
 const SECTION_HEADING =
   "border-b border-border pb-[0.4rem] text-lg leading-normal font-bold";
 const LABEL_HEADING = "text-sm font-bold text-muted-foreground";
-
-const LINK_ORDER = [
-  "demo",
-  "repo",
-  "article",
-  "slides",
-] as const satisfies readonly (keyof WorkLinks)[];
 
 export default async function WorkDetailPage({
   params,
@@ -117,7 +110,8 @@ export default async function WorkDetailPage({
         )}
 
         <h1 className="text-2xl font-bold">{t(work.title)}</h1>
-        <p className="mt-2 leading-relaxed">{t(work.tagline)}</p>
+        <p className="my-5 leading-relaxed">{t(work.tagline)}</p>
+        <WorkLinkList links={work.links} />
 
         {(
           [
@@ -186,28 +180,6 @@ export default async function WorkDetailPage({
             </ul>
           </section>
         )}
-
-        <div className="mt-8 flex flex-wrap gap-4 text-sm">
-          {LINK_ORDER.map((key) => {
-            const href = work.links[key];
-            if (!href) return null;
-            return (
-              <a
-                key={key}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent transition-opacity hover:opacity-70"
-              >
-                {t(DICT.works[key])}
-                <ExternalLink
-                  size={14}
-                  className="ml-1 inline-block align-baseline opacity-60"
-                />
-              </a>
-            );
-          })}
-        </div>
 
         {related && (
           <section className="mt-8 rounded-xl border border-border bg-surface p-4 text-sm">
