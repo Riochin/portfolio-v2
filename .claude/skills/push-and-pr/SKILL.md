@@ -1,6 +1,6 @@
 ---
 name: push-and-pr
-description: このブランチのコミットを origin に push して、main への Pull Request を作る。「push して PR 作って」「PR 出して」「そろそろ上げて」「この回をまとめて PR に」のように、作業が一区切りして GitHub に上げる話が出たら必ずこの skill を使う。PR 本文をこのリポジトリの型 (導入 → やったこと → 確認) で書き、変更前後のスクリーンショットを添え、gh pr edit が壊れている件などの地雷も避ける。PR 本文だけを直したいときにもこの skill の「あとから本文を直す」を読む。
+description: このブランチのコミットを origin に push して、main への Pull Request を作る。「push して PR 作って」「PR 出して」「そろそろ上げて」「この回をまとめて PR に」のように、作業が一区切りして GitHub に上げる話が出たら必ずこの skill を使う。PR 本文をこのリポジトリの型 (導入 → やったこと → 確認) で書き、変更前後のスクリーンショットを添える。PR 本文だけを直したいときにもこの skill の「あとから本文を直す」を読む。
 ---
 
 # push して PR を作る
@@ -131,20 +131,29 @@ gh pr create --base main --title "<タイトル>" --body-file "$BODY" \
 `--attach` がアップロードして URL に差し替える。参照していない画像は本文の末尾に付く。
 一部のアップロードに失敗しても PR は作られるので、作ったあとに本文を読み、`./` のままの参照が残っていないか確かめる。
 
-`gh pr create --body-file` は問題なく通る。壊れているのは `edit` 側だけ。
-
 ## 8. 作ったあと
 
 URL を報告して終わり。マージはユーザーがやる。
 
 ### あとから本文を直す
 
-**`gh pr edit --body-file` はこのリポジトリでは使えない。**
-Projects (classic) 廃止の GraphQL エラーで落ちるのに **終了コードには出ず、本文も差し替わらない。**
-成功したように見えるので気づけない。REST を直に叩く。
+今の本文を取り出して直し、`gh pr edit` で差し替える。取り出した本文では画像がアップロード済みの URL に
+なっているので、そのまま残す。足す画像だけを `./` で参照し、`--attach` に渡す。
 
 ```bash
-python3 -c "import json,io;print(json.dumps({'body':io.open('$BODY',encoding='utf-8').read()}))" > /tmp/pr-body.json
-gh api repos/Riochin/portfolio-v2/pulls/<n> -X PATCH --input /tmp/pr-body.json -q .html_url
-gh pr view <n> --json body -q .body | head -5   # 反映を必ず目で確かめる
+gh pr view <n> --json body -q .body > "$BODY"
+# $BODY を直してから
+gh pr edit <n> --body-file "$BODY" --attach ./after-<名前>.png   # 画像を足さないなら --attach は要らない
+gh pr view <n> --json body -q .body   # 反映を必ず目で確かめる
+```
+
+コミットを足したときは、導入のコミット数と「確認」の結果も今の状態に合わせる。
+
+**反映の確認は省かない。** 古い gh の `gh pr edit` は、Projects (classic) 廃止の GraphQL エラーで
+本文を差し替えないまま、終了コードでは成功したように見えた (2.103.3 では直っている)。
+変わっていなければ REST を直に叩く。
+
+```bash
+python3 -c "import json,io,sys;print(json.dumps({'body':io.open(sys.argv[1],encoding='utf-8').read()}))" "$BODY" > "$BODY.json"
+gh api repos/Riochin/portfolio-v2/pulls/<n> -X PATCH --input "$BODY.json" -q .html_url
 ```
