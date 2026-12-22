@@ -14,6 +14,27 @@ const other = (page: Page) =>
 const firstTile = (page: Page) => page.locator("main ul > li").first();
 const scrollY = (page: Page) => page.evaluate(() => window.scrollY);
 
+/**
+ * WebGL が無い端末として開かせ、トップのヒーローを静止画にする。
+ *
+ * CI には GPU が無く、空の描き始めがほかのテストと重なるとメインスレッドが
+ * 詰まる。リンクを押しても遷移が済むまで 10 秒かかることがあり、5 秒の待ちを
+ * 越えて落ちていた。空そのものは hero.spec.ts が単独で見ている。
+ */
+async function withoutWebGL(page: Page) {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      type: string,
+      ...rest: unknown[]
+    ) {
+      if (type.startsWith("webgl")) return null;
+      return Reflect.apply(original, this, [type, ...rest]);
+    } as typeof original;
+  });
+}
+
 /** 一覧をスクロールしてから作品を開く。開く直前の位置を返す。 */
 async function openFromList(page: Page): Promise<number> {
   await page.goto("/ja/works");
@@ -74,6 +95,7 @@ test("直リンクで着いたら、渡ったあとも一覧へ進む", async ({
 test("トップの年表から開いた作品の「ほかの作品も見る」は、一覧を普通に開いたときの動きで進む", async ({
   page,
 }) => {
+  await withoutWebGL(page);
   await page.goto("/ja");
   await page.locator('main a[href="/ja/works/off"]').first().click();
   await expect(page).toHaveURL(DETAIL);
