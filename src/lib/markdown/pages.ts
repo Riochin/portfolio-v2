@@ -210,7 +210,7 @@ function work(locale: Locale, t: Translator, slug: string): string | undefined {
     ...entry.retro.map((paragraph) => paragraphText(locale, t(paragraph))),
     ...workFacts(entry, locale, t).flatMap((fact) => [
       `## ${fact.label}`,
-      fact.value,
+      paragraphText(locale, fact.value),
     ]),
     `## ${t(DICT.works.stack)}`,
     getSkills(entry.stack)
