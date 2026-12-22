@@ -219,6 +219,88 @@ export const WORKS = {
     },
   },
 
+  tidy: {
+    title: { ja: "Tidy", en: "Tidy" },
+    tagline: {
+      ja: "みんなのスマホがピースになる、並べて1枚の絵や映像を完成させる協力パズルゲーム",
+      en: "A co-op puzzle game where everyone's phones become the pieces of one big picture or video",
+    },
+    summary: [
+      {
+        ja: "スマホやタブレットの1台1台がピースになる、協力型のジグソーパズルです。ばらばらの画面を正しく並べると、1枚の大きな絵や映像になります。",
+        en: "A co-op jigsaw puzzle where each phone or tablet is a piece. Arrange the scattered screens correctly and they form one big picture or video.",
+      },
+      {
+        ja: "アプリのインストールは不要で、QRコードか4桁のコードからブラウザで参加できます。隣り合う2台の画面に指を置いて境目に向かってつまむと、並べ方が合っているかがわかります。画面の実寸に合わせて表示するので、機種や大きさが違う端末が混ざっていても絵がつながります。",
+        en: "There's no app to install: players join in the browser with a QR code or a four-digit code. Put a finger on each of two neighboring screens and pinch toward the seam to check whether they're placed correctly. Everything is drawn to each screen's physical size, so the picture lines up even across different models and sizes.",
+      },
+      {
+        ja: "映像は管理者のブラウザで端末ごとに切り出してエンコードし、CloudflareのMoQ relayを通して各端末へ届けます。部屋の状態と時刻の基準はDurable Objectsが持ち、全端末の再生をそろえています。",
+        en: "The host's browser crops and encodes the video for each device, then delivers it through Cloudflare's MoQ relay. Durable Objects hold the room state and the reference clock that keeps playback in sync across every device.",
+      },
+    ],
+    retro: [],
+    category: "hackathon",
+    hackathon: {
+      event: {
+        ja: "ハックツハッカソン ティラノカップ 2026",
+        en: "Hack'z Hackathon Tyranno Cup 2026",
+      },
+      teamSize: 4,
+      start: "2026-12-10",
+      end: "2026-12-20",
+    },
+    role: {
+      ja: "PM・フロントエンド・バックエンド",
+      en: "PM / Frontend / Backend",
+    },
+    stack: [
+      "typescript",
+      "react",
+      "hono",
+      "cloudflare",
+      "websocket",
+      "terraform",
+    ],
+    links: {
+      repo: "https://github.com/karaokebu/tidy",
+      demo: "https://tidy.stream",
+      article: "https://topaz.dev/projects/hfrb9cnbbybapssq",
+    },
+    image: {
+      src: "/works/tidy.webp",
+      width: 1200,
+      height: 750,
+      alt: {
+        ja: "Tidy のメインビジュアル。並べたスマホとタブレットに1枚の写真が映っている",
+        en: "Tidy key visual: one photo spread across phones and a tablet placed side by side",
+      },
+    },
+    awards: [
+      {
+        event: {
+          ja: "ハックツハッカソン ティラノカップ 2026",
+          en: "Hack'z Hackathon Tyranno Cup 2026",
+        },
+        prize: { ja: "最優秀賞", en: "Grand Prize" },
+        rank: "grand",
+        date: "2026-12",
+        day: "20",
+      },
+      {
+        event: {
+          ja: "ハックツハッカソン ティラノカップ 2026",
+          en: "Hack'z Hackathon Tyranno Cup 2026",
+        },
+        prize: { ja: "dip賞", en: "dip Award" },
+        rank: "sponsor",
+        sponsor: { ja: "ディップ", en: "dip" },
+        date: "2026-12",
+        day: "20",
+      },
+    ],
+  },
+
   yorido: {
     title: { ja: "Yorido", en: "Yorido" },
     tagline: {
