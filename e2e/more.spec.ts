@@ -73,3 +73,64 @@ for (const { name, viewport, keepCount } of [
     });
   });
 }
+
+for (const { name, width, keepCount } of [
+  { name: "2 列以上", width: 1280, keepCount: 5 },
+  { name: "1 列", width: 375, keepCount: 3 },
+]) {
+  test(`「もっとみる」で現れるタイルだけが順に上から降りる (${name})`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/ja/works");
+    const lists = page.locator("main ul");
+    const index = await lists.evaluateAll((elements) =>
+      elements.findIndex((el) => el.querySelector("button")?.offsetParent),
+    );
+    const list = lists.nth(index);
+
+    /** 押した直後に動き出したタイルの番号・出だしの位置・待ち時間。 */
+    const open = () =>
+      list.evaluate(async (ul) => {
+        ul.querySelector("button")!.click();
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        return [...ul.children].flatMap((li, i) =>
+          li
+            .getAnimations()
+            .filter((a) => a.playState !== "finished")
+            .map((a) => ({
+              index: i,
+              from: (a.effect as KeyframeEffect).getKeyframes()[0].transform,
+              delay: a.effect!.getTiming().delay,
+            })),
+        );
+      });
+
+    const settled = () =>
+      list.evaluate((ul) =>
+        Promise.all(
+          ul.getAnimations({ subtree: true }).map((a) => a.finished),
+        ).then(() => undefined),
+      );
+    await settled();
+
+    const first = await open();
+    expect(first.length).toBeGreaterThan(0);
+    expect(first).toEqual(
+      first.map((_, i) => ({
+        index: keepCount + i,
+        from: "translateY(-20px)",
+        delay: i * 60,
+      })),
+    );
+
+    // 畳んでからもう一度開いても同じように降りる
+    await settled();
+    await list.getByRole("button", { name: "とじる" }).click();
+    await expect(
+      list.getByRole("button", { name: /もっとみる/ }),
+    ).toBeVisible();
+    await settled();
+    expect(await open()).toEqual(first);
+  });
+}

@@ -376,6 +376,36 @@ html[data-vt="theme"] .chrome-toggle-out .theme-icon {
     var(--reveal-delay, 0ms) backwards;
 }
 
+/* 「もっとみる」を押して現れるタイルは、同じ尺と曲線で上から降ろす。
+   -narrow は 1 列でだけ畳まれているタイル (4・5 件目) 用。2 列以上では
+   押す前から見えているので、そこで再生し直さないよう幅で絞る。 */
+@keyframes reveal-fall {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+.reveal-fall {
+  animation: reveal-fall 400ms cubic-bezier(0.33, 1, 0.68, 1)
+    var(--reveal-delay, 0ms) backwards;
+}
+
+@media (width < 40rem) {
+  .reveal-fall,
+  .reveal-fall-narrow {
+    animation: reveal-fall 400ms cubic-bezier(0.33, 1, 0.68, 1)
+      var(--reveal-delay-sm, 0ms) backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-fall,
+  .reveal-fall-narrow {
+    animation: none;
+  }
+}
+
 /* 1 列のときだけ前に並ぶ枚数が違うもの (Works の「もっとみる」は 5 枚の次
    ではなく 3 枚の次に出る) のための逃がし口。--reveal-delay-sm を持っていない
    要素は今までどおり --reveal-delay をそのまま使う。 */
