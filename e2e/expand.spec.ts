@@ -5,6 +5,7 @@ const PAGES = [
   ["about", "/ja/about"],
   ["works の詳細", "/ja/works/off"],
   ["experience", "/ja/experience"],
+  ["ブログ本文", "/ja/blog/hackathon-presentation-mindset"],
 ] as const;
 
 for (const [name, path] of PAGES) {

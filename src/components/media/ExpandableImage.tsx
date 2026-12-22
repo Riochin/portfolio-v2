@@ -26,7 +26,7 @@ const CLOSE_TYPE = "image-close";
 
 /**
  * 押すと画面中央で拡大する画像。About のプロフィール写真、Works の詳細の
- * サムネイル、Experience の写真が共有する。
+ * サムネイル、Experience の写真、ブログ本文の画像が共有する。
  *
  * 演出は Works の一覧タイル -> 詳細 hero と同じ ViewTransition のモーフ。
  * 枠がその場から画面中央へ膨らみ、閉じると同じ道を逆に辿って元の位置に

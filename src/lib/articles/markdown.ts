@@ -6,6 +6,7 @@ import { rehypeDemoteH1 } from "./rehype-demote-h1";
 import { rehypeLowercaseLang } from "./rehype-lowercase-lang";
 import { rehypeUnwrapImage } from "./rehype-unwrap-image";
 import { rehypeImageSize } from "./rehype-image-size";
+import { rehypeLinkedImage } from "./rehype-linked-image";
 import { rehypeLinkCard } from "./rehype-link-card";
 import { CODE_THEMES, getHighlighter } from "./highlighter";
 import type { Options } from "react-markdown";
@@ -37,6 +38,8 @@ export async function articleMarkdownOptions(
       // こちらはリンクだけの段落をカードに差し替える。
       [rehypeLinkCard, { locale }],
       rehypeImageSize,
+      // リンクの中の画像は拡大ボタンにしない。その印を付けておく。
+      rehypeLinkedImage,
       // 言語名の大小を均してから shiki に渡す。
       rehypeLowercaseLang,
       [
