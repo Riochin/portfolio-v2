@@ -2,7 +2,7 @@ import { BACK_TRANSITION_TYPE } from "./morph";
 
 /**
  * 作品・記事の詳細 -> 一覧 (トップの「作ったもの」も含む) のブラウザバックで、
- * MorphFrame のモーフを React を通さずに走らせる。MorphHistoryBridge から呼ぶ。
+ * MorphFrame / MorphText のモーフを React を通さずに走らせる。MorphHistoryBridge から呼ぶ。
  *
  * React の <ViewTransition> は、画面外の要素とはペアを作らない (仕様。名前を
  * 付けたあとで viewport の外なら外す)。詳細をスクロールして hero が画面の外に
@@ -51,7 +51,8 @@ function findFrame(name: string): HTMLElement | null {
 
 function setName(el: HTMLElement) {
   el.style.viewTransitionName = MANUAL_NAME;
-  el.style.setProperty("view-transition-class", "morph");
+  // 文字 (MorphText) は画像と動かし方が違うので、自分のクラスを名乗る。
+  el.style.setProperty("view-transition-class", el.dataset.vtClass ?? "morph");
   named.add(el);
 }
 

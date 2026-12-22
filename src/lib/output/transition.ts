@@ -12,3 +12,11 @@ export function outputImageTransitionName(url: string): string {
     .replace(/^https?:\/\//, "")
     .replace(/[^a-zA-Z0-9]+/g, "-")}`;
 }
+
+/**
+ * 記事のタイトルの文字のモーフ (MorphText) の name。トップの Recent articles と
+ * 記事の冒頭のカードの h1 が使う。画像のほう (上) と同じページに並ぶので別の名前にする。
+ */
+export function articleTitleTransitionName(url: string): string {
+  return `${outputImageTransitionName(url)}-title`;
+}

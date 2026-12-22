@@ -232,3 +232,61 @@ for (const [list, tiles] of [
       .toBeLessThan(5);
   });
 }
+
+test("トップの最近書いた記事と記事のあいだで、行きも戻りもタイトルの文字がモーフする", async ({
+  page,
+}) => {
+  await withoutWebGL(page);
+  await page.addInitScript(() => {
+    const w = window as unknown as { __groups: string[] };
+    w.__groups = [];
+    const start = document.startViewTransition?.bind(document);
+    if (!start) return;
+    document.startViewTransition = ((update: () => Promise<void>) => {
+      const transition = start(update);
+      transition.ready.then(
+        () => {
+          for (const animation of document.getAnimations()) {
+            const effect = animation.effect as KeyframeEffect;
+            const widths = effect.getKeyframes().map((k) => k.width);
+            // 片側しか無い遷移では大きさが変わらない
+            if (
+              effect.pseudoElement?.startsWith("::view-transition-group(") &&
+              new Set(widths).size > 1
+            )
+              w.__groups.push(effect.pseudoElement);
+          }
+        },
+        () => {},
+      );
+      return transition;
+    }) as typeof document.startViewTransition;
+  });
+  const groups = () =>
+    page.evaluate(() => (window as unknown as { __groups: string[] }).__groups);
+
+  await page.goto("/ja");
+  const link = page.locator('main ol a[href^="/ja/blog/"]').first();
+  await link.scrollIntoViewIfNeeded();
+  await expect.poll(() => scrollY(page)).toBeGreaterThan(100);
+  const y = await scrollY(page);
+
+  await link.click();
+  await expect(page).toHaveURL(/\/ja\/blog\/[^/]+$/);
+  await expect
+    .poll(groups)
+    .toEqual([expect.stringMatching(/output-image-.*-title\)$/)]);
+
+  // 見出しが画面の外に出るまで読み進めてから戻る
+  await page.waitForTimeout(600);
+  await page.evaluate(() => window.scrollTo(0, 900));
+  await expect.poll(() => scrollY(page)).toBeGreaterThan(500);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/ja$/);
+  await expect
+    .poll(async () => (await groups()).at(-1))
+    .toBe("::view-transition-group(back-morph)");
+  await expect
+    .poll(async () => Math.abs((await scrollY(page)) - y))
+    .toBeLessThan(5);
+});

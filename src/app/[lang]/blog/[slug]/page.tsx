@@ -14,7 +14,10 @@ import {
   getArticleSlugs,
 } from "@/lib/articles";
 import { ARTICLES_ANCHOR } from "@/lib/output/config";
-import { outputImageTransitionName } from "@/lib/output/transition";
+import {
+  articleTitleTransitionName,
+  outputImageTransitionName,
+} from "@/lib/output/transition";
 import { formatYearMonthDay } from "@/lib/date";
 import { DICT } from "@/lib/i18n/dictionary";
 import { buildPageMetadata } from "@/lib/i18n/metadata";
@@ -70,6 +73,7 @@ export default async function ArticlePage({
   if (!article) notFound();
 
   const { locale, t } = await getT();
+  const url = localePath(locale, `/blog/${slug}`);
 
   // 記事は 1 本しか無いうちは前後が両方 undefined になり、ページャは中央の
   // 「ほかの記事も見る」だけになる。タイトルに t() を通さないのは、
@@ -117,9 +121,8 @@ export default async function ArticlePage({
 
         <ArticleHeroCard
           title={article.title}
-          transitionName={outputImageTransitionName(
-            localePath(locale, `/blog/${slug}`),
-          )}
+          transitionName={outputImageTransitionName(url)}
+          titleTransitionName={articleTitleTransitionName(url)}
           meta={
             <>
               <time dateTime={article.publishedAt}>

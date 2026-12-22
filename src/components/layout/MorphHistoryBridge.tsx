@@ -9,11 +9,14 @@ import {
   yieldBackMorph,
 } from "@/components/tiles/backMorph";
 import { workImageTransitionName } from "@/components/works/workImageTransition";
-import { outputImageTransitionName } from "@/lib/output/transition";
+import {
+  articleTitleTransitionName,
+  outputImageTransitionName,
+} from "@/lib/output/transition";
 
 /**
  * ブラウザの「戻る/進む」でも画像モーフを走らせるための橋渡し。
- * 対象は一覧・トップ <-> 作品詳細、記事 -> /output、トップ <-> /about
+ * 対象は一覧・トップ <-> 作品詳細、記事 -> /output・トップ、トップ <-> /about
  * (プロフィール写真)。
  *
  * Next は popstate を ACTION_RESTORE として処理するが、この経路だけは React の
@@ -124,6 +127,9 @@ function backMorphName(from: string, to: string): string | null {
   if (isArticle(a) && hasArticleTiles(b)) {
     return outputImageTransitionName(from);
   }
+  if (isArticle(a) && hasArticleTitles(b)) {
+    return articleTitleTransitionName(from);
+  }
   return null;
 }
 
@@ -133,9 +139,14 @@ function hasWorkTiles(path: string): boolean {
   return path === "/works" || path === "/";
 }
 
-/** 自前記事のタイルを並べているページ。トップの記事は画像の無い一覧なので違う。 */
+/** 自前記事のタイルを並べているページ。トップの記事は文字だけなので下の hasArticleTitles。 */
 function hasArticleTiles(path: string): boolean {
   return path === "/output";
+}
+
+/** 自前記事をタイトルの文字だけで並べているページ。文字どうしがモーフする。 */
+function hasArticleTitles(path: string): boolean {
+  return path === "/";
 }
 
 /** プロフィール写真のモーフのペア。トップの小さな丸と /about の写真。 */
@@ -143,7 +154,7 @@ function hasProfilePhoto(path: string): boolean {
   return path === "/" || path === "/about";
 }
 
-/** 画像モーフのペアが在る組み合わせ (一覧・トップ <-> 作品、記事 -> /output、
+/** 画像モーフのペアが在る組み合わせ (一覧・トップ <-> 作品、記事 -> /output・トップ、
     トップ <-> /about) か。 */
 function isMorphPair(from: string | null, to: string): boolean {
   if (from === null) return false;
@@ -154,7 +165,7 @@ function isMorphPair(from: string | null, to: string): boolean {
     (isWorkDetail(a) && hasWorkTiles(b)) ||
     // 「進む」で記事へ行くほうは入れない。乗せるには記事のスクロール復元も自分で
     // 持つことになり、本文内リンクで動いた位置まで面倒を見ないといけない。
-    (isArticle(a) && hasArticleTiles(b)) ||
+    (isArticle(a) && (hasArticleTiles(b) || hasArticleTitles(b))) ||
     (a !== b && hasProfilePhoto(a) && hasProfilePhoto(b))
   );
 }

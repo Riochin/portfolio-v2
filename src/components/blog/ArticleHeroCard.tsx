@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { MorphFrame } from "@/components/tiles/MorphFrame";
+import { MorphText } from "@/components/tiles/MorphText";
 import { SITE } from "@/data/site";
 import {
   AVATAR_SIZE,
@@ -30,10 +31,13 @@ const u = (px: number) => `${((px / ogSize.width) * 100).toFixed(3)}cqw`;
 export function ArticleHeroCard({
   title,
   transitionName,
+  titleTransitionName,
   meta,
 }: {
   title: string;
   transitionName: string;
+  /** トップの文字だけのリストと揃える、タイトルの文字の name。 */
+  titleTransitionName: string;
   /** 名前の下の 1 行 (公開日と下書きの印)。 */
   meta: ReactNode;
 }) {
@@ -84,7 +88,7 @@ export function ArticleHeroCard({
               lineHeight: TITLE_LINE_HEIGHT,
             }}
           >
-            {title}
+            <MorphText name={titleTransitionName}>{title}</MorphText>
           </h1>
 
           <div className="flex items-center justify-between text-[#6b6560]">
