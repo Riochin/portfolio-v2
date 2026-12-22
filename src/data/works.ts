@@ -588,7 +588,7 @@ export const WORKS = {
         { github: "liruly" },
       ],
       start: "2026-05-18",
-      end: null,
+      end: "2026-11-28",
     },
     role: { ja: "バックエンド・インフラ", en: "Backend / Infrastructure" },
     stack: ["swift", "swiftui", "go", "github-oauth", "docker", "terraform"],
