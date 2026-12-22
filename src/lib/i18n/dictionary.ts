@@ -68,7 +68,6 @@ export const DICT = {
     retro: { ja: "ふりかえり", en: "Looking back" },
     /** 技術スタックと同じ見出しで並べる基本情報 (lib/work-meta.ts)。 */
     event: { ja: "イベント", en: "Event" },
-    team: { ja: "チーム", en: "Team" },
     members: { ja: "チームメンバー", en: "Teammates" },
     role: { ja: "担当", en: "Role" },
     period: { ja: "期間", en: "Period" },

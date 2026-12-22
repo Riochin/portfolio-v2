@@ -56,7 +56,7 @@ export type WorkLinks = {
 
 /**
  * GitHub のユーザー名 (@ は付けない) か、GitHub を使っていない人の名前。
- * ユーザー名はそのまま表示し、プロフィールへのリンクにする。
+ * ユーザー名はそのまま表示し、アイコンを添えてプロフィールへのリンクにする。
  */
 export type TeamMember =
   | { readonly github: string }
@@ -69,6 +69,7 @@ export type TeamMember =
  */
 export type Hackathon = {
   readonly event: Localized<string>;
+  /** 自分を含む人数。サイトには出さず、members の書きすぎを確かめるのに使う。 */
   readonly teamSize: number;
   /**
    * 一緒に作った人 (自分は含めない)。載せてよいと言ってくれた人だけを書くので、
