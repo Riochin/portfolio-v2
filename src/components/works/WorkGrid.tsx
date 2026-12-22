@@ -22,6 +22,8 @@ export type WorkGridItem = {
   };
 };
 
+const getImageSrc = (work: WorkGridItem) => work.image?.src;
+
 /**
  * Works の一覧。並べ方と動きは TileGrid に任せ、ここは作品のタイルを渡すだけ。
  * 詳細ページから戻ってきた回かどうかは MorphHistoryBridge が知っている。
@@ -48,6 +50,7 @@ export function WorkGrid({
       renderTile={(work, { priority }) => (
         <WorkTile work={work} priority={priority} />
       )}
+      getImageSrc={getImageSrc}
       moreLabel={moreLabel}
       lessLabel={lessLabel}
       priorityCount={priorityCount}

@@ -62,7 +62,7 @@ function tilesOf(list: Element, buttonItem: Element) {
  * 見えていたカードが一度消えて落ちてくるだけの無駄な瞬きになるので、
  * 押す前に画面外だったものに限る。両方混ざっていれば混ざったぶんだけ降りる。
  *
- * 開く側は何も足さない。あちらは今までどおり reveal-rise が 1 件ずつ出す。
+ * 開く側はここでは扱わない。globals.css の reveal-fall が 1 件ずつ降ろす。
  *
  * 使い方:
  *
