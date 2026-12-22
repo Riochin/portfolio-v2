@@ -180,6 +180,7 @@ export const DICT = {
       ja: "プロフィール写真を拡大表示",
       en: "Enlarge the profile photo",
     },
+    expandImage: { ja: "画像を拡大表示", en: "Enlarge the image" },
     closePhoto: { ja: "拡大表示を閉じる", en: "Close the enlarged photo" },
   },
 } as const satisfies Record<string, Record<string, DictNode>>;

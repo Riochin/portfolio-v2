@@ -1,6 +1,8 @@
 import { MarkdownAsync } from "react-markdown";
 import { articleMarkdownOptions } from "@/lib/articles/markdown";
 import type { Locale } from "@/lib/i18n/config";
+import { DICT } from "@/lib/i18n/dictionary";
+import { translator } from "@/lib/i18n/types";
 import { MarkdownImage } from "./MarkdownImage";
 import { MarkdownLink } from "./MarkdownLink";
 
@@ -32,12 +34,20 @@ export async function ArticleBody({
   locale: Locale;
 }) {
   const options = await articleMarkdownOptions(locale);
+  const t = translator(locale);
+  const imageLabels = {
+    expandLabel: t(DICT.aria.expandImage),
+    closeLabel: t(DICT.aria.closePhoto),
+  };
 
   return (
     <div className="article-body">
       <MarkdownAsync
         {...options}
-        components={{ img: MarkdownImage, a: MarkdownLink }}
+        components={{
+          img: (props) => <MarkdownImage {...props} {...imageLabels} />,
+          a: MarkdownLink,
+        }}
       >
         {markdown}
       </MarkdownAsync>

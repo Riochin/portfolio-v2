@@ -117,6 +117,17 @@ describe("画像", () => {
     });
   });
 
+  it("リンクの中の画像にだけ data-linked が付く (拡大ボタンにしない)", async () => {
+    await render(
+      "[![中](/water-normals.webp)](https://example.com/page)\n\n![外](/water-normals.webp)",
+    );
+    const images = received.filter((r) => r.tag === "img");
+    expect(images.map((r) => r.props["data-linked"])).toEqual([
+      "true",
+      undefined,
+    ]);
+  });
+
   it("public/ の外を指すパスは寸法を読まない", async () => {
     await render("![](/../package.json.png)");
     const img = received.find((r) => r.tag === "img");
