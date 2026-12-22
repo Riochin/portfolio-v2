@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { OG_IMAGE_HOSTS } from "./src/lib/output/images";
 import { SPOTIFY_IMAGE_HOSTS } from "./src/lib/spotify/images";
+import { GITHUB_AVATAR_HOST } from "./src/lib/github-avatar";
 import { linkHeaders } from "./src/lib/link-headers";
 import { VARY_ACCEPT_HEADERS } from "./src/lib/markdown/negotiate";
 import { cspHeaders } from "./src/lib/csp";
@@ -61,14 +62,17 @@ const nextConfig: NextConfig = {
   },
 
   images: {
-    // Output の一覧に敷く外部サムネイルと、About のジャケット画像。
+    // Output の一覧に敷く外部サムネイルと、About のジャケット画像、
+    // 作品のチームメンバーのアイコン。
     // 許可ホストは lib 側と共有する。
-    remotePatterns: [...OG_IMAGE_HOSTS, ...SPOTIFY_IMAGE_HOSTS].map(
-      (hostname) => ({
-        protocol: "https" as const,
-        hostname,
-      }),
-    ),
+    remotePatterns: [
+      ...OG_IMAGE_HOSTS,
+      ...SPOTIFY_IMAGE_HOSTS,
+      GITHUB_AVATAR_HOST,
+    ].map((hostname) => ({
+      protocol: "https" as const,
+      hostname,
+    })),
   },
 
   /**
