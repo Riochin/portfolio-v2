@@ -77,11 +77,10 @@ export default async function ExperiencePage() {
                     狭い幅では横並びだと本文が潰れるので、フローのまま上に敷く。
 
                     判定はビューポートではなくカード自身の幅で行う (@container)。
-                    本文カラムは md 以上で固定レールに挟まれるので、幅 768px の
-                    画面ではカードが 415px しか無い ── スマホより狭い。sm:
-                    (ビューポート 640px) で切り替えていた頃は、そこでも横並びの
-                    ままになり、176px の写真を引くと本文に 207px しか残らず
-                    見出しが折れていた。37rem = 592px は sm: で切り替わっていた
+                    本文カラムは rail 以上で固定レールに挟まれて細くなるので、
+                    幅 1024px の画面のカードは 553px で、1023px より狭い。
+                    ビューポートで切り替えると、この逆転を拾えない。
+                    37rem = 592px は sm: で切り替わっていた
                     瞬間のカラム幅 (640 - px-6 の 48) で、閾値は変えていない。 */}
                   {exp.image && (
                     <ExpandableImage
@@ -89,7 +88,7 @@ export default async function ExperiencePage() {
                       alt={t(exp.image.alt)}
                       expandLabel={`${t(exp.image.alt)} (${t(DICT.aria.expandImage)})`}
                       closeLabel={t(DICT.aria.closePhoto)}
-                      sizes="(min-width: 1096px) 176px, (min-width: 768px) 100vw, (min-width: 640px) 176px, 100vw"
+                      sizes="(min-width: 1096px) 176px, (min-width: 1024px) 100vw, (min-width: 640px) 176px, 100vw"
                       // 1 件目だけ先読みする。next/image の既定は lazy で、
                       // 画面に映っているカードまで遅延にすると写真が後乗せに
                       // なり、リロードのたびに読み込み直しているように見える。

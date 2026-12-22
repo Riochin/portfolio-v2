@@ -69,7 +69,7 @@ export default async function Home() {
 
             テーマ切替はこのセクションに置き、スクロールすると一緒に流れる。画面に固定すると
             下のプロフィールや作品に重なる。下端から少し浮かせる (モバイル 4rem、
-            md 3rem)。short は余地が無いので下端寄り (2.5rem) のまま。
+            rail 3rem)。short は余地が無いので下端寄り (2.5rem) のまま。
 
             高さは dvh ではなく、外枠が lvh・中身が svh。dvh だとスマホの
             ブラウザのツールバーが出入りするたびにセクションが伸び縮みし、
@@ -87,7 +87,7 @@ export default async function Home() {
           data-hero-stage
           className="relative h-[var(--hero-lh,100lvh)] overflow-hidden"
         >
-          <div className="relative flex h-[var(--hero-h,100svh)] flex-col items-center justify-center px-6 short:pb-30 max-md:short:pt-[3.875rem]">
+          <div className="relative flex h-[var(--hero-h,100svh)] flex-col items-center justify-center px-6 rail:px-0 short:pb-30 max-rail:short:pt-[3.875rem]">
             <HeroSection
               labels={{
                 // 挨拶文だけは日本語ロケールでも en を出すので、t() を通さない。
@@ -106,7 +106,7 @@ export default async function Home() {
               }}
             />
 
-            <div className="absolute bottom-16 left-1/2 -translate-x-1/2 md:bottom-12 short:bottom-10">
+            <div className="absolute bottom-16 left-1/2 -translate-x-1/2 rail:bottom-12 short:bottom-10">
               <ThemeToggle ariaLabel={t(DICT.aria.themeToggle)} />
             </div>
           </div>
@@ -115,8 +115,10 @@ export default async function Home() {
         {/* 海の下は「誰が」「どう来たか」「何を作ったか」「何を話し、書いたか」の順。
             トップは各ページの縮小版を並べる目次ではないので、どれも写真と
             タイトルか 1 行の文字に絞り、詳しくは各ページへ渡す。
-            左右は PageShell と同じく、固定ナビと SNS アイコンのぶんを空ける。 */}
-        <div className="px-6 pb-16 pt-12 md:pl-[28%] md:pr-[18%] md:pt-16">
+            PageShell の列 (左 28% / 右 18%) には合わせず、画面の中央に置いて
+            ヒーローと軸を揃える。幅の上限もヒーローと同じ 48rem。rail 以上の左右の
+            余白は固定ナビ (left 7% + 幅 137px) に 1.5rem の間を足したぶん。 */}
+        <div className="mx-auto w-[min(48rem,calc(100%-3rem))] pb-16 pt-12 rail:w-[min(48rem,calc(86%-274px-3rem))] rail:pt-16">
           <section className={CARD_CLASS}>
             <div className="flex items-center gap-5">
               {/* /about の写真と同じ name。About へ移ると、この丸がそのまま

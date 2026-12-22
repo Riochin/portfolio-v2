@@ -47,7 +47,7 @@ export function MobileMenu({
   const fade = { duration: reduceMotion ? 0 : 0.28, ease: EASE };
 
   return (
-    <div className="md:hidden">
+    <div className="rail:hidden">
       {/* オーバーレイはヘッダーより先に置く。同じ z-40 なので後勝ちで
           ヘッダーが上に残り、トグルボタンが開いている間も押せる。 */}
       <AnimatePresence>
