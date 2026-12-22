@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { EASE_OUT_QUINT } from "@/lib/motion";
 import { useHydrated } from "@/lib/useHydrated";
 
 export type NavItem = {
@@ -101,7 +102,7 @@ export function SideNav({
                         }}
                         transition={{
                           duration: enterDuration,
-                          ease: [0.22, 1, 0.36, 1],
+                          ease: EASE_OUT_QUINT,
                         }}
                         className={`pointer-events-none absolute inset-0 ${rounded} bg-accent`}
                       >

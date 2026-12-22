@@ -118,7 +118,7 @@ export function HeroLoadingProgress({
   // ブロックより一回り大きいのは、Canvas が別の合成レイヤになり角の丸みからも
   // 数ピクセルはみ出すため。その上まで覆ってしまう。
   const shutter =
-    "pointer-events-none absolute -inset-x-1 h-[calc(50%+0.25rem)] bg-background transition-transform ease-[cubic-bezier(0.22,1,0.36,1)]";
+    "pointer-events-none absolute -inset-x-1 h-[calc(50%+0.25rem)] bg-background transition-transform ease-out-quint";
   const duration = { transitionDuration: `${OPEN_DURATION}ms` };
 
   return (

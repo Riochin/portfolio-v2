@@ -6,12 +6,10 @@ import { formatPeriod } from "@/lib/date";
 import { DICT } from "@/lib/i18n/dictionary";
 import { buildPageMetadata } from "@/lib/i18n/metadata";
 import { getT } from "@/lib/i18n/server";
+import { revealAt } from "@/lib/motion";
 
 export const generateMetadata = () =>
   buildPageMetadata({ path: "/experience", title: DICT.pages.experience });
-
-/** 1 件ごとの出現ディレイ。Works / Output の一覧と同じ間隔。 */
-const STAGGER_MS = 60;
 
 export default async function ExperiencePage() {
   const { locale, t } = await getT();
@@ -68,11 +66,7 @@ export default async function ExperiencePage() {
                   className={`reveal-rise @container relative overflow-hidden rounded-xl bg-surface ${
                     exp.image ? "@[37rem]:min-h-44" : ""
                   }`}
-                  style={
-                    {
-                      "--reveal-delay": `${(revealOffsets[groupIndex] + index) * STAGGER_MS}ms`,
-                    } as React.CSSProperties
-                  }
+                  style={revealAt(revealOffsets[groupIndex] + index)}
                 >
                   {/* sm 以上では写真をレイアウトから外す (absolute)。
                     フローに置くと写真の「本来の高さ」(縦長の原寸だと幅 176px で

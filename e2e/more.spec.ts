@@ -101,7 +101,8 @@ for (const { name, width, keepCount } of [
             .map((a) => ({
               index: i,
               from: (a.effect as KeyframeEffect).getKeyframes()[0].transform,
-              delay: a.effect!.getTiming().delay,
+              // calc() の誤差で 449.999… になることがある
+              delay: Math.round(a.effect!.getTiming().delay!),
             })),
         );
       });
@@ -120,7 +121,8 @@ for (const { name, width, keepCount } of [
       first.map((_, i) => ({
         index: keepCount + i,
         from: "translateY(-20px)",
-        delay: i * 60,
+        // globals.css の --reveal-stagger
+        delay: i * 90,
       })),
     );
 

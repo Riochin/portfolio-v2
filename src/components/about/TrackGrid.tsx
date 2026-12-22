@@ -1,8 +1,6 @@
 import Image from "next/image";
+import { revealAt } from "@/lib/motion";
 import type { TopTrack } from "@/lib/spotify/types";
-
-/** 1 件ごとの出現ディレイ。OutputGrid / WorkGrid と揃える。 */
-const STAGGER_MS = 60;
 
 /**
  * Output の一覧タイルと同じ作りでジャケットを並べる。
@@ -12,11 +10,11 @@ const STAGGER_MS = 60;
  */
 export function TrackGrid({
   tracks,
-  startDelayMs = 0,
+  startIndex = 0,
 }: {
   tracks: readonly TopTrack[];
-  /** 1 枚目の出現ディレイ。セクション自体の出現に続けたいときに渡す。 */
-  startDelayMs?: number;
+  /** 1 枚目を何番目に出すか。セクション自体の出現に続けたいときに渡す。 */
+  startIndex?: number;
 }) {
   return (
     <ul className="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3">
@@ -24,11 +22,7 @@ export function TrackGrid({
         <li
           key={track.id}
           className="group reveal-rise"
-          style={
-            {
-              "--reveal-delay": `${startDelayMs + index * STAGGER_MS}ms`,
-            } as React.CSSProperties
-          }
+          style={revealAt(startIndex + index)}
         >
           <a href={track.url} target="_blank" rel="noopener noreferrer">
             <div className="photo-frame relative aspect-square overflow-hidden rounded-xl bg-gradient-to-br from-accent/25 to-accent/5">

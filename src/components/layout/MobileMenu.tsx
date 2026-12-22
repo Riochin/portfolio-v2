@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { EASE_OUT_QUINT } from "@/lib/motion";
 import { SideNav, type NavItem } from "./SideNav";
 import { SocialLinks } from "./SocialLinks";
 
@@ -19,8 +20,6 @@ const HEADER_ROW = "flex h-[1.875rem] items-center";
 /* ☰ の 3 本線。閉じるときは上下を中央へ寄せてから傾け、真ん中を消して × にする。
    アイコンを 2 種類差し替えるのではなく同じ線を動かすので、開閉が地続きに見える。 */
 const BAR = "absolute left-0 h-0.5 w-full rounded-full bg-current";
-
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function MobileMenu({
   items,
@@ -43,8 +42,8 @@ export function MobileMenu({
   const [open, setOpen] = useState(false);
   const reduceMotion = useReducedMotion();
 
-  const morph = { duration: reduceMotion ? 0 : 0.34, ease: EASE };
-  const fade = { duration: reduceMotion ? 0 : 0.28, ease: EASE };
+  const morph = { duration: reduceMotion ? 0 : 0.34, ease: EASE_OUT_QUINT };
+  const fade = { duration: reduceMotion ? 0 : 0.28, ease: EASE_OUT_QUINT };
 
   return (
     <div className="rail:hidden">
@@ -67,7 +66,10 @@ export function MobileMenu({
               exit={{
                 opacity: 0,
                 y: 8,
-                transition: { duration: reduceMotion ? 0 : 0.2, ease: EASE },
+                transition: {
+                  duration: reduceMotion ? 0 : 0.2,
+                  ease: EASE_OUT_QUINT,
+                },
               }}
               transition={{ ...morph, delay: reduceMotion ? 0 : 0.06 }}
               className="mt-10 flex flex-[1_0_auto] flex-col gap-10 text-lg"
