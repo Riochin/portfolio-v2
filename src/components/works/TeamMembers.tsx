@@ -15,7 +15,7 @@ export function TeamMembers({ members }: { members: readonly TeamMember[] }) {
               href={`https://github.com/${member.github}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-accent transition-opacity hover:opacity-70"
+              className="group/member inline-flex items-center gap-2"
             >
               {/* 隣にユーザー名があるので、読み上げでは画像を飛ばす。 */}
               <Image
@@ -25,7 +25,10 @@ export function TeamMembers({ members }: { members: readonly TeamMember[] }) {
                 height={AVATAR_SIZE}
                 className="rounded-full"
               />
-              {member.github}
+              {/* 下線は名前だけに引く。a に付けるとアイコンとの隙間まで伸びる。 */}
+              <span className="underline decoration-muted-foreground/50 underline-offset-4 transition-colors group-hover/member:text-accent group-hover/member:decoration-accent">
+                {member.github}
+              </span>
             </a>
           </li>
         ) : (
