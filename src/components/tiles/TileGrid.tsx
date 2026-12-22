@@ -76,7 +76,7 @@ export function TileGrid<T>({
   priorityCount?: number;
   /**
    * 詳細ページから戻ってきた回か。マウント時に 1 回だけ呼ぶ。
-   * Works は MorphHistoryBridge が知っている。渡さなければ常に初回扱い。
+   * MorphHistoryBridge が知っている。渡さなければ常に初回扱い。
    */
   isReturning?: () => boolean;
 }) {

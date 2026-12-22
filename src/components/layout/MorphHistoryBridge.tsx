@@ -4,14 +4,17 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { stripLocale } from "@/lib/i18n/paths";
 import {
-  attachWorkBackMorph,
-  startWorkBackMorph,
-  yieldWorkBackMorph,
-} from "@/components/works/workBackMorph";
+  attachBackMorph,
+  startBackMorph,
+  yieldBackMorph,
+} from "@/components/tiles/backMorph";
+import { workImageTransitionName } from "@/components/works/workImageTransition";
+import { outputImageTransitionName } from "@/lib/output/transition";
 
 /**
  * ブラウザの「戻る/進む」でも画像モーフを走らせるための橋渡し。
- * 対象は一覧・トップ <-> 作品詳細と、トップ <-> /about (プロフィール写真)。
+ * 対象は一覧・トップ <-> 作品詳細、記事 -> /output、トップ <-> /about
+ * (プロフィール写真)。
  *
  * Next は popstate を ACTION_RESTORE として処理するが、この経路だけは React の
  * transition の外で state を差し替えるため <ViewTransition> が起動せず、画像が
@@ -19,9 +22,9 @@ import {
  * 限って popstate を横取りし、同じ URL への router.replace() ── リンクを押した
  * ときと同じ経路 ── としてやり直す。
  *
- * 作品の詳細 -> 一覧・トップだけは React のモーフに乗せない。詳細をスクロール
+ * 作品・記事の詳細 -> 一覧・トップだけは React のモーフに乗せない。詳細をスクロール
  * して画像が画面の外に出ていると React はペアを作らないので、名前を手で付けて
- * 自前で遷移を始める (works/workBackMorph)。
+ * 自前で遷移を始める (tiles/backMorph)。
  *
  * ついでに「どこから来たか」(arrivedFrom) も控える。こちらは works に限らず
  * 詳細ページの「戻る」(BackLink) が全ページで使う。
@@ -54,10 +57,41 @@ let opensListAnew = false;
 /** パスごとの最後のスクロール位置。ownsScroll のページはこれを自分で戻す。 */
 const scrollByPath = new Map<string, number>();
 
+/**
+ * scrollByPath をリロードの向こうへ持ち越す置き場 (タブごと)。
+ * ownsScroll のページは履歴エントリの scrollRestoration が manual のままなので、
+ * 詳細でリロードしてから戻ると、ブラウザは位置を戻してくれない。
+ */
+const SCROLL_STORAGE_KEY = "scroll-by-path";
+
+function loadScroll() {
+  try {
+    const saved = JSON.parse(
+      sessionStorage.getItem(SCROLL_STORAGE_KEY) ?? "[]",
+    );
+    for (const [path, y] of saved) scrollByPath.set(path, y);
+  } catch {
+    // 読めなければ、位置を知らないものとして動く。
+  }
+}
+
+function saveScroll() {
+  try {
+    sessionStorage.setItem(
+      SCROLL_STORAGE_KEY,
+      JSON.stringify([...scrollByPath]),
+    );
+  } catch {
+    // ストレージが使えない設定では持ち越さない。
+  }
+}
+
 /** popstate を横取りする関数。Bridge がマウントされている間だけ立つ。 */
 let takeOver: ((href: string) => boolean) | null = null;
 
 if (typeof window !== "undefined") {
+  loadScroll();
+  window.addEventListener("pagehide", saveScroll);
   // 同じ window のリスナは登録順に呼ばれる。ここはモジュール評価時
   // ── ハイドレーションより前 ── なので Next の購読より必ず先に走り、
   // stopImmediatePropagation() で Next 側の復元を止められる。
@@ -75,11 +109,22 @@ function isWorkDetail(path: string): boolean {
   return path.startsWith("/works/");
 }
 
-/** 作品の詳細 -> タイルのあるページの移動なら、その作品の slug。 */
-function workBackSlug(from: string, to: string): string | null {
+function isArticle(path: string): boolean {
+  return path.startsWith("/blog/");
+}
+
+/** 詳細 -> そのタイルのあるページの移動なら、両側の MorphFrame の name。 */
+function backMorphName(from: string, to: string): string | null {
   const a = stripLocale(from);
-  if (!isWorkDetail(a) || !hasWorkTiles(stripLocale(to))) return null;
-  return a.slice("/works/".length) || null;
+  const b = stripLocale(to);
+  if (isWorkDetail(a) && hasWorkTiles(b)) {
+    return workImageTransitionName(a.slice("/works/".length));
+  }
+  // 記事のタイルの name は、ロケール接頭辞込みの URL から作っている (OutputTile)。
+  if (isArticle(a) && hasArticleTiles(b)) {
+    return outputImageTransitionName(from);
+  }
+  return null;
 }
 
 /** 作品のタイルを並べていて、詳細と画像モーフのペアを持つページ。
@@ -88,12 +133,18 @@ function hasWorkTiles(path: string): boolean {
   return path === "/works" || path === "/";
 }
 
+/** 自前記事のタイルを並べているページ。トップの記事は画像の無い一覧なので違う。 */
+function hasArticleTiles(path: string): boolean {
+  return path === "/output";
+}
+
 /** プロフィール写真のモーフのペア。トップの小さな丸と /about の写真。 */
 function hasProfilePhoto(path: string): boolean {
   return path === "/" || path === "/about";
 }
 
-/** 画像モーフのペアが在る組み合わせ (一覧・トップ <-> 詳細、トップ <-> /about) か。 */
+/** 画像モーフのペアが在る組み合わせ (一覧・トップ <-> 作品、記事 -> /output、
+    トップ <-> /about) か。 */
 function isMorphPair(from: string | null, to: string): boolean {
   if (from === null) return false;
   const a = stripLocale(from);
@@ -101,6 +152,9 @@ function isMorphPair(from: string | null, to: string): boolean {
   return (
     (hasWorkTiles(a) && isWorkDetail(b)) ||
     (isWorkDetail(a) && hasWorkTiles(b)) ||
+    // 「進む」で記事へ行くほうは入れない。乗せるには記事のスクロール復元も自分で
+    // 持つことになり、本文内リンクで動いた位置まで面倒を見ないといけない。
+    (isArticle(a) && hasArticleTiles(b)) ||
     (a !== b && hasProfilePhoto(a) && hasProfilePhoto(b))
   );
 }
@@ -108,7 +162,12 @@ function isMorphPair(from: string | null, to: string): boolean {
 /** スクロールの復元を自分で持つページか (= scrollRestoration を manual にする)。 */
 function ownsScroll(path: string): boolean {
   const p = stripLocale(path);
-  return hasWorkTiles(p) || isWorkDetail(p) || hasProfilePhoto(p);
+  return (
+    hasWorkTiles(p) ||
+    isWorkDetail(p) ||
+    hasArticleTiles(p) ||
+    hasProfilePhoto(p)
+  );
 }
 
 /**
@@ -155,10 +214,17 @@ export function openListAnew(): void {
  * その時点の currentPath はまだ遷移元、つまり詳細ページを指している。
  */
 export function isReturningFromWorkDetail(): boolean {
+  return isReturningFrom(isWorkDetail);
+}
+
+/** 上の記事版。/output のグリッドが呼ぶ。 */
+export function isReturningFromArticle(): boolean {
+  return isReturningFrom(isArticle);
+}
+
+function isReturningFrom(isDetail: (path: string) => boolean): boolean {
   return (
-    !opensListAnew &&
-    currentPath !== null &&
-    isWorkDetail(stripLocale(currentPath))
+    !opensListAnew && currentPath !== null && isDetail(stripLocale(currentPath))
   );
 }
 
@@ -186,7 +252,8 @@ export function MorphHistoryBridge() {
     }
     // 詳細から戻ってきたなら、タイルに手で名前を付けて自前の遷移を進める。
     // スクロールを戻したあとでないと、戻す前の位置へモーフしてしまう。
-    attachWorkBackMorph(hasWorkTiles(stripLocale(pathname)));
+    const path = stripLocale(pathname);
+    attachBackMorph(hasWorkTiles(path) || hasArticleTiles(path));
   }, [pathname]);
 
   /* --- ブラウザの履歴スクロール復元を、位置を自分で戻すページ (ownsScroll) でだけ止める ---
@@ -238,7 +305,7 @@ export function MorphHistoryBridge() {
   useEffect(() => {
     takeOver = (href) => {
       // 自前の戻りが一覧を待っている最中に次の履歴移動が来たら、先に譲る。
-      yieldWorkBackMorph();
+      yieldBackMorph();
 
       const to = new URL(href).pathname;
       const saved = scrollByPath.get(to);
@@ -249,15 +316,15 @@ export function MorphHistoryBridge() {
         pendingScroll.current = saved;
       }
 
-      // 戻す位置を握っていないとき (リロード直後など) は横取りしない。
+      // 戻す位置を握っていないとき (ストレージが使えないなど) は横取りしない。
       // 自前の replace は DOM の差し替えが 1 テンポ遅れるぶん、位置を戻せないと
       // 「読んでいた場所に帰る」が壊れる。モーフを諦めて Next の復元に任せる。
       if (saved === undefined || !isMorphPair(currentPath, to)) return false;
 
-      const slug = currentPath && workBackSlug(currentPath, to);
+      const name = currentPath && backMorphName(currentPath, to);
       if (
-        slug &&
-        startWorkBackMorph(slug, (transitionTypes) =>
+        name &&
+        startBackMorph(name, (transitionTypes) =>
           router.replace(href, { scroll: false, transitionTypes }),
         )
       ) {
