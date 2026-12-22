@@ -558,7 +558,7 @@ export const WORKS = {
       },
       teamSize: 4,
       start: "2026-05-18",
-      end: null,
+      end: "2026-11-28",
     },
     role: { ja: "バックエンド・インフラ", en: "Backend / Infrastructure" },
     stack: ["swift", "swiftui", "go", "github-oauth", "docker", "terraform"],
