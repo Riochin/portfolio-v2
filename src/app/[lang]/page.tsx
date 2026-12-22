@@ -1,10 +1,12 @@
 import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { PROFILE_PHOTO_TRANSITION_NAME } from "@/components/about/profilePhotoTransition";
+import { MoreButton } from "@/components/buttons/MoreButton";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
+import { CARD_CLASS } from "@/components/layout/cardClass";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { OutputTile } from "@/components/output/OutputTile";
@@ -116,7 +118,7 @@ export default async function Home() {
             タイトルか 1 行の文字に絞り、詳しくは各ページへ渡す。
             左右は PageShell と同じく、固定ナビと SNS アイコンのぶんを空ける。 */}
         <div className="px-6 pb-16 pt-12 md:pl-[28%] md:pr-[18%] md:pt-16">
-          <section className="max-w-3xl">
+          <section className={CARD_CLASS}>
             <div className="flex items-center gap-5">
               {/* /about の写真と同じ name。About へ移ると、この丸がそのまま
                   /about の大きな丸へ膨らむ (ブラウザの戻るも MorphHistoryBridge が
@@ -145,15 +147,13 @@ export default async function Home() {
                 </p>
               </div>
             </div>
-            <p className="mt-5 leading-relaxed">{t(ABOUT.summary)}</p>
+            <p className="mt-5 max-w-3xl leading-relaxed">{t(ABOUT.summary)}</p>
 
-            <Link
-              href={localePath(locale, "/about")}
-              className="mt-3 inline-flex items-center gap-1.5 text-sm text-accent transition-opacity hover:opacity-70"
-            >
-              {t(DICT.home.more)}
-              <ArrowRight size={16} />
-            </Link>
+            <div className="mt-5 flex justify-end">
+              <MoreButton href={localePath(locale, "/about")}>
+                {t(DICT.home.more)}
+              </MoreButton>
+            </div>
           </section>
 
           {/* 道のり。トップしか見ない人にも「どう来た人か」が伝わるよう、
@@ -165,7 +165,7 @@ export default async function Home() {
 
               見出しは中身の名前の「経歴」(ページ名の Experience ではなく、
               「主な作品」などと同じ決まり)。 */}
-          <section className="mt-16">
+          <section className={`mt-5 ${CARD_CLASS}`}>
             <h2 className="text-lg font-bold">{t(DICT.experience.heading)}</h2>
             <ol className="mt-6 space-y-2 text-sm">
               {ABOUT.journey.map((step) => {
@@ -202,16 +202,14 @@ export default async function Home() {
                 );
               })}
             </ol>
-            <Link
-              href={localePath(locale, "/experience")}
-              className="mt-6 inline-flex items-center gap-1.5 text-sm text-accent transition-opacity hover:opacity-70"
-            >
-              {t(DICT.home.allExperience)}
-              <ArrowRight size={16} />
-            </Link>
+            <div className="mt-6 flex justify-end">
+              <MoreButton href={localePath(locale, "/experience")}>
+                {t(DICT.home.allExperience)}
+              </MoreButton>
+            </div>
           </section>
 
-          <section className="mt-16">
+          <section className={`mt-5 ${CARD_CLASS}`}>
             <h2 className="text-lg font-bold">{t(DICT.home.featured)}</h2>
             {/* 4 件を xl で 1 段、それ未満は 2 列 x 2 段。トップは要約なので
                 タイルは写真とタイトルだけにして縦幅を抑える (compact)。
@@ -223,13 +221,11 @@ export default async function Home() {
                 </li>
               ))}
             </ul>
-            <Link
-              href={localePath(locale, "/works")}
-              className="mt-6 inline-flex items-center gap-1.5 text-sm text-accent transition-opacity hover:opacity-70"
-            >
-              {t(DICT.home.allWorks)}
-              <ArrowRight size={16} />
-            </Link>
+            <div className="mt-6 flex justify-end">
+              <MoreButton href={localePath(locale, "/works")}>
+                {t(DICT.home.allWorks)}
+              </MoreButton>
+            </div>
           </section>
 
           {/* 最近の登壇と記事。登壇はサムネイルのタイル、記事は文字だけの
@@ -280,7 +276,7 @@ function RecentOutputSection({
   if (items.length === 0) return null;
 
   return (
-    <section className="mt-16">
+    <section className={`mt-5 ${CARD_CLASS}`}>
       <h2 className="text-lg font-bold">{title}</h2>
       {tiles ? (
         // 並びと大きさは Featured works (compact) に揃える。
@@ -322,13 +318,9 @@ function RecentOutputSection({
           })}
         </ol>
       )}
-      <Link
-        href={moreHref}
-        className="mt-6 inline-flex items-center gap-1.5 text-sm text-accent transition-opacity hover:opacity-70"
-      >
-        {moreLabel}
-        <ArrowRight size={16} />
-      </Link>
+      <div className="mt-6 flex justify-end">
+        <MoreButton href={moreHref}>{moreLabel}</MoreButton>
+      </div>
     </section>
   );
 }
