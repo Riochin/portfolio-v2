@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
 
 /**
@@ -35,10 +35,35 @@ async function withoutWebGL(page: Page) {
   });
 }
 
+/**
+ * タイルの出現アニメが終わるまで待つ。スクロール位置を控える前に呼ぶ。
+ *
+ * click() は、要素が動いているあいだは押さずにやり直し、そのたびに
+ * scrollIntoView で画面の端や中央へ寄せる。アニメの途中で押すと、控えたあとに
+ * 位置が変わり、サイトが正しく戻していても食い違って見える。
+ */
+async function waitForReveal(tile: Locator) {
+  await expect
+    .poll(() =>
+      tile.evaluate(
+        (el) =>
+          document
+            .getAnimations()
+            .filter(
+              (a) =>
+                a.playState !== "finished" &&
+                (a.effect as KeyframeEffect).target?.contains(el),
+            ).length,
+      ),
+    )
+    .toBe(0);
+}
+
 /** 一覧をスクロールしてから作品を開く。開く直前の位置を返す。 */
 async function openFromList(page: Page): Promise<number> {
   await page.goto("/ja/works");
   const tile = page.locator('main a[href^="/ja/works/"]').nth(3);
+  await waitForReveal(tile);
   await tile.scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy(0, 200));
   await expect.poll(() => scrollY(page)).toBeGreaterThan(100);
@@ -190,6 +215,7 @@ for (const [list, tiles] of [
   }) => {
     await page.goto(list);
     const tile = page.locator(tiles).nth(3);
+    await waitForReveal(tile);
     await tile.scrollIntoViewIfNeeded();
     await page.evaluate(() => window.scrollBy(0, 100));
     await expect.poll(() => scrollY(page)).toBeGreaterThan(50);
