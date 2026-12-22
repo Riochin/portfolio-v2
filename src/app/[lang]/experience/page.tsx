@@ -52,7 +52,7 @@ export default async function ExperiencePage() {
             }`}
           >
             {/* top は rail 未満だけ固定ヘッダーの分を足す (PageShell と同じ事情)。 */}
-            <h3 className="text-2xl font-bold tabular-nums text-muted-foreground @[42rem]:sticky @[42rem]:top-24 @[42rem]:self-start rail:@[42rem]:top-16">
+            <h3 className="text-xl font-bold tabular-nums text-muted-foreground @[42rem]:sticky @[42rem]:top-24 @[42rem]:self-start rail:@[42rem]:top-16">
               {group.year}
             </h3>
             {/* 写真はカードの左端まで裁ち落とす。カード側に padding を持たせず、
