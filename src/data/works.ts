@@ -23,8 +23,8 @@ export const WORKS = {
         en: "I love competitive arcade games and often play at arcades with friends. But picking a venue means checking how many cabinets it has, whether there's a recording setup, the nearest station, and more, and hunting all that down was always a hassle.",
       },
       {
-        ja: "そこで、視覚的に店舗や台数がわかるサイトがあれば楽なんじゃないか？と考えて、このサイトを作りました。データは公式サイトから自動で更新し、ユーザーからの報告は確認してから反映しています。",
-        en: "So I thought: wouldn't it be easier with a site that shows venues and cabinet counts at a glance? That's how this site came about. Data is refreshed automatically from the official sites, and user reports are reviewed before being applied.",
+        ja: "そこで、店舗や台数がひと目でわかるマップがあれば、調べる手間が省けるんじゃないか？と考え、自分で開発することに...！店舗の台数や住所などのデータは公式サイトから自動で更新し、「配信台/録画台の有無」「対応する支払い方法」「喫煙所の有無」など現地のユーザーにしかわからない情報については情報提供機能を用意し、確認したうえで反映しています。",
+        en: "So I thought: wouldn't a map that shows venues and cabinet counts at a glance save all that digging? And I ended up building one myself...! Data like cabinet counts and addresses is refreshed automatically from the official sites. For things only people on the ground would know, such as whether there's a streaming or recording cabinet, which payment methods are accepted, and whether there's a smoking area, users can send in information, which I review before applying.",
       },
       {
         ja: "公開後も告知とSEOを続けて、公開から5か月が経った11月時点で、毎日100~150人の方に使っていただいています。",
@@ -33,12 +33,16 @@ export const WORKS = {
     ],
     retro: [
       {
-        ja: "はじめはよく一緒に遊ぶ身内向けのサイトだったのですが、エンジニアの友達の「公開しないのはもったいない」という一言に押されて公開しました。",
-        en: "It started as a site just for the friends I usually play with, but an engineer friend told me it would be a waste not to publish it, and that pushed me to make it public.",
+        ja: "はじめはよく一緒にゲーセンで遊ぶ身内向けのサイトだったのですが、エンジニアの友達の「個人開発は公開しないともったいないよ」という一言に押されて公開しました。",
+        en: 'It started as a site just for the friends I usually go to arcades with, but an engineer friend told me, "It\'s a waste not to publish your personal projects," and that pushed me to make it public.',
       },
       {
-        ja: "公開すると想像以上の反響がありましたが、当時はまだ関東地方しかカバーできておらず、「大阪も待ってます」「愛知も見れるようになったら嬉しい」といった声がすぐに集まりました。ユーザーから直接フィードバックをもらえたのがとても嬉しく、一晩で全国版を作ってリリースしました。",
-        en: 'The response was bigger than I expected. At the time it only covered the Kanto region, and requests like "Osaka is waiting!" and "I\'d love to see Aichi too" came in right away. Getting feedback straight from users made me so happy that I built and released the nationwide version overnight.',
+        ja: "公開すると想像以上の反響がありましたが、当時はまだ関東地方しかカバーできておらず、「大阪も待ってます」「愛知も見れるようになったら嬉しい」といった声がすぐに集まりました。ユーザーから直接フィードバックをもらえたのがとても嬉しく、勢いのままに一晩で全国版を作ってリリースしたことをよく覚えています。",
+        en: 'The response was bigger than I expected. At the time it only covered the Kanto region, and requests like "Osaka is waiting!" and "I\'d love to see Aichi too" came in right away. Getting feedback straight from users made me so happy that I rode the momentum and built and released the nationwide version overnight. I still remember it well.',
+      },
+      {
+        ja: "0から開発したものを実際に使ってもらえた経験はこれが初めてで、店舗情報の提供やフィードバックが、運用と改善を続けるモチベーションになっています。多くの人に使っていただいているからこそ、データの正確さや新機能の追加にも責任を感じています。",
+        en: "This was the first time something I'd built from scratch was actually used by people, and the venue info and feedback they send keep me motivated to run and improve it. Because so many people use it, I also feel responsible for keeping the data accurate and for the new features I add.",
       },
       {
         ja: "どうやってユーザーに「届く」プロダクトにしたのかは[こちらのLT資料](https://speakerdeck.com/riochin/ta-tai-ni-raseru-tenpo-jouhou-saito-o-todokeru-tame-ni-yata-tsu-no-koto)で詳しく話しているので、興味を持った方はぜひご覧ください！！",
@@ -135,11 +139,11 @@ export const WORKS = {
     ],
     retro: [
       {
-        ja: "好きなテーマは星空、青空、そして海。好きな色は紫、紺、ピンク、水色。そんな私の好きな雰囲気を、とにかく詰め込んだサイトです。",
-        en: "My favorite themes are starry skies, blue skies, and the sea. My favorite colors are purple, navy, pink, and light blue. I packed as much of that atmosphere as I could into this site.",
+        ja: "星空、入道雲、そして海。好きな色は紫、紺、ピンク、水色。私の好きな雰囲気を、とにかく詰め込んだサイトです。",
+        en: "Starry skies, towering summer clouds, and the sea. My favorite colors are purple, navy, pink, and light blue. I packed as much of the atmosphere I love as I could into this site.",
       },
       {
-        ja: "開くと最初にWebGLの景色が出るので、ぱっと見では誰のサイトか分かりにくいと思います。が、実はそれ自体がこだわりです。自分を前に出しすぎず、「私が大切にしている世界観」と「私がつくってきたもの」をまず見てもらいたいと考えました。そのうえで「どんな人なんだろう？」と興味を持ってくれた方に、[About](/about)や[ブログ](/output)のページも見てもらえたら嬉しいと思っています。",
+        ja: "開くと最初にWebGLの景色が出るので、ぱっと見では誰のサイトか分かりにくいと思います。が、実はそれ自体がこだわりです。自分を前に出しすぎず、「私が大切にしている世界観」と「私がつくってきたもの」をまず見てもらいたいと考えました。そのうえで「このサイトを作ったのはどんな人なんだろう？」と興味を持ってくれた方に、[About](/about)や[ブログ](/output)のページも見てもらえたら嬉しいと思っています。",
         en: "The first thing you see is a WebGL scene, so at a glance it's hard to tell whose site this is. That's actually intentional. Instead of putting myself front and center, I wanted visitors to first see the world I care about and the things I've made. Then, if you find yourself wondering what kind of person made it, I'd be glad if you looked at [About](/about) and [the blog](/output) too.",
       },
     ],
@@ -180,8 +184,8 @@ export const WORKS = {
         en: "Published in May 2025, this was the first portfolio I put out under my own name.",
       },
       {
-        ja: "Next.jsとTailwind CSSで、作品と経歴を1ページにまとめ、スクロールに合わせたアニメーションと問い合わせフォームを付けました。",
-        en: "Built with Next.js and Tailwind CSS, it put my works and background on a single page, with scroll-driven animations and a contact form.",
+        ja: "Next.jsとTailwind CSSで、作品と経歴を1ページにまとめ、スクロールに合わせたアニメーションとEmailJSを使った問い合わせフォームを付けていました。",
+        en: "Built with Next.js and Tailwind CSS, it put my works and background on a single page, with scroll-driven animations and a contact form powered by EmailJS.",
       },
       {
         ja: "まだ公開自体はされてるはずなので、リンク先からぜひ！",
@@ -190,15 +194,15 @@ export const WORKS = {
     ],
     retro: [
       {
-        ja: "[Prog-8版出口](/works/exit-prog8)でデプロイへの抵抗感がなくなり、「じゃあ自分のサイトを持ちたい！」と思ったのが始まりです。",
-        en: 'After [Exit Prog-8](/works/exit-prog8) got me over my fear of deploying, I thought, "Then I want a site of my own!" That\'s how this started.',
+        ja: "はじめてのハッカソンから、はや5か月。毎月のように参加しているうちに発表した作品も5つになっていた頃に、1か月前の[Progateハッカソン](/works/exit-prog8)で初めてVercelへのデプロイを経験し、「もしかして、この要領で自分のサイトを持てるのでは！？」と思い立って開発しました。",
+        en: "Five months had flown by since my first hackathon. I'd been joining one almost every month and had presented five projects by the time I deployed to Vercel for the first time at [a Progate hackathon](/works/exit-prog8) a month earlier. That's when it hit me: \"Wait, could I have my own site this way!?\" So I built one.",
       },
       {
-        ja: "問い合わせフォームはEmailJSで作っていましたが、管理が思ったより面倒でした。それに、問い合わせはそれほど来ないのに、誰でも送信できる入力欄を置いたままにして、何度も送信される危険を抱え続けるのも怖くなりました。そこで今のサイトでは、フォームをやめて[Aboutページ](/about)にメールアドレスを載せています。",
-        en: "The contact form used EmailJS, but it was more of a hassle to manage than I expected. I also got uneasy about keeping a form anyone could submit, with the risk of it being hit over and over, when hardly any messages came in anyway. So on the current site I dropped the form and put my email address on [the About page](/about).",
+        ja: "しかし、\n・なんとなくでつけたEmailJSの問い合わせフォームは管理が思ったより面倒だった上に、誰でも送信できる入力欄を置いたままにしておくのが怖くなったこと\n・雰囲気でつけたアニメーションがごちゃごちゃしていて重いこと\n・作品数や経験が増えるにつれて、ページがどんどん長く見づらくなっていったこと\nなどに違和感を感じるようになり、1年後に移行を決意することになります。",
+        en: "Over time, though, a few things started to bother me:\n• The EmailJS contact form I'd added without much thought was more of a hassle to manage than I expected, and I grew uneasy about leaving up a form anyone could submit\n• The animations I'd added for the vibe were cluttered and heavy\n• The more works and experience I gained, the longer and harder to read the page became\nSo a year later, I decided to move to a new site.",
       },
       {
-        ja: "星空と紫色はこの頃から大好きで、今のサイトにもナイトモードのモチーフとして引き継いでいます。",
+        ja: "星空と紫色はこの頃から好きで、今のサイトにもナイトモードのモチーフとして引き継いでいます。",
         en: "I already loved starry skies and purple back then, and they carry over to the current site as the motif of night mode.",
       },
     ],
@@ -231,8 +235,8 @@ export const WORKS = {
         en: "A web app for the people on the supporting side: those whose family or friends have fallen into conspiracy theories and who don't know how to respond.",
       },
       {
-        ja: "フォームで入力された状況に合わせて、関わり方のヒント、近い状況の記事や本、電話で相談できる窓口を案内します。",
-        en: "Based on the situation entered in a form, it suggests ways to engage, articles and books about similar cases, and phone lines where they can talk to someone.",
+        ja: "診断フォームで入力された状況に合わせて、関わり方のヒント、近い状況の記事や本、電話で相談できる窓口などを案内します。",
+        en: "Based on the situation entered in an assessment form, it suggests ways to engage, articles and books about similar cases, phone lines where they can talk to someone, and more.",
       },
       {
         ja: "論破や説得の方法を提示するのではなく、悩んでいる人がひとりで抱え込まないための最初の一歩として存在できることを目指しました。",
@@ -245,8 +249,8 @@ export const WORKS = {
         en: "Built during the two-month TOMODACHI Boeing Entrepreneurship Seminar 2026 program run by Code for Japan.",
       },
       {
-        ja: "今回は初対面のメンバーとの2か月間で、全員が常にフル稼働できる状態ではありませんでした。その中で、いかにチームビルディングと仕組みづくりをしておくかが鍵だと考えて臨みました。具体的には、GitHub ProjectsとDiscordサーバーを整え、各種ツールのオンボーディングにも力を入れました。これらがうまく噛み合って、プログラムを最後まで走り切ることができました。",
-        en: "We were people meeting for the first time, working together for two months, and not everyone could be fully available all the time. So I went in believing the key was to set up team building and working structures early. Specifically, I set up GitHub Projects and our Discord server and put effort into onboarding everyone to our tools. It all came together, and we made it through the program to the end.",
+        ja: "今回は初対面のメンバーとの2か月間で、全員が常にフル稼働できる状態ではありませんでした。その中で、いかにチームビルディングと仕組みづくりをしておくかが鍵だと考えて臨みました。具体的には、GitHub ProjectsとDiscordサーバーを整え、各種ツールのオンボーディングにも力を入れました。これらの仕組みと、メンバーの協力的な姿勢に助けられ、プログラムを最後まで走り切ることができました。",
+        en: "We were people meeting for the first time, working together for two months, and not everyone could be fully available all the time. So I went in believing the key was to set up team building and working structures early. Specifically, I set up GitHub Projects and our Discord server and put effort into onboarding everyone to our tools. Thanks to those structures and my teammates' cooperative spirit, we made it through the program to the end.",
       },
       {
         ja: "結果、チームとしてBest Overall Awardを受賞し、個人としても米国研修メンバーに選抜していただきました！",
@@ -304,22 +308,30 @@ export const WORKS = {
         en: 'An all-white world where AI and humans have traded places. Players work as agents, clearing tasks handed down by an unseen "them".',
       },
       {
-        ja: "タスクはAIエージェントのツールコールになぞらえたRead + Edit・Write・Web Search・Image Generationの4種類。3人はボイスチャットで声をかけ合いながら中央のディレクトリからファイルを取り合い、フェーズごとのタスクを期限内に満たします。満たせなかったプレイヤーは「彼ら」によってデリートされます。",
-        en: "Tasks come in four kinds modeled on an AI agent's tool calls: Read + Edit, Write, Web Search, and Image Generation. The three players talk over voice chat while competing for files in the shared directory at the center, racing to clear each phase's tasks before the deadline. Anyone who falls short gets deleted by \"them\".",
+        ja: "タスクは、AIエージェントのツールコールになぞらえた「Read + Edit」「Write」「Web Search」「Image Generation」の4種類です。3人はボイスチャットで声をかけ合いながら中央のディレクトリからファイルを取り合い、フェーズごとのタスクを期限内に完遂することを目指します。が、満たせなかったプレイヤーは「彼ら」によってデリートされます。",
+        en: 'Tasks come in four kinds modeled on an AI agent\'s tool calls: "Read + Edit", "Write", "Web Search", and "Image Generation". The three players talk over voice chat while competing for files in the shared directory at the center, aiming to complete each phase\'s tasks before the deadline. But anyone who falls short gets deleted by "them".',
       },
       {
-        ja: "ゲーム内PCのブラウザにはFirefoxのエンジン(Gecko)をWebAssemblyにしたものを載せ、検索結果がお題に合っているかはWorkers AIのモデル（Clef）が判定します。3DはReact Three FiberのWebGPUレンダラーで描いています。",
+        ja: "ゲーム内PCのブラウザにはFirefoxのエンジン(Gecko)をWebAssemblyにしたものを載せており、検索結果がお題に合っているかはWorkers AIのモデル（Clef）が判定します。3DはReact Three FiberのWebGPUレンダラーで描かれています。",
         en: "The in-game PC's browser runs Firefox's engine (Gecko) compiled to WebAssembly, and Clef, a Workers AI model, judges whether a search result fits the prompt. The 3D world is drawn with React Three Fiber's WebGPU renderer.",
       },
     ],
     retro: [
       {
-        ja: "圧倒的に技術力の高いメンバーに誘われて、このハッカソンに出ました。私はこれまで、コンセプトやプレゼン、チームワークなどを武器にハッカソンに出ることが多かったので、メンバーの得意・不得意がピタッとハマるバランスのチームでした。",
-        en: "I joined this hackathon at the invitation of teammates with overwhelming technical skill. Until then I'd mostly competed with concept, presentation, and teamwork as my strengths, so our strengths and weaknesses fit together perfectly.",
+        ja: "[JOGI HACK 2026](https://jogiken.connpass.com/event/401694/)は「アイデア」だけでなく「技術力」を評価するハッカソンです。",
+        en: "[JOGI HACK 2026](https://jogiken.connpass.com/event/401694/) is a hackathon that judges not just ideas but technical skill.",
       },
       {
-        ja: "とはいえ、得意に甘えて何も実装をしないのではだめだと思い、今回はGoバックエンドの通信部分に責任を持ちました。フロントエンド担当と設計を確認しながら、どのデータを通信中に持つか・持たないかを入念にすり合わせました。このすり合わせのおかげで、メンバー全員がゲームの仕様をよく理解でき、かなり完成度の高い作品ができたと思っています！",
-        en: "Still, I knew it wouldn't do to lean on my strengths and not build anything, so this time I took ownership of the networking part of the Go backend. Checking the design with our frontend developer, I carefully worked out which data to keep during communication and which not to. Thanks to that, everyone understood the game's spec well, and I think we made a really polished game!",
+        ja: "技術力の尖った学生メンバーとチームを組んで出場しました。私はこれまで、個人としてコンセプトやプレゼン、チームワークをメインウェポンに（？）ハッカソンに出ることが多かったのですが、得意に甘えて何も実装しないのではだめだと思い、今回はGoバックエンドのWebSocket通信部分に責任を持つことにしました。",
+        en: "I teamed up with students who had seriously sharp technical skills. Until then I'd mostly entered hackathons with concept, presentation, and teamwork as my personal main weapons (?), but I knew it wouldn't do to lean on my strengths and not build anything, so this time I took ownership of the WebSocket communication part of the Go backend.",
+      },
+      {
+        ja: "バックエンド担当としては、どのデータを通信中に持つか・持たないか、複雑なルールのゲームのフェーズをどう設計するのかなどを、フロントエンド担当とチャットで入念にすり合わせながら実装しました。",
+        en: "As the backend developer, I worked things out carefully over chat with our frontend developer as I built: which data to keep during communication and which not to, how to design the phases of a game with complex rules, and so on.",
+      },
+      {
+        ja: "3人と少人数で、もともとお互いの動きは把握しやすかったのですが、このあたりのすり合わせコミュニケーションのおかげで全員の制作物への理解がさらに深まり、完成度を高めることができました！",
+        en: "With only three of us it was already easy to keep track of what everyone was doing, but talking these details through deepened the whole team's understanding of what we were making and let us polish it further!",
       },
     ],
     category: "hackathon",
@@ -374,20 +386,16 @@ export const WORKS = {
     ],
     retro: [
       {
-        ja: "2日間のハッカソンで、開発経験の少ないメンバーも多かったので、Figma MCPやClaude Designのような使い始めやすいプロトタイピングツールで、チームの認識を合わせられるように意識しました。",
-        en: "It was a two-day hackathon and many teammates were new to development, so I made a point of using easy-to-pick-up prototyping tools like Figma MCP and Claude Design to keep the team on the same page.",
+        ja: "2日間のハッカソンで、初対面かつチーム開発経験の少ないメンバーが多かったので、Figma MCPやClaude Designのような使い始めやすいプロトタイピングツールで、チームの認識を合わせられるように意識しました。",
+        en: "It was a two-day hackathon, and many of us were meeting for the first time and had little experience developing as a team, so I made a point of using easy-to-pick-up prototyping tools like Figma MCP and Claude Design to keep the team on the same page.",
       },
       {
-        ja: "また、ハッカソン経験が多かったこともあり、自然と私がPMのような役回りになりました。",
-        en: "Since I had more hackathon experience than the others, I naturally ended up in a PM-like role.",
+        ja: "また、初日の午前に「一番楽しいチームにしたい」という私の目標をメンバーに共有し、その上でメンバーそれぞれの参加目的・目標をヒアリングすることで、2日間の開発への向き合い方を決めていきました。",
+        en: 'On the morning of the first day I also shared my own goal with the team, "I want us to be the team having the most fun," then asked each member about their reasons for joining and their goals, and from there we decided how to approach the two days.',
       },
       {
-        ja: "そこで、最初に「一番楽しいチームにしたい」という私の目標をメンバーに共有して、発言しやすいチームになるようにしました。そのうえでメンバーそれぞれの参加目的も聞き、方針や開発への向き合い方を決めていきました。",
-        en: 'So at the start I shared my own goal with the team, "I want us to be the team having the most fun," to make it a team where everyone felt free to speak up. Then I asked each member why they had joined, and we decided our direction and how to approach the build.',
-      },
-      {
-        ja: "最終的に優秀賞をいただいたうえ、メンバーから「初めてのハッカソンだったけど、一緒のチームになれたおかげで楽しかった」と言ってもらえて、短い期間でもチームをリードすることに対するやりがいを感じることができました！",
-        en: 'We won the Excellence Award, and a teammate told me, "It was my first hackathon, but it was fun because I was on this team." It made leading a team, even for such a short time, feel truly rewarding!',
+        ja: "「楽しくつくる」を一番の目標にしていましたが、結果として優秀賞もいただきました。メンバーから「初めてのハッカソンだったけど、一緒のチームになれたおかげで楽しかった」と言ってもらえて、短い期間でもチームの雰囲気をつくっていけた実感がありました！",
+        en: "Having fun building was our number one goal, but we ended up winning the Excellence Award too. A teammate told me, \"It was my first hackathon, but it was fun because I was on this team,\" and I could feel that I'd helped shape the team's atmosphere, even in such a short time!",
       },
     ],
     category: "hackathon",
@@ -442,12 +450,12 @@ export const WORKS = {
         en: "We started from two problems: there's no trigger to go to bed, and sleep habits are hard to keep up alone.",
       },
       {
-        ja: "ロック画面で友達が何人寝ているかがわかり、就寝目標を守れていないと友達の投稿が見られない仕組みで、みんなで寝る流れをつくります。",
-        en: "Your lock screen shows how many friends are asleep, and if you miss your bedtime goal you can't see your friends' posts, so everyone gets pulled toward bed together.",
+        ja: "ロック画面で友達が何人寝ているかがわかる機能、寝る前にその日のできごとを投稿できる機能、就寝目標を守れていないと友達の投稿が見られない仕組み。この3つで、友達と一緒に幸せに寝る習慣づくりを支えます。",
+        en: "Your lock screen shows how many friends are asleep, you can post about your day before bed, and if you miss your bedtime goal you can't see your friends' posts. Together, these three help you and your friends build a habit of going to sleep happy.",
       },
       {
-        ja: "星空の発光はMetalで描き、睡眠データはHealthKitから取得しています。インフラはTerraformで組み、AWSの費用は月450円に収めました。",
-        en: "The glowing night sky is drawn with Metal, and sleep data comes from HealthKit. The infrastructure is built with Terraform, and we kept AWS costs to ¥450 a month.",
+        ja: "星空の発光はMetalのシェーダーで描き、睡眠データはHealthKitから取得しています。インフラはTerraformで組み、EC2をGitHub Actionsで必要なときだけ立ち上げることで、AWSの費用を月450円に収めました。",
+        en: "The glowing night sky is drawn with Metal shaders, and sleep data comes from HealthKit. The infrastructure is built with Terraform, and by using GitHub Actions to start EC2 only when needed, we kept AWS costs to ¥450 a month.",
       },
     ],
     retro: [
@@ -456,12 +464,20 @@ export const WORKS = {
         en: "At this hackathon I was surrounded by teammates with plenty of internship and hackathon experience and deep expertise in their own areas.",
       },
       {
-        ja: "チームのアウトプットを最大化するために自分にできることをやろうと決め、中でも「アプリ全体のコンセプトを練り上げること」「チーム内のコミュニケーションを円滑にすること」「プレゼンの伝え方」などに力を入れて取り組みました。FigJamでのアイデア出しやDiscordでの声かけ、Canvaでの資料づくりなどを主導していました。",
-        en: "I decided to do whatever I could to maximize the team's output, focusing in particular on refining the app's overall concept, keeping communication within the team smooth, and how we told our story in the presentation. I led brainstorming in FigJam, kept conversations going on Discord, and put together our slides in Canva.",
+        ja: "チームのアウトプットを最大化するために自分にできることをやろうと決め、中でもハッカソン参加を繰り返すうちにプロダクトやチームビルディングへの関心が強くなっていた私は",
+        en: "I decided to do whatever I could to maximize the team's output. Having grown more and more interested in product and team building over repeated hackathons, I put particular effort into:",
       },
       {
-        ja: "2か月にも及ぶハッカソンでしたが、チーム全員が満足できるクオリティのアプリを完成させられました。ハッカソン後も、同じメンバーで次のハッカソンに出たり旅行の計画を立てたりするほど仲の良いチームになれて、とても嬉しいな〜と思っています。",
-        en: "It was a hackathon that stretched over two months, but we finished an app the whole team was happy with. Even after it ended, we've stayed close enough to enter more hackathons and plan trips together, and that makes me really happy.",
+        ja: "・アプリ全体のコンセプトを練り上げること\n・チーム内のコミュニケーションを円滑にすること\n・プレゼンの伝え方",
+        en: "• Refining the app's overall concept\n• Keeping communication within the team smooth\n• How we told our story in the presentation",
+      },
+      {
+        ja: "に特に力を入れて取り組みました。具体的にはFigJamでのアイデア出しやDiscordでの声かけ、デザインのレビュー、Canvaでの発表資料づくりなどを担当していました。",
+        en: "Specifically, I took care of things like brainstorming in FigJam, keeping conversations going on Discord, reviewing the design, and putting together our presentation slides in Canva.",
+      },
+      {
+        ja: "2か月にも及ぶ比較的長期のハッカソンでしたが、チーム全員が満足できるクオリティのアプリを完成させられました。ハッカソン後も、同じメンバーで次のハッカソンに出たり旅行の計画を立てたりするほど仲の良いチームになれて、とても嬉しいな〜と思っています。",
+        en: "It was a relatively long hackathon, stretching over two months, but we finished an app the whole team was happy with. Even after it ended, we've stayed close enough to enter more hackathons and plan trips together, and that makes me really happy.",
       },
       {
         ja: "完全に余談ですが、[Aboutページ](/about)のプロフィール写真は、このチームのメンバーと撮ったものです！",
@@ -542,12 +558,12 @@ export const WORKS = {
         en: 'The flow from a GitHub commit to a "Nice Commit!" notification required thinking about the whole architecture. I owned it from the planning stage through implementation, drawing diagrams and bouncing ideas off AI along the way.',
       },
       {
-        ja: "Apple Developer Programの購読がなかなか反映されず、ハッカソン期間中には動かし切ることができていなかったのですが、なんとか技育博の展示までに動くようにし、会場で通知を楽しんでもらうことができました。",
-        en: "Our Apple Developer Program membership took a long time to go through, so we couldn't get it fully working during the hackathon. We managed to get it running in time for the Geek Expo exhibit, and visitors got to enjoy the notifications at the venue.",
+        ja: "Apple Developer Programの購読がなかなか反映されず、ハッカソン期間中には動かし切ることができていなかったのですが、なんとか技育博の展示までに動くようにし、展示ブースで触ってくれたみなさんに通知を楽しんでもらうことができました。",
+        en: "Our Apple Developer Program membership took a long time to go through, so we couldn't get it fully working during the hackathon. We managed to get it running in time for the Geek Expo exhibit, and everyone who tried it at our booth got to enjoy the notifications.",
       },
       {
-        ja: "技育展は私の都合がつかなかったのですが、チームメンバーが頑張ってバトンをつないでくれました。私だけではなく開発チーム全体にBeGit;を愛する空気があることに、言いようのない温かさを感じています。",
-        en: "I couldn't make it to the Gikuten contest, but my teammates worked hard and carried the baton. It's not just me: the whole team loves BeGit;, and that gives me a warmth I can't quite put into words.",
+        ja: "技育展は私の都合がつかなかったのですが、チームメンバーがバトンをつなぐ形で出場し、なんと企業賞を受賞してくれました！！🎉 私だけでなくチーム全体がBeGit;を愛しているのだと感じて、あたたかい気持ちになりました。",
+        en: "I couldn't make it to the Gikuten contest, but my teammates carried the baton, competed, and won a sponsor award!! 🎉 It made me feel that it's not just me: the whole team loves BeGit;, and that warmed my heart.",
       },
     ],
     category: "hackathon",
@@ -621,12 +637,12 @@ export const WORKS = {
     },
     summary: [
       {
-        ja: "「今のSNSは好きなものを強めるのが中心で、まだ知らない熱中に出会う場が少ない」と感じたのが出発点です。",
-        en: "It started from a feeling that \"today's social media mostly reinforces what you already like, and there are few places to stumble on a passion you don't know yet.\"",
+        ja: "「今のSNSは好きなものを強めるのが中心で、まだ知らない熱中に出会う場が少ない」という課題から出発しました。",
+        en: "We started from a problem: \"today's social media mostly reinforces what you already like, and there are few places to stumble on a passion you don't know yet.\"",
       },
       {
-        ja: "Chrome拡張で閲覧履歴を集め、embeddingとpgvectorで関心ごとにまとめて、1つずつ「ステッカー」に起こします。",
-        en: 'A Chrome extension collects your browsing history, groups it by interest with embeddings and pgvector, and turns each group into a "sticker."',
+        ja: "ユーザーの閲覧履歴を集め、embeddingとpgvectorで関心ごとにまとめて、1つずつ「ステッカー」に起こすChrome拡張 & Webアプリです。",
+        en: 'It\'s a Chrome extension and web app that collects your browsing history, groups it by interest with embeddings and pgvector, and turns each group into a "sticker."',
       },
     ],
     retro: [
@@ -703,12 +719,12 @@ export const WORKS = {
     },
     summary: [
       {
-        ja: "2026年2月末に『ジョジョの奇妙な冒険 ラストサバイバー』の全国大会があったので、リアルでもラッシュの速さ比べがしたいなと思って作りました。",
-        en: "The national tournament for JoJo's Bizarre Adventure: Last Survivor was at the end of February 2026, and I wanted to have a real-life rush speed contest, so we made this.",
+        ja: "2026年2月末にアーケードゲーム『ジョジョの奇妙な冒険 ラストサバイバー』の全国大会があったので、リアルでもラッシュの速さ比べをしたいなあと思い、開発しましたッ。",
+        en: "The national tournament for the arcade game JoJo's Bizarre Adventure: Last Survivor was at the end of February 2026, and I wanted to have a real-life rush speed contest, so we made this!",
       },
       {
-        ja: "Apple Watchの加速度でパンチを検知し、iOSアプリからWebTransportでRust製の同期サーバーに送って、Web上でバトルを描きます。（第3部のラストシーンを再現！）",
-        en: "The Apple Watch's accelerometer detects punches, the iOS app sends them over WebTransport to a sync server written in Rust, and the battle plays out on the web. (Recreating the final scene of Part 3!)",
+        ja: "Apple Watchの加速度でパンチを検知し、iOSアプリからWebTransportでRust製の同期サーバーに送って、Web上でバトルを描く、爽快アクション格闘ゲームだッ！（第3部のラストシーンを再現ッ！）",
+        en: "The Apple Watch's accelerometer detects punches, the iOS app sends them over WebTransport to a sync server written in Rust, and the battle plays out on the web. It's an exhilarating action fighting game! (Recreating the final scene of Part 3!)",
       },
     ],
     retro: [
@@ -778,12 +794,12 @@ export const WORKS = {
         en: "Evacuation drills tend to stay something you're made to do at school or work.",
       },
       {
-        ja: "そこで、毎日AIが「いま何が起きたか」という災害シナリオを出し、これに合わせて近くの避難所まで実際に歩いて向かうまでをアプリにしました。",
-        en: "So we built an app where every day an AI presents a disaster scenario of what just happened, and you actually walk to a nearby shelter in response.",
+        ja: "そこで、AIが毎日「いまどんな災害が起きたか」というシナリオを出し、それに合わせて近くの避難所まで実際に歩くと報酬がもらえるアプリを作りました。",
+        en: "So we built an app where every day an AI presents a scenario of what disaster just struck, and you earn a reward for actually walking to a nearby shelter in response.",
       },
       {
-        ja: "たどり着くと避難所ごとにオリジナルなバッジがたまっていくので、コレクション感覚で続けることができます。",
-        en: "Each shelter you reach adds its own original badge, so you can keep at it like building a collection.",
+        ja: "たどり着くと避難所ごとのオリジナルバッジがたまっていくなど、コレクション感覚で避難訓練を続けられるようにアイデアを工夫しました。",
+        en: "We also worked on ideas to make evacuation drills something you keep up like building a collection, such as earning an original badge for each shelter you reach.",
       },
     ],
     retro: [
@@ -855,8 +871,8 @@ export const WORKS = {
     },
     summary: [
       {
-        ja: "物流のオープンデータを使えば、物流そのものを体験できて面白いのでは、という発想から始まりました。",
-        en: "It began with the idea that open logistics data could let you experience logistics itself, and that it might be fun.",
+        ja: "物流のオープンデータを使えば、物流そのものを体験できて面白いのでは、という発想から始まった作品です。",
+        en: "This project began with the idea that open logistics data could let you experience logistics itself, and that it might be fun.",
       },
       {
         ja: "国交省の自動車輸送統計から「風」のベクトルを作り、投稿した絵葉書が紙飛行機のようにその風に乗って、誰かの元に届きます。",
@@ -946,11 +962,11 @@ export const WORKS = {
     ],
     retro: [
       {
-        ja: "開発のマイルストーンからissueを自動で切るGitHub Actionsを作り、WebhookでDiscordサーバーとつないで確認しながら進めたことで、10日間かつ少人数でも計画的に開発を進めることができました。",
-        en: "I built a GitHub Actions workflow that automatically opens issues from our milestones, and connected it to our Discord server with a webhook so we could keep track as we went. That let our small team develop on schedule, even in just ten days.",
+        ja: "バックエンドとプロジェクト進行を担当しました。10日間かつ少人数での開発でしたが、「この日までに完成させておきたい」というマイルストーンからissueを自動で切るGitHub Actionsを作り、WebhookでDiscordサーバーとつないで確認しながら進めたことで、計画的に開発を進めることができました。",
+        en: 'I was in charge of the backend and of keeping the project moving. We were a small team with just ten days, but I built a GitHub Actions workflow that automatically opens issues from our "we want this done by this day" milestones, and connected it to our Discord server with a webhook so we could keep track as we went. That let us develop on schedule.',
       },
       {
-        ja: "参加にあたり、リアルタイム性の高いライブデモをすることが今回の個人目標でした。WebSocket実装を担当する中で、通信が重くなると対戦が途中で止まる問題に長いこと直面していたのですが、詰まった送信を確実に送り切るよりも捨てるようにしたり、通信中に送るデータを減らしたりといったチューニングを行うことで、最後まで安定して対戦デモができるようにしました！",
+        ja: "ハッカソン参加にあたり、リアルタイム性の高いライブデモをすることが個人目標でした。WebSocket実装を担当する中で、通信が重くなると対戦が途中で止まる問題に長いこと直面していたのですが、詰まった送信を確実に送り切るよりも捨てるようにしたり、通信中に送るデータを減らしたりといったチューニングを行うことで、最後まで安定して対戦デモができるようにしました！",
         en: "My personal goal going in was a live demo that felt truly real-time. While building the WebSocket side, I was stuck for a long time on battles freezing midway whenever the connection got heavy. By tuning things, such as dropping backed-up messages instead of insisting on delivering them and cutting down the data sent over the connection, I got the battle demo running stably all the way through!",
       },
     ],
@@ -964,7 +980,7 @@ export const WORKS = {
       start: "2025-06-11",
       end: "2025-06-22",
     },
-    role: { ja: "バックエンド", en: "Backend" },
+    role: { ja: "バックエンド・PM", en: "Backend / PM" },
     stack: ["typescript", "react", "supabase", "go", "websocket"],
     links: {
       repo: "https://github.com/progate-hackathon-strawberry-flavor",
@@ -1127,14 +1143,14 @@ export const WORKS = {
         en: "We built it out of an everyday complaint: the campus cafeteria is packed whenever you go.",
       },
       {
-        ja: "入口と出口でQRコードを読み取って在室人数を数えるので、行く前にいまどれくらい混んでいるかを確かめられます。",
-        en: "QR codes scanned at the entrance and exit count how many people are inside, so you can check how crowded it is before you go.",
+        ja: "入口と出口でQRコードを読み取って在室人数を数え、食堂に行く前に混み具合を確認できるアプリです。",
+        en: "The app counts how many people are inside from QR codes scanned at the entrance and exit, so you can check how crowded the cafeteria is before you go.",
       },
     ],
     retro: [
       {
-        ja: "DockerもFastAPIでのバックエンド開発も初めてでしたが、この回を通して勉強することができました。",
-        en: "It was my first time with both Docker and backend development in FastAPI, and this hackathon let me learn them.",
+        ja: "バックエンドを全面的に担当しました。DockerもFastAPIでのバックエンド開発も初めてでしたが、この回を通して勉強することができました。",
+        en: "I handled the entire backend. It was my first time with both Docker and backend development in FastAPI, and this hackathon let me learn them.",
       },
       {
         ja: "この頃はMVPを意識した開発ができておらず、デモの際に見せたい画面やしたい説明がとっ散らかってしまったことを覚えています。",
@@ -1193,8 +1209,8 @@ export const WORKS = {
         en: 'I wanted a status display to get rid of that awkward "is it okay to call right now?" hesitation when you want to talk to someone. The name Imacalla is a double meaning of the Japanese "imakara" ("from now") and "I\'m a caller."',
       },
       {
-        ja: "アプリを起動するとすぐにオンライン中のフレンド一覧が表示されるので、暇な人どうしで気軽に電話できます。HonoのRPCでフロントとサーバーの型をそろえ、通話はLiveKitで組みました。",
-        en: "Open the app and you immediately see which friends are online, so bored people can call each other casually. We kept the frontend and server types in sync with Hono RPC and built calling on LiveKit.",
+        ja: "アプリを起動するとすぐにオンライン中のフレンド一覧が表示されるので、暇な人どうしで気軽に電話できます。HonoのRPCでフロントとサーバーの型をそろえ、通話の実装にはLiveKitを使用しています。",
+        en: "Open the app and you immediately see which friends are online, so bored people can call each other casually. We kept the frontend and server types in sync with Hono RPC and used LiveKit to implement calling.",
       },
     ],
     retro: [
@@ -1260,16 +1276,16 @@ export const WORKS = {
     ],
     retro: [
       {
-        ja: "原案を出し、デザインや全体のデバッグも受け持ちました。",
-        en: "I came up with the original idea and also took on design and overall debugging.",
+        ja: "大学生になって謝罪の頻度が増えたと感じていたことから原案を出し、デザインや全体のデバッグも受け持ちました。",
+        en: "I came up with the original idea after feeling that I'd been apologizing more often since starting university, and I also took on design and overall debugging.",
       },
       {
-        ja: "進め方では、はじめてのハッカソン（[OFF](/works/off)）で経験した役割分担を意識したり、進捗管理のスプレッドシートを独自に作ったり、全体のやる気を保つための声かけや作業会を主導したりして、メンバーが楽しく開発を進められるようにしました。",
-        en: "As for how we worked, keeping in mind the division of roles I experienced at my first hackathon ([OFF](/works/off)), I made my own progress-tracking spreadsheet, led pep talks and work sessions to keep everyone motivated, and made sure the team enjoyed building.",
+        ja: "直前に[はじめてのハッカソン](/works/off)を経験していたこともあり、自然と開発を進行するポジションになりました。そこで学んだフロントエンド・バックエンドの役割分担を意識したり、進捗管理のスプレッドシートを自作したり、声かけや作業会を主導したりして、メンバーが楽しく開発を進められるようにしました。",
+        en: "Having just been through [my first hackathon](/works/off), I naturally ended up being the one to keep development moving. I kept in mind the frontend/backend division of roles I'd learned there, made my own progress-tracking spreadsheet, and led pep talks and work sessions so that the team could enjoy building.",
       },
       {
-        ja: "結果的に人生初の最優秀賞をいただき、たくさんのやりがいと楽しさ、そして達成感を味わえたハッカソンになりました！！",
-        en: "In the end we won the first Grand Prize of my life, and it became a hackathon full of reward, fun, and a sense of accomplishment!!",
+        ja: "結果的に人生初の最優秀賞をいただき、チーム開発におけるたくさんのやりがいと楽しさ、そして達成感を味わえたハッカソンになりました！！",
+        en: "In the end we won the first Grand Prize of my life, and it became a hackathon full of the reward, fun, and sense of accomplishment that come with building as a team!!",
       },
     ],
     category: "hackathon",
@@ -1341,16 +1357,16 @@ export const WORKS = {
     ],
     retro: [
       {
-        ja: "OFFは、私にとって初めてのハッカソンで、初めての開発経験でした。正直、この開発期間の私は、commitコマンドを練習したり、「フロントエンド」「デプロイ」「API」「Flutter」「ArgoCD」など、次々と登場する未知の言葉を調べたりすることで精一杯でした。",
-        en: 'OFF was my first hackathon and my first development experience. Honestly, during this hackathon I was doing all I could just to practice the commit command and look up the unfamiliar words that kept coming up, like "frontend," "deploy," "API," "Flutter," and "ArgoCD."',
+        ja: "OFFを開発した「Progate ハッカソン powered by AWS」は、私にとってはじめてのハッカソンであると同時に、はじめてGitHubを使って開発した場でもありました。",
+        en: "The Progate Hackathon powered by AWS, where we built OFF, was my first hackathon and, at the same time, the first time I developed something using GitHub.",
       },
       {
-        ja: "チームには開発のベテランのメンバーがいて、上に書いた技術選定から実装までを担っていたのは、ほとんどその人たちです。このハッカソンで彼らとチームメンバーとして出会い、専門用語や開発の進め方を教えてもらえたことが、今の私につながっていると思っています。",
-        en: "The team had veteran developers, and they were the ones who did almost everything above, from choosing the tech stack to implementing it. Meeting them as teammates at this hackathon and having them teach me the jargon and how development works is what led to who I am today.",
+        ja: "キックオフの時点で「GitHub リポジトリ」の存在も知らなかった私は、git add / commit / pushなどの基本的なコマンドを練習したり、「フロントエンド」「デプロイ」「API」「Flutter」「ArgoCD」など次々とチームの会話で登場する言葉を調べたりすることで精一杯でした。",
+        en: 'At kickoff I didn\'t even know GitHub repositories existed, so I was doing all I could just to practice basic commands like git add / commit / push and look up the words that kept coming up in the team\'s conversations, like "frontend," "deploy," "API," "Flutter," and "ArgoCD."',
       },
       {
-        ja: "チームメンバーには、今でもめちゃくちゃ感謝しています。",
-        en: "I'm still incredibly grateful to my teammates.",
+        ja: "チームには開発のベテランのメンバーがいました。上に書いた技術の選定から実装までを担っていたのは、ほとんどその人たちです。このチームに出会い専門用語や開発の進め方をゼロから教えてもらえたことが、今の私のすべてのはじまりだったと思っています。ちなみに、以降のハッカソンでも度々メンバーとして登場します。本当に毎日感謝。",
+        en: "The team had veteran developers, and they were the ones who did almost everything above, from choosing the technologies to implementing them. Meeting this team and having them teach me the jargon and how development works from zero was the start of everything I am today. Incidentally, they show up again as teammates in many of my later hackathons. I'm truly thankful every day.",
       },
     ],
     category: "hackathon",
