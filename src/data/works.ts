@@ -377,7 +377,7 @@ export const WORKS = {
         en: "TOMODACHI Boeing Entrepreneurship Seminar 2026",
       },
       teamSize: 4,
-      teamName: "Team Yuai",
+      teamName: "ゆーあい",
       members: [{ name: "るな" }, { name: "たか" }, { name: "そういちろう" }],
       start: "2026-09-11",
       end: "2026-11-07",
