@@ -23,6 +23,8 @@ import { localePath } from "@/lib/i18n/paths";
 import { getRecentOutputs } from "@/lib/output";
 import { ARTICLES_ANCHOR } from "@/lib/output/config";
 import { formatPublishedAt } from "@/lib/output/format";
+import { articleTitleTransitionName } from "@/lib/output/transition";
+import { MorphText } from "@/components/tiles/MorphText";
 import type { OutputItem } from "@/lib/output/types";
 
 /**
@@ -311,7 +313,13 @@ function RecentOutputSection({
                   })}
                   className={LIST_LINK_CLASS}
                 >
-                  {item.title}
+                  {internal ? (
+                    <MorphText name={articleTitleTransitionName(item.url)}>
+                      {item.title}
+                    </MorphText>
+                  ) : (
+                    item.title
+                  )}
                   {!internal && (
                     <ExternalLink
                       size={13}

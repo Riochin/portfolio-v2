@@ -429,7 +429,7 @@ html[data-vt="theme"] .chrome-toggle-out .theme-icon {
 
 /* --- 画像のモーフ ---
    ViewTransition の share="morph" が付ける .morph クラスを狙う。
-   一覧タイル <-> 詳細の冒頭 (作品・記事) と、画像の拡大 (ExpandableImage) が
+   一覧タイル <-> 作品の詳細の冒頭と、画像の拡大 (ExpandableImage) が
    これを共有していて、どこで押しても同じ速さ・同じ曲線で膨らむ。
    戻りは同じペアが逆向きに走るので、進む/戻る (閉じる) に別の指定は要らない
    (ブラウザの戻るボタンも同じ経路を通る)。
@@ -503,6 +503,14 @@ html:not([data-vt="theme"]) .site-header {
   30% {
     filter: blur(3px);
   }
+}
+
+/* --- 文字のモーフ (MorphText) ---
+   尺と曲線は画像と同じ。折り返しの位置が違うと縦横比も変わるので、
+   切り抜かずに左上を揃え、大きさを変えながらクロスフェードする。 */
+::view-transition-group(.morph-text) {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* 遷移中のオーバーレイがクリックを吸ってしまうのを防ぐ */

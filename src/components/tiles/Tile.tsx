@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { ClampedTitle } from "@/components/tiles/ClampedTitle";
 import { MorphFrame } from "@/components/tiles/MorphFrame";
+import { MorphText } from "@/components/tiles/MorphText";
 
 /** 一覧 (2〜3 列) に並べるときの sizes。 */
 export const SIZES_GRID =
@@ -27,6 +28,7 @@ export function Tile({
   href,
   external = false,
   transitionName,
+  titleTransitionName,
   image,
   aspectClass = "aspect-[16/9]",
   title,
@@ -40,6 +42,8 @@ export function Tile({
   /** 外部サイトへのリンク。別タブで開き、タイトルの後ろに外部リンクの印を付ける。 */
   external?: boolean;
   transitionName: string;
+  /** タイトルの文字を別のページとモーフさせるときの name。compact では使わない。 */
+  titleTransitionName?: string;
   image?: { readonly src: string; readonly alt: string };
   /** 写真の枠の縦横比 (Tailwind のクラス名まるごと)。 */
   aspectClass?: string;
@@ -95,7 +99,11 @@ export function Tile({
         />
       ) : (
         <p className="mt-2.5 font-medium group-hover:text-accent">
-          {title}
+          {titleTransitionName ? (
+            <MorphText name={titleTransitionName}>{title}</MorphText>
+          ) : (
+            title
+          )}
           {srLabel && <span className="sr-only">（{srLabel}）</span>}
           {externalIcon}
         </p>
