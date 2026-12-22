@@ -257,8 +257,8 @@ export const WORKS = {
         en: "Once the idea was settled, I took on self-contained tasks from the teammate leading the infrastructure design and the one in charge of the frontend. As the final day approached, I felt the implementation would finish sooner if I didn't dabble in it, so I switched to editing our Topa'z write-up (a technical article) while keeping an eye on the whole. The main goal was to take the AI-sounding tone out of my teammates' drafts and tidy up the structure, but along the way I got to learn how the whole app fit together and what each of them had put care into.",
       },
       {
-        ja: "メンバーの中では技術的な経験が浅く、技術選定を思うようにリードすることはできませんでしたが、それでも、立ち止まってインプットする時間をとれたことで、自分で実装していない部分も自信を持って説明できるようになり、成長を実感しています。",
-        en: "I had less technical experience than my teammates and couldn't lead the technology choices the way I'd hoped. Even so, taking the time to stop and learn means I can now explain with confidence even the parts I didn't build myself, and I can feel that I've grown.",
+        ja: "メンバーの中では技術的な経験が浅く、技術選定を思うようにリードすることはできませんでした。しかし、立ち止まってインプットする時間をとれたことで、自分で実装していない部分に関してもブラックボックスにせずに理解していくことができました。展示会や質問攻めタイムを通して多少説明することもでき、成長を実感する機会になりました。",
+        en: "I had less technical experience than my teammates and couldn't lead the technology choices the way I'd hoped. But taking the time to stop and learn let me understand even the parts I didn't build myself, instead of leaving them as black boxes. I also got to explain some of it at the exhibition and during the barrage of questions, which gave me a chance to feel how much I'd grown.",
       },
     ],
     category: "hackathon",
