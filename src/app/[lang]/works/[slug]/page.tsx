@@ -148,7 +148,7 @@ export default async function WorkDetailPage({
                     見えるため。Safari は初期値が no-autospace なので明示する。 */}
                 <div className="mt-4 space-y-4 leading-relaxed [text-autospace:normal]">
                   {paragraphs.map((paragraph) => (
-                    <p key={paragraph.en}>
+                    <p key={paragraph.en} className="whitespace-pre-line">
                       <InlineText text={t(paragraph)} locale={locale} />
                     </p>
                   ))}
