@@ -1,6 +1,9 @@
 import { Tile } from "@/components/tiles/Tile";
 import { formatPublishedAt } from "@/lib/output/format";
-import { outputImageTransitionName } from "@/lib/output/transition";
+import {
+  articleTitleTransitionName,
+  outputImageTransitionName,
+} from "@/lib/output/transition";
 import type { OutputItem } from "@/lib/output/types";
 
 /**
@@ -44,6 +47,7 @@ const ASPECT_CLASS: Record<OutputItem["source"], string> = {
  *
  * 写真の name は出どころの URL から作るので、トップから「すべての登壇資料を
  * 見る」で /output に移ると、同じタイルの位置へサムネイルが滑って広がる。
+ * 自前記事はタイトルにも name を付け、記事の h1 と文字どうしでモーフさせる。
  */
 export function OutputTile({
   item,
@@ -61,6 +65,9 @@ export function OutputTile({
       href={item.url}
       external={external}
       transitionName={outputImageTransitionName(item.url)}
+      titleTransitionName={
+        external ? undefined : articleTitleTransitionName(item.url)
+      }
       image={item.thumbnail ? { src: item.thumbnail, alt: "" } : undefined}
       aspectClass={ASPECT_CLASS[item.source]}
       title={item.title}

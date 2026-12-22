@@ -5,19 +5,16 @@ import { BackLink } from "@/components/layout/BackLink";
 import { DetailPager, PAGER_BACK_LINK } from "@/components/layout/DetailPager";
 import { PageShell } from "@/components/layout/PageShell";
 import { ArticleBody } from "@/components/blog/ArticleBody";
-import { ArticleHeroCard } from "@/components/blog/ArticleHeroCard";
 import { ArticleShare } from "@/components/blog/ArticleShare";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
+import { MorphText } from "@/components/tiles/MorphText";
 import {
   getArticleBySlug,
   getArticleNeighbors,
   getArticleSlugs,
 } from "@/lib/articles";
 import { ARTICLES_ANCHOR } from "@/lib/output/config";
-import {
-  articleTitleTransitionName,
-  outputImageTransitionName,
-} from "@/lib/output/transition";
+import { articleTitleTransitionName } from "@/lib/output/transition";
 import { formatYearMonthDay } from "@/lib/date";
 import { DICT } from "@/lib/i18n/dictionary";
 import { buildPageMetadata } from "@/lib/i18n/metadata";
@@ -73,7 +70,6 @@ export default async function ArticlePage({
   if (!article) notFound();
 
   const { locale, t } = await getT();
-  const url = localePath(locale, `/blog/${slug}`);
 
   // 記事は 1 本しか無いうちは前後が両方 undefined になり、ページャは中央の
   // 「ほかの記事も見る」だけになる。タイトルに t() を通さないのは、
@@ -119,23 +115,26 @@ export default async function ArticlePage({
           )}
         </div>
 
-        <ArticleHeroCard
-          title={article.title}
-          transitionName={outputImageTransitionName(url)}
-          titleTransitionName={articleTitleTransitionName(url)}
-          meta={
-            <>
-              <time dateTime={article.publishedAt}>
-                {formatYearMonthDay(article.publishedAt)}
-              </time>
-              {article.draft && (
-                <span className="rounded-xl border border-current px-2">
-                  {t(DICT.blog.draft)}
-                </span>
-              )}
-            </>
-          }
-        />
+        <h1 className="text-2xl font-bold">
+          <MorphText
+            name={articleTitleTransitionName(
+              localePath(locale, `/blog/${slug}`),
+            )}
+          >
+            {article.title}
+          </MorphText>
+        </h1>
+
+        <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+          <time dateTime={article.publishedAt}>
+            {formatYearMonthDay(article.publishedAt)}
+          </time>
+          {article.draft && (
+            <span className="rounded-xl border border-border px-3 py-0.5">
+              {t(DICT.blog.draft)}
+            </span>
+          )}
+        </p>
 
         <ArticleBody markdown={article.markdown} locale={locale} />
       </article>

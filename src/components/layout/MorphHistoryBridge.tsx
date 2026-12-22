@@ -9,10 +9,7 @@ import {
   yieldBackMorph,
 } from "@/components/tiles/backMorph";
 import { workImageTransitionName } from "@/components/works/workImageTransition";
-import {
-  articleTitleTransitionName,
-  outputImageTransitionName,
-} from "@/lib/output/transition";
+import { articleTitleTransitionName } from "@/lib/output/transition";
 
 /**
  * ブラウザの「戻る/進む」でも画像モーフを走らせるための橋渡し。
@@ -123,10 +120,7 @@ function backMorphName(from: string, to: string): string | null {
   if (isWorkDetail(a) && hasWorkTiles(b)) {
     return workImageTransitionName(a.slice("/works/".length));
   }
-  // 記事のタイルの name は、ロケール接頭辞込みの URL から作っている (OutputTile)。
-  if (isArticle(a) && hasArticleTiles(b)) {
-    return outputImageTransitionName(from);
-  }
+  // 記事のタイトルの name は、ロケール接頭辞込みの URL から作っている。
   if (isArticle(a) && hasArticleTitles(b)) {
     return articleTitleTransitionName(from);
   }
@@ -139,14 +133,10 @@ function hasWorkTiles(path: string): boolean {
   return path === "/works" || path === "/";
 }
 
-/** 自前記事のタイルを並べているページ。トップの記事は文字だけなので下の hasArticleTitles。 */
-function hasArticleTiles(path: string): boolean {
-  return path === "/output";
-}
-
-/** 自前記事をタイトルの文字だけで並べているページ。文字どうしがモーフする。 */
+/** 自前記事のタイトルを並べているページ。トップは文字だけ、/output はタイル。
+    どちらも記事の h1 と文字どうしでモーフする。 */
 function hasArticleTitles(path: string): boolean {
-  return path === "/";
+  return path === "/output" || path === "/";
 }
 
 /** プロフィール写真のモーフのペア。トップの小さな丸と /about の写真。 */
@@ -165,7 +155,7 @@ function isMorphPair(from: string | null, to: string): boolean {
     (isWorkDetail(a) && hasWorkTiles(b)) ||
     // 「進む」で記事へ行くほうは入れない。乗せるには記事のスクロール復元も自分で
     // 持つことになり、本文内リンクで動いた位置まで面倒を見ないといけない。
-    (isArticle(a) && (hasArticleTiles(b) || hasArticleTitles(b))) ||
+    (isArticle(a) && hasArticleTitles(b)) ||
     (a !== b && hasProfilePhoto(a) && hasProfilePhoto(b))
   );
 }
@@ -176,7 +166,7 @@ function ownsScroll(path: string): boolean {
   return (
     hasWorkTiles(p) ||
     isWorkDetail(p) ||
-    hasArticleTiles(p) ||
+    hasArticleTitles(p) ||
     hasProfilePhoto(p)
   );
 }
@@ -264,7 +254,7 @@ export function MorphHistoryBridge() {
     // 詳細から戻ってきたなら、タイルに手で名前を付けて自前の遷移を進める。
     // スクロールを戻したあとでないと、戻す前の位置へモーフしてしまう。
     const path = stripLocale(pathname);
-    attachBackMorph(hasWorkTiles(path) || hasArticleTiles(path));
+    attachBackMorph(hasWorkTiles(path) || hasArticleTitles(path));
   }, [pathname]);
 
   /* --- ブラウザの履歴スクロール復元を、位置を自分で戻すページ (ownsScroll) でだけ止める ---

@@ -132,12 +132,12 @@ test("トップの年表から開いた作品の「ほかの作品も見る」�
 });
 
 /**
- * ブラウザの戻る・「記事一覧に戻る」で、記事の冒頭のカードが一覧のタイルへ
- * 縮む。記事を読み進めてカードが画面の外に出ていても動くことを確かめたいので、
+ * ブラウザの戻る・「記事一覧に戻る」で、記事の h1 が一覧のタイルの
+ * タイトルへ縮む。記事を読み進めて h1 が画面の外に出ていても動くことを確かめたいので、
  * 遷移の両側が揃ったか (group の大きさが変わるか) を直接見る。
  */
 for (const via of ["ブラウザの戻る", "記事一覧に戻る"]) {
-  test(`記事を読み進めてから${via}で、カードが一覧のタイルへモーフして元の位置に帰る`, async ({
+  test(`記事を読み進めてから${via}で、h1 がタイルのタイトルへモーフして元の位置に帰る`, async ({
     page,
   }) => {
     await page.addInitScript(() => {
@@ -173,7 +173,7 @@ for (const via of ["ブラウザの戻る", "記事一覧に戻る"]) {
     await page.waitForTimeout(1000);
     const y = await scrollY(page);
     expect(y).toBeGreaterThan(100);
-    const width = (await tile.locator("[data-vt-name]").boundingBox())!.width;
+    const width = (await tile.locator("[data-vt-class]").boundingBox())!.width;
 
     await tile.click();
     await expect(page).toHaveURL(/\/ja\/blog\/[^/]+$/);
