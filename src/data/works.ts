@@ -257,8 +257,12 @@ export const WORKS = {
         en: "I was the one who already knew everyone, along with their strengths in frontend, infrastructure, and backend. That's why I led round after round of brainstorming and prototyping until we reached an idea and a tech stack that everyone could be motivated by.",
       },
       {
-        ja: "アイデアが決まってからは、インフラ設計を主導してくれたメンバーやフロントエンド担当のメンバーから、独立したタスクをもらって進めました。最終日が近づくと、自分が中途半端に手を出さないほうが早く実装が終わると感じたので、全体を見ながらTopa'z（技術記事）を編集する役に回りました。メンバーが書いた下書きのAIっぽさを抜き、構成を整理するのが主な目的でしたが、その中でアプリ全体の構成や、それぞれのこだわりを学ぶことができました。",
-        en: "Once the idea was settled, I took on self-contained tasks from the teammate leading the infrastructure design and the one in charge of the frontend. As the final day approached, I felt the implementation would finish sooner if I didn't dabble in it, so I switched to editing our Topa'z write-up (a technical article) while keeping an eye on the whole. The main goal was to take the AI-sounding tone out of my teammates' drafts and tidy up the structure, but along the way I got to learn how the whole app fit together and what each of them had put care into.",
+        ja: "アイデアが決まってからは、ホストブラウザでの映像タイル切り出し、フォント選定、紹介動画の作成、デバッグモードの実装、動作検証など独立したタスクを拾いながら進めていました。",
+        en: "Once we'd settled on the idea, I moved forward by picking up independent tasks: slicing the video into tiles in the host's browser, choosing fonts, making the intro video, building a debug mode, and testing that everything worked.",
+      },
+      {
+        ja: "最終日が近づくと、コード全体を把握しきれていない自分が中途半端に手を出すより、成果物の魅力をどう伝えるかに力を注ぐべきだと考え、Topa'z（作品紹介記事）の編集に回りました。メンバーの下書きからAIっぽさを抜き、構成を整理するのが主な目的でしたが、その過程で、アプリ全体の構成や、それぞれがこだわって実装した部分を学ぶことができました。",
+        en: "As the final day approached, I decided that rather than half-heartedly jumping into code I didn't fully grasp, I should put my energy into conveying what made our work appealing, so I moved to editing our Topa'z article introducing the project. The main goal was to strip the AI-sounding phrasing out of my teammates' drafts and tidy up the structure, but along the way I learned how the whole app fits together and which parts each of them had built with particular care.",
       },
       {
         ja: "メンバーの中では技術的な経験が浅く、技術選定を思うようにリードすることはできませんでした。しかし、立ち止まってインプットする時間をとれたことで、自分で実装していない部分に関してもブラックボックスにせずに理解していくことができました。展示会や質問攻めタイムを通して多少説明することもでき、成長を実感する機会になりました。",
@@ -272,6 +276,7 @@ export const WORKS = {
         en: "Hack'z Hackathon Tyranno Cup 2026",
       },
       teamSize: 4,
+      teamName: "#karaokebu",
       members: [
         { github: "newt239" },
         { github: "mono0218" },
@@ -372,6 +377,7 @@ export const WORKS = {
         en: "TOMODACHI Boeing Entrepreneurship Seminar 2026",
       },
       teamSize: 4,
+      teamName: "ゆーあい",
       members: [{ name: "るな" }, { name: "たか" }, { name: "そういちろう" }],
       start: "2026-09-11",
       end: "2026-11-07",
@@ -447,6 +453,7 @@ export const WORKS = {
     hackathon: {
       event: { ja: "JOGIHACK 2026", en: "JOGIHACK 2026" },
       teamSize: 3,
+      teamName: "ゆーべお",
       members: [{ github: "kurazuuuuuu" }, { github: "thirdlf03" }],
       start: "2026-09-19",
       end: "2026-10-17",
@@ -515,6 +522,7 @@ export const WORKS = {
         en: "Mercari AI Agent Hackathon",
       },
       teamSize: 3,
+      teamName: "Team G",
       members: [{ github: "Kachii1020" }, { github: "Mmm-uu" }],
       start: "2026-08-31",
       end: "2026-09-01",
@@ -602,6 +610,7 @@ export const WORKS = {
         en: "THE HACK 2026 (Tokyo Qualifier & Osaka Final)",
       },
       teamSize: 5,
+      teamName: "takarada",
       members: [
         { github: "am2525nyan" },
         { github: "AtsushiHosaka" },
@@ -690,6 +699,7 @@ export const WORKS = {
         en: "Geek Camp Hackathon 2026 vol.3",
       },
       teamSize: 4,
+      teamName: "毎月ハッカソン健康生活",
       members: [
         { github: "palm7710" },
         { github: "s2108tomoka" },
@@ -788,6 +798,7 @@ export const WORKS = {
         en: "Engineer Guild Hackathon 2026",
       },
       teamSize: 5,
+      teamName: "Nice to meet U!",
       members: [
         { github: "jk99k" },
         { github: "NazmulHayat" },
@@ -873,6 +884,7 @@ export const WORKS = {
     hackathon: {
       event: { ja: "第6回 58ハッカソン", en: "6th 58 Hackathon" },
       teamSize: 3,
+      teamName: "奈良漬け",
       members: [{ github: "mono0218" }, { github: "yomi4486" }],
       start: "2026-02-10",
       end: "2026-03-01",
@@ -945,6 +957,7 @@ export const WORKS = {
     hackathon: {
       event: { ja: "JPHACKS 2025", en: "JPHACKS 2025" },
       teamSize: 5,
+      teamName: "AI4U",
       members: [
         { github: "itzmeowww" },
         { github: "RedBlueBird" },
@@ -1039,6 +1052,7 @@ export const WORKS = {
         en: "Progate Hackathon powered by ProjectLINKS & AWS",
       },
       teamSize: 4,
+      teamName: "観光",
       members: [
         { github: "itzmeowww" },
         { github: "kouta-ochiai" },
@@ -1117,6 +1131,7 @@ export const WORKS = {
         en: "Progate Women's Hackathon",
       },
       teamSize: 3,
+      teamName: "いちご味",
       members: [{ github: "wenseulrenjy" }, { github: "ayame889" }],
       start: "2025-06-11",
       end: "2025-06-22",
@@ -1192,6 +1207,7 @@ export const WORKS = {
     hackathon: {
       event: { ja: "第3回 58ハッカソン", en: "3rd 58 Hackathon" },
       teamSize: 3,
+      teamName: "えんぱわー",
       members: [{ github: "yomi4486" }, { github: "mono0218" }],
       start: "2025-05-07",
       end: "2025-05-18",
@@ -1252,6 +1268,7 @@ export const WORKS = {
         en: "Progate Hackathon Online 2025.4",
       },
       teamSize: 5,
+      teamName: "花見",
       members: [
         { github: "ulxsth" },
         { github: "thirdlf03" },
@@ -1383,6 +1400,7 @@ export const WORKS = {
         en: "58 Hackathon 2025 feat. Kansai Student Engineers",
       },
       teamSize: 3,
+      teamName: "アンデレ",
       members: [{ github: "yomi4486" }, { github: "mono0218" }],
       start: "2025-02-04",
       end: "2025-02-16",
@@ -1445,6 +1463,7 @@ export const WORKS = {
         en: "Waffle College Graduation Hackathon",
       },
       teamSize: 5,
+      teamName: "謝罪工房",
       members: [
         { github: "nanako1230" },
         { name: "ゆき" },
@@ -1532,6 +1551,7 @@ export const WORKS = {
         en: "Progate Hackathon powered by AWS",
       },
       teamSize: 5,
+      teamName: "パーティ",
       members: [
         { github: "mono0218" },
         { github: "yomi4486" },
