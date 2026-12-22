@@ -75,6 +75,7 @@ type WorkEntryBase = {
   /**
    * 詳細ページの「概要」(何を、なぜ、どう作ったか)。段落ごとに両言語を持つ。
    * 段落の中には `[文字](/works/off)` の形でリンクを書ける (lib/inline-links.ts)。
+   * 段落の中の改行 (\n) は、そのまま改行して出る。
    */
   readonly summary: readonly Localized<string>[];
   /** 「ふりかえり」(担当、チーム、学んだこと、思い出)。無い作品は空配列。 */
