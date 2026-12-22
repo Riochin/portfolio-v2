@@ -35,17 +35,21 @@ import {
 let currentPath: string | null = null;
 
 /**
- * いまのエントリに「どこから来たか」。ロケール接頭辞込み。
+ * いまのエントリまでリンクでたどってきたパス。古い順で、末尾が 1 つ前のページ。
+ * ロケール接頭辞込み。
  *
- * リンクで来たときだけ埋まる。戻る/進むで着いたときは null ── そのエントリの
+ * リンクで来たときだけ伸びる。戻る/進むで着いたときは空にする ── そのエントリの
  * 1 つ前が何かは popstate からは分からない (top -> 詳細 -> about と進んでから
  * 戻ると、直前に居たのは about だが、履歴の 1 つ前は top)。直リンクや
- * リロードで着いたときも null。
+ * リロードで着いたときも空。
  */
-let entryFrom: string | null = null;
+let trail: readonly string[] = [];
 
-/** 戻る/進むの行き先。着地の layout effect で entryFrom を決めたら捨てる。 */
+/** 戻る/進むの行き先。着地の layout effect で trail を決めたら捨てる。 */
 let popTarget: string | null = null;
+
+/** 次に着く一覧を「戻ってきた」ではなく「普通に開いた」ものとして描くか。着地で下ろす。 */
+let opensListAnew = false;
 
 /** パスごとの最後のスクロール位置。ownsScroll のページはこれを自分で戻す。 */
 const scrollByPath = new Map<string, number>();
@@ -118,7 +122,30 @@ export function arrivedFrom(pathname: string): string | null {
   if (currentPath !== pathname) {
     return popTarget === pathname ? null : currentPath;
   }
-  return entryFrom;
+  return trail.at(-1) ?? null;
+}
+
+/**
+ * いまのページから一覧 `listPath` (ロケール接頭辞なし) まで、履歴を何回戻れば
+ * 着くか。前後リンクで詳細から詳細へ渡ってきたぶんを数える。
+ *
+ * 一覧とのあいだに詳細以外のページが挟まっていたら null。クリック時に呼ぶ前提。
+ */
+export function stepsBackToList(listPath: string): number | null {
+  for (let i = trail.length - 1; i >= 0; i--) {
+    const path = stripLocale(trail[i]);
+    if (path === listPath) return trail.length - i;
+    if (!path.startsWith(`${listPath}/`)) return null;
+  }
+  return null;
+}
+
+/**
+ * 詳細から一覧へ進む直前に呼ぶ。サイドバーから開いたときと同じく、
+ * タイルの出現アニメを流す。
+ */
+export function openListAnew(): void {
+  opensListAnew = true;
 }
 
 /**
@@ -128,7 +155,11 @@ export function arrivedFrom(pathname: string): string | null {
  * その時点の currentPath はまだ遷移元、つまり詳細ページを指している。
  */
 export function isReturningFromWorkDetail(): boolean {
-  return currentPath !== null && isWorkDetail(stripLocale(currentPath));
+  return (
+    !opensListAnew &&
+    currentPath !== null &&
+    isWorkDetail(stripLocale(currentPath))
+  );
 }
 
 export function MorphHistoryBridge() {
@@ -141,8 +172,12 @@ export function MorphHistoryBridge() {
   // 「戻す前のタイルの位置」へ飛んでから画面が跳ねる。
   useLayoutEffect(() => {
     if (currentPath !== pathname) {
-      entryFrom = popTarget === pathname ? null : currentPath;
+      trail =
+        popTarget === pathname || currentPath === null
+          ? []
+          : [...trail, currentPath];
       popTarget = null;
+      opensListAnew = false;
       currentPath = pathname;
     }
     if (pendingScroll.current !== null) {
