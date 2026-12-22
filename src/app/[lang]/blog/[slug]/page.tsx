@@ -5,6 +5,7 @@ import { BackLink } from "@/components/layout/BackLink";
 import { DetailPager, PAGER_BACK_LINK } from "@/components/layout/DetailPager";
 import { PageShell } from "@/components/layout/PageShell";
 import { ArticleBody } from "@/components/blog/ArticleBody";
+import { ArticleHeroCard } from "@/components/blog/ArticleHeroCard";
 import { ArticleShare } from "@/components/blog/ArticleShare";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import {
@@ -13,6 +14,7 @@ import {
   getArticleSlugs,
 } from "@/lib/articles";
 import { ARTICLES_ANCHOR } from "@/lib/output/config";
+import { outputImageTransitionName } from "@/lib/output/transition";
 import { formatYearMonthDay } from "@/lib/date";
 import { DICT } from "@/lib/i18n/dictionary";
 import { buildPageMetadata } from "@/lib/i18n/metadata";
@@ -113,18 +115,24 @@ export default async function ArticlePage({
           )}
         </div>
 
-        <h1 className="text-2xl font-bold">{article.title}</h1>
-
-        <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-          <time dateTime={article.publishedAt}>
-            {formatYearMonthDay(article.publishedAt)}
-          </time>
-          {article.draft && (
-            <span className="rounded-xl border border-border px-3 py-0.5">
-              {t(DICT.blog.draft)}
-            </span>
+        <ArticleHeroCard
+          title={article.title}
+          transitionName={outputImageTransitionName(
+            localePath(locale, `/blog/${slug}`),
           )}
-        </p>
+          meta={
+            <>
+              <time dateTime={article.publishedAt}>
+                {formatYearMonthDay(article.publishedAt)}
+              </time>
+              {article.draft && (
+                <span className="rounded-xl border border-current px-2">
+                  {t(DICT.blog.draft)}
+                </span>
+              )}
+            </>
+          }
+        />
 
         <ArticleBody markdown={article.markdown} locale={locale} />
       </article>

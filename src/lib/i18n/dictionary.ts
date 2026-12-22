@@ -68,7 +68,7 @@ export const DICT = {
     retro: { ja: "ふりかえり", en: "Looking back" },
     /** 技術スタックと同じ見出しで並べる基本情報 (lib/work-meta.ts)。 */
     event: { ja: "イベント", en: "Event" },
-    team: { ja: "チーム", en: "Team" },
+    members: { ja: "チームメンバー", en: "Teammates" },
     role: { ja: "担当", en: "Role" },
     period: { ja: "期間", en: "Period" },
     related: { ja: "関連する経験", en: "Related experience" },
@@ -79,7 +79,7 @@ export const DICT = {
     // 単一リポジトリではなく Organization のトップを指す作品があるので
     // 「リポジトリ」とは名乗らない。
     repo: { ja: "ソースコード", en: "Source code" },
-    demo: { ja: "デモ", en: "Live demo" },
+    demo: { ja: "ライブデモ", en: "Live demo" },
     article: { ja: "紹介記事", en: "Write-up" },
     slides: { ja: "スライド", en: "Slides" },
   },
@@ -180,6 +180,7 @@ export const DICT = {
       ja: "プロフィール写真を拡大表示",
       en: "Enlarge the profile photo",
     },
+    expandImage: { ja: "画像を拡大表示", en: "Enlarge the image" },
     closePhoto: { ja: "拡大表示を閉じる", en: "Close the enlarged photo" },
   },
 } as const satisfies Record<string, Record<string, DictNode>>;

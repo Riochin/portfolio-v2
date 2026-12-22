@@ -1,5 +1,6 @@
 "use client";
 
+import { isReturningFromArticle } from "@/components/layout/MorphHistoryBridge";
 import { TileGrid } from "@/components/tiles/TileGrid";
 import type { OutputItem } from "@/lib/output/types";
 import { OutputTile } from "./OutputTile";
@@ -40,6 +41,7 @@ export function OutputGrid({
       moreLabel={moreLabel}
       lessLabel={lessLabel}
       priorityCount={priorityCount}
+      isReturning={isReturningFromArticle}
     />
   );
 }

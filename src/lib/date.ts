@@ -116,6 +116,16 @@ export function formatPeriod(period: Period, locale: Locale): string {
   return `${start} – ${formatYearMonth(period.end)}`;
 }
 
+/** 期間と、日まで分かる一時点のどちらも受ける (トップの経歴)。 */
+export function formatPeriodOrDay(
+  value: Period | YearMonthDay,
+  locale: Locale,
+): string {
+  return typeof value === "string"
+    ? formatYearMonthDay(value)
+    : formatPeriod(value, locale);
+}
+
 /** "2026-07-04" -> "2026-07" */
 export const yearMonthOf = (value: YearMonthDay): YearMonth =>
   value.slice(0, 7) as YearMonth;

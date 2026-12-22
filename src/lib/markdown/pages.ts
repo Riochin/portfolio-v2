@@ -13,7 +13,12 @@ import type { Work } from "@/data/types";
 import { getArticleBySlug } from "@/lib/articles";
 import { workFacts } from "@/lib/work-meta";
 import { isSitePath, splitInlineLinks } from "@/lib/inline-links";
-import { formatPeriod, formatYearMonth, formatYearMonthDay } from "@/lib/date";
+import {
+  formatPeriod,
+  formatPeriodOrDay,
+  formatYearMonth,
+  formatYearMonthDay,
+} from "@/lib/date";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { DICT } from "@/lib/i18n/dictionary";
 import { localePath } from "@/lib/i18n/paths";
@@ -115,7 +120,7 @@ async function home(locale: Locale, t: Translator): Promise<string> {
             step.href.startsWith("/") ? url(locale, step.href) : step.href,
           )
         : t(step.text);
-      return `- ${formatYearMonth(step.date)} ${text}`;
+      return `- ${formatPeriodOrDay(step.period, locale)} ${text}`;
     })
     .join("\n");
 
@@ -210,7 +215,7 @@ function work(locale: Locale, t: Translator, slug: string): string | undefined {
     ...entry.retro.map((paragraph) => paragraphText(locale, t(paragraph))),
     ...workFacts(entry, locale, t).flatMap((fact) => [
       `## ${fact.label}`,
-      fact.value,
+      paragraphText(locale, fact.value),
     ]),
     `## ${t(DICT.works.stack)}`,
     getSkills(entry.stack)

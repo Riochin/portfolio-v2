@@ -1,15 +1,13 @@
-import { ViewTransition } from "react";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { DetailPager, PAGER_BACK_LINK } from "@/components/layout/DetailPager";
 import { BackLink } from "@/components/layout/BackLink";
 import { PageShell } from "@/components/layout/PageShell";
+import { ExpandableImage } from "@/components/media/ExpandableImage";
 import { InlineText } from "@/components/works/InlineText";
-import {
-  WORK_IMAGE_SHARE,
-  workImageTransitionName,
-} from "@/components/works/workImageTransition";
+import { TeamMembers } from "@/components/works/TeamMembers";
+import { workImageTransitionName } from "@/components/works/workImageTransition";
+import { WorkLinkList } from "@/components/works/WorkLinkList";
 import { workFacts } from "@/lib/work-meta";
 import {
   getExperienceBySlug,
@@ -18,7 +16,6 @@ import {
   getWorkNeighbors,
   getWorkSlugs,
 } from "@/data";
-import type { WorkLinks } from "@/data/types";
 import { formatYearMonth } from "@/lib/date";
 import { DICT } from "@/lib/i18n/dictionary";
 import { buildPageMetadata } from "@/lib/i18n/metadata";
@@ -52,13 +49,6 @@ export async function generateMetadata({
 const SECTION_HEADING =
   "border-b border-border pb-[0.4rem] text-lg leading-normal font-bold";
 const LABEL_HEADING = "text-sm font-bold text-muted-foreground";
-
-const LINK_ORDER = [
-  "demo",
-  "repo",
-  "article",
-  "slides",
-] as const satisfies readonly (keyof WorkLinks)[];
 
 export default async function WorkDetailPage({
   params,
@@ -102,35 +92,27 @@ export default async function WorkDetailPage({
           // 一覧タイルと同じ name。一覧から来たときは画像がそのまま拡大し、
           // 戻るときは同じモーフが逆再生される (ブラウザの戻るボタンも
           // MorphHistoryBridge が同じ経路に乗せる)。ブラウザの戻るだけは
-          // React のペアを切って名前を手で付ける (WORK_IMAGE_SHARE)。
+          // React のペアを切って名前を手で付ける (MorphFrame と backMorph)。
           // スクロールして画像が画面の外に出ていると、React はペアを作らないため。
-          <ViewTransition
-            name={workImageTransitionName(work.slug)}
-            share={WORK_IMAGE_SHARE}
-            default="none"
-          >
-            {/* 一覧タイルと同じ 16:9 の枠。作品ごとに元画像の比が違う
-                (正方形もある) ので、枠を固定して object-cover で埋める。
-                data-vt-name は名前を手で付けるときの目印 (workBackMorph)。 */}
-            <div
-              data-vt-name={workImageTransitionName(work.slug)}
-              className="photo-frame relative mb-8 aspect-[16/9] overflow-hidden rounded-xl bg-gradient-to-br from-accent/25 to-accent/5"
-            >
-              <Image
-                src={work.image.src}
-                alt={t(work.image.alt)}
-                width={work.image.width}
-                height={work.image.height}
-                priority
-                sizes="(max-width: 768px) 100vw, 768px"
-                className="h-full w-full object-cover"
-              />
-            </div>
-          </ViewTransition>
+          //
+          // 枠は一覧タイルと同じ 16:9。作品ごとに元画像の比が違う (正方形もある)
+          // ので枠を固定して埋める。押すと切り抜く前の全体が見える。
+          <ExpandableImage
+            image={work.image}
+            alt={t(work.image.alt)}
+            transitionName={workImageTransitionName(work.slug)}
+            expandLabel={`${t(work.image.alt)} (${t(DICT.aria.expandImage)})`}
+            closeLabel={t(DICT.aria.closePhoto)}
+            className="mb-8 block aspect-[16/9] w-full rounded-xl outline-offset-4"
+            frameClassName="rounded-xl bg-gradient-to-br from-accent/25 to-accent/5"
+            sizes="(max-width: 768px) 100vw, 768px"
+            priority
+          />
         )}
 
         <h1 className="text-2xl font-bold">{t(work.title)}</h1>
-        <p className="mt-2 leading-relaxed">{t(work.tagline)}</p>
+        <p className="my-5 leading-relaxed">{t(work.tagline)}</p>
+        <WorkLinkList links={work.links} />
 
         {(
           [
@@ -147,7 +129,7 @@ export default async function WorkDetailPage({
                     見えるため。Safari は初期値が no-autospace なので明示する。 */}
                 <div className="mt-4 space-y-4 leading-relaxed [text-autospace:normal]">
                   {paragraphs.map((paragraph) => (
-                    <p key={paragraph.en}>
+                    <p key={paragraph.en} className="whitespace-pre-line">
                       <InlineText text={t(paragraph)} locale={locale} />
                     </p>
                   ))}
@@ -156,11 +138,15 @@ export default async function WorkDetailPage({
             ),
         )}
 
-        {/* イベント・チーム・担当・期間。技術スタックや受賞歴と同じ見出しで並べる。 */}
+        {/* イベント・メンバー・担当・期間。技術スタックや受賞歴と同じ見出しで並べる。 */}
         {workFacts(work, locale, t).map((fact) => (
           <section key={fact.key} className="mt-8">
             <h2 className={LABEL_HEADING}>{fact.label}</h2>
-            <p className="mt-2">{fact.value}</p>
+            {fact.members ? (
+              <TeamMembers members={fact.members} />
+            ) : (
+              <p className="mt-2">{fact.value}</p>
+            )}
           </section>
         ))}
 
@@ -200,28 +186,6 @@ export default async function WorkDetailPage({
           </section>
         )}
 
-        <div className="mt-8 flex flex-wrap gap-4 text-sm">
-          {LINK_ORDER.map((key) => {
-            const href = work.links[key];
-            if (!href) return null;
-            return (
-              <a
-                key={key}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent transition-opacity hover:opacity-70"
-              >
-                {t(DICT.works[key])}
-                <ExternalLink
-                  size={14}
-                  className="ml-1 inline-block align-baseline opacity-60"
-                />
-              </a>
-            );
-          })}
-        </div>
-
         {related && (
           <section className="mt-8 rounded-xl border border-border bg-surface p-4 text-sm">
             <h2 className="font-bold">{t(DICT.works.related)}</h2>
@@ -240,6 +204,7 @@ export default async function WorkDetailPage({
           <BackLink
             href={localePath(locale, "/works")}
             className={PAGER_BACK_LINK}
+            acrossDetails
           >
             {t(DICT.works.otherWorks)}
           </BackLink>

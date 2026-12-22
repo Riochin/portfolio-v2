@@ -1,6 +1,6 @@
-import { ExternalLink } from "lucide-react";
-import Image from "next/image";
+import { MoreButton } from "@/components/buttons/MoreButton";
 import { PageShell } from "@/components/layout/PageShell";
+import { ExpandableImage } from "@/components/media/ExpandableImage";
 import { getExperiencesByYear, getSkills } from "@/data";
 import { formatPeriod } from "@/lib/date";
 import { DICT } from "@/lib/i18n/dictionary";
@@ -71,8 +71,9 @@ export default async function ExperiencePage() {
                     264px) がカードの高さを押し上げ、本文の下に余白ができる。
                     外に出すとカードの高さは本文だけで決まり、写真はその高さに
                     合わせて object-cover で縦を切り取る。min-h-44 は本文が
-                    短いときに写真が細くなりすぎないための下限で、逆の上限は
-                    9:16 (幅 176px なら 312px)。
+                    短いときに写真が細くなりすぎないための下限。上限は付けない。
+                    9:16 (312px) で止めていた頃は、本文がそれより高いカードで
+                    写真の下に隙間が空いた。
                     狭い幅では横並びだと本文が潰れるので、フローのまま上に敷く。
 
                     判定はビューポートではなくカード自身の幅で行う (@container)。
@@ -83,17 +84,21 @@ export default async function ExperiencePage() {
                     見出しが折れていた。37rem = 592px は sm: で切り替わっていた
                     瞬間のカラム幅 (640 - px-6 の 48) で、閾値は変えていない。 */}
                   {exp.image && (
-                    <Image
-                      src={exp.image.src}
+                    <ExpandableImage
+                      image={exp.image}
                       alt={t(exp.image.alt)}
-                      width={exp.image.width}
-                      height={exp.image.height}
+                      expandLabel={`${t(exp.image.alt)} (${t(DICT.aria.expandImage)})`}
+                      closeLabel={t(DICT.aria.closePhoto)}
                       sizes="(min-width: 1096px) 176px, (min-width: 768px) 100vw, (min-width: 640px) 176px, 100vw"
                       // 1 件目だけ先読みする。next/image の既定は lazy で、
                       // 画面に映っているカードまで遅延にすると写真が後乗せに
                       // なり、リロードのたびに読み込み直しているように見える。
                       priority={groupIndex === 0 && index === 0}
-                      className="photo-frame aspect-video w-full object-cover @[37rem]:absolute @[37rem]:inset-y-0 @[37rem]:left-0 @[37rem]:aspect-auto @[37rem]:h-full @[37rem]:max-h-[19.5rem] @[37rem]:w-44"
+                      // フォーカス枠は内側に引く。カードの overflow-hidden で
+                      // 切れてしまうため。
+                      className="block aspect-video w-full -outline-offset-2 @[37rem]:absolute @[37rem]:inset-y-0 @[37rem]:left-0 @[37rem]:aspect-auto @[37rem]:h-full @[37rem]:w-44"
+                      // 角はカードが抜くので、写真の側では丸めない。
+                      frameClassName=""
                     />
                   )}
                   <div
@@ -137,21 +142,16 @@ export default async function ExperiencePage() {
                         見出しが狭い幅に押し込まれて何行にも折れ、リンクだけが
                         右上に取り残されていた。読み終えた位置から次に進む
                         導線なので、末尾の方が流れにも合う。
+                        見た目と位置 (右下の枠ボタン) はトップのカードと同じ。左に
+                        置くと、すぐ上の技術チップと並んで仲間に見えてしまう。
                         カードごと <a> にはしない ── URL を持つカードと
                         持たないカードでクリック可否が変わると迷わせるため。 */}
                     {exp.url && (
-                      <a
-                        href={exp.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-3 inline-block text-sm text-accent transition-opacity hover:opacity-70"
-                      >
-                        {t(DICT.experience.report)}
-                        <ExternalLink
-                          size={14}
-                          className="ml-1 inline-block align-baseline opacity-60"
-                        />
-                      </a>
+                      <div className="mt-3 flex justify-end">
+                        <MoreButton href={exp.url} external>
+                          {t(DICT.experience.report)}
+                        </MoreButton>
+                      </div>
                     )}
                   </div>
                 </li>

@@ -131,4 +131,16 @@ describe("作品の本文", () => {
       expect(w.hackathon.end >= w.hackathon.start, w.slug).toBe(true);
     }
   });
+
+  it("チームメンバーは自分を除いた人数に収まり、GitHub のユーザー名は @ や URL を含まない", () => {
+    for (const w of works) {
+      if (w.category !== "hackathon") continue;
+      const members = w.hackathon.members ?? [];
+      expect(members.length, w.slug).toBeLessThan(w.hackathon.teamSize);
+      for (const member of members) {
+        if (!("github" in member)) continue;
+        expect(member.github, w.slug).toMatch(/^[a-z\d](-?[a-z\d]){0,38}$/i);
+      }
+    }
+  });
 });

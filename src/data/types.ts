@@ -55,13 +55,27 @@ export type WorkLinks = {
 };
 
 /**
+ * GitHub のユーザー名 (@ は付けない) か、GitHub を使っていない人の名前。
+ * ユーザー名はそのまま表示し、アイコンを添えてプロフィールへのリンクにする。
+ */
+export type TeamMember =
+  | { readonly github: string }
+  | { readonly name: string };
+
+/**
  * ハッカソンの開催情報。ハッカソンは 2 日から 2 か月まで長さの幅が大きく、
  * 月単位の期間では「どれくらいの期間で作ったか」が伝わらないので日まで持つ。
  * `end: null` は終わったあとも開発を続けている作品。
  */
 export type Hackathon = {
   readonly event: Localized<string>;
+  /** 自分を含む人数。サイトには出さず、members の書きすぎを確かめるのに使う。 */
   readonly teamSize: number;
+  /**
+   * 一緒に作った人 (自分は含めない)。載せてよいと言ってくれた人だけを書くので、
+   * 人数は teamSize と合わなくてよい。
+   */
+  readonly members?: readonly TeamMember[];
   readonly start: YearMonthDay;
   readonly end: YearMonthDay | null;
 };
@@ -75,6 +89,7 @@ type WorkEntryBase = {
   /**
    * 詳細ページの「概要」(何を、なぜ、どう作ったか)。段落ごとに両言語を持つ。
    * 段落の中には `[文字](/works/off)` の形でリンクを書ける (lib/inline-links.ts)。
+   * 段落の中の改行 (\n) は、そのまま改行して出る。
    */
   readonly summary: readonly Localized<string>[];
   /** 「ふりかえり」(担当、チーム、学んだこと、思い出)。無い作品は空配列。 */
@@ -165,7 +180,11 @@ export type ProfileSection = {
  * 前に足す)、それ以外は外部の記事として新しいタブで開く。
  */
 export type JourneyStep = {
-  readonly date: YearMonth;
+  /**
+   * 1 か月で終わる出来事は start と end を同じにする (1 つの年月で出る)。
+   * 日まで出したいもの (誕生) は日付をそのまま書く。
+   */
+  readonly period: Period | YearMonthDay;
   readonly text: Localized<string>;
   readonly href?: string;
 };
