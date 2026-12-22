@@ -240,6 +240,7 @@ export default async function WorkDetailPage({
           <BackLink
             href={localePath(locale, "/works")}
             className={PAGER_BACK_LINK}
+            acrossDetails
           >
             {t(DICT.works.otherWorks)}
           </BackLink>

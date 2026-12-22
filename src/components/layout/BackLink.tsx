@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { arrivedFrom } from "@/components/layout/MorphHistoryBridge";
+import {
+  arrivedFrom,
+  stepsBackToList,
+} from "@/components/layout/MorphHistoryBridge";
 import { stripLocale } from "@/lib/i18n/paths";
 
 /**
@@ -17,6 +20,8 @@ import { stripLocale } from "@/lib/i18n/paths";
  *   して、読んでいた位置に帰す (Works のモーフは MorphHistoryBridge が面倒をみる)
  * - 一覧以外のサイト内 (トップなど) から来た: `elsewhere` を渡していれば
  *   その表示 (「戻る」) に替えて、同じく履歴を戻る
+ * - 一覧から来て、前後リンクで詳細を渡ってきた: `acrossDetails` を渡していれば
+ *   渡ったぶんをまとめて戻り、最初に見ていた一覧の位置に帰す
  * - 直リンク・リロード・戻る/進むで着いた: 戻り先が分からないので、
  *   素直に一覧へ push する
  *
@@ -28,6 +33,7 @@ export function BackLink({
   className,
   children,
   elsewhere,
+  acrossDetails = false,
 }: {
   /** 一覧の URL。ハッシュ付きでもよい (比べるのはパスだけ)。 */
   href: string;
@@ -35,6 +41,8 @@ export function BackLink({
   children: React.ReactNode;
   /** 一覧以外のサイト内ページから来たときの表示。省くと一覧から来たときだけ戻る。 */
   elsewhere?: React.ReactNode;
+  /** 前後リンクで渡ってきた詳細を飛ばして、元の一覧まで戻る。elsewhere とは併用しない。 */
+  acrossDetails?: boolean;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -60,9 +68,15 @@ export function BackLink({
         ) {
           return;
         }
-        if (!goesBack) return;
+        if (goesBack) {
+          event.preventDefault();
+          router.back();
+          return;
+        }
+        const steps = acrossDetails ? stepsBackToList(listPath) : null;
+        if (steps === null) return;
         event.preventDefault();
-        router.back();
+        window.history.go(-steps);
       }}
     >
       {fromElsewhere ? elsewhere : children}
