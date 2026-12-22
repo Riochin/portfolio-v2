@@ -104,6 +104,18 @@ body {
   color: var(--background);
 }
 
+/* --- イージング ---
+   複数の場所で使う曲線はここで名前を付ける (クラスなら ease-out-quint など)。
+   framer-motion と Web Animations API は CSS 変数を読めないので、そちらで使う
+   ぶんは lib/motion.ts が同じ値を持つ。変えるときは両方を直すこと。
+   標準曲線は Tailwind 既定の --ease-in-out をそのまま使う。 */
+@theme {
+  /* すっと出て長く減速する。モーフ・メニュー・幕 */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  /* 動きが尺の全体で読める。reveal と言葉の出現 */
+  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
 /* --- 写真に枠線をつけない ---
    写真は作品そのものなので、カードやチップと同じ border-border で縁取らない。
    写真とそのラッパーには必ず photo-frame を付ける。あとから border ユーティリティ
@@ -135,8 +147,7 @@ body {
      語りは HeroNarration が、同じ 40ms 刻みで --char-delay を組む) だが、
      全体をゆっくりにしたいときに 2 箇所を直しに行かなくて済むよう、
      倍率はこの 1 行で掛ける。急がず結像させるほうが、霞が晴れる感じに近い。 */
-  animation: hero-welcome-char var(--char-reveal, 900ms)
-    cubic-bezier(0.22, 1, 0.36, 1)
+  animation: hero-welcome-char var(--char-reveal, 900ms) var(--ease-out-quint)
     calc(var(--char-delay, 0ms) * var(--char-reveal-stagger, 1.5)) backwards;
 }
 
@@ -251,11 +262,11 @@ html[data-vt="theme"] .theme-icon {
 }
 
 html[data-vt="theme"]::view-transition-old(theme-icon) {
-  animation: theme-icon-out 700ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: theme-icon-out 700ms var(--ease-in-out) forwards;
 }
 
 html[data-vt="theme"]::view-transition-new(theme-icon) {
-  animation: theme-icon-in 700ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: theme-icon-in 700ms var(--ease-in-out) forwards;
 }
 
 @keyframes theme-icon-out {
@@ -299,8 +310,7 @@ html[data-vt="theme"]::view-transition-new(theme-icon) {
 }
 
 .chrome-toggle-in {
-  animation: chrome-toggle-in 500ms cubic-bezier(0.22, 1, 0.36, 1) 150ms
-    backwards;
+  animation: chrome-toggle-in 500ms var(--ease-out-quint) 150ms backwards;
 }
 
 /* 曲線は入場の ease-out を裏返さない。あれを退場に当てると前半で消えきって
@@ -309,7 +319,7 @@ html[data-vt="theme"]::view-transition-new(theme-icon) {
    delay を含めた総尺は ChromeThemeToggle の EXIT_MS と揃える
    (消えきってから畳むため)。 */
 .chrome-toggle-out {
-  animation: chrome-toggle-out 300ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: chrome-toggle-out 300ms var(--ease-in-out) forwards;
   /* モバイルではヘッダーの backdrop-filter の下に居る。合成のされ方によって
      子の opacity が無視されることがあるので、自前のレイヤーに追い出す。 */
   will-change: opacity;
@@ -351,7 +361,7 @@ html[data-vt="theme"] .chrome-toggle-out .theme-icon {
 /* --- Works グリッドの出現 ---
    framer-motion ではなく CSS で行う。variants を使うと SSR の HTML に
    opacity:0 が焼き込まれ、JS が失敗したとき一覧が永久に見えなくなるため。
-   遅延はインライン変数 --reveal-delay で 1 件ずつずらし、左上から順に出す。 */
+   遅延はインライン変数 --reveal-index で 1 件ずつずらし、左上から順に出す。 */
 @keyframes reveal-rise {
   from {
     opacity: 0;
@@ -359,27 +369,25 @@ html[data-vt="theme"] .chrome-toggle-out .theme-icon {
   }
 }
 
-/* 曲線は easeOutQuint (0.22, 1, 0.36, 1) から easeOutCubic に落としてある。
-   前者は立ち上がりが極端で、90ms で距離の 2/3、150ms で 9 割を消化し切る ──
-   残りの尺は 2px を運ぶだけなので目に映らず、体感は「スライドイン」ではなく
-   「ポンと出る」になっていた。尺だけ伸ばしても見えない尻尾が伸びるだけなので、
-   曲線・尺・距離の 3 つを一緒に動かす。easeOutCubic は 9 割地点が全体の 55%
-   あたりに下りてくるので、400ms のうち大半が実際の動きとして読める。
-   距離を 16px から広げているのも同じ狙いで、尺を足さずに「滑った」感を稼ぐ。
+/* 曲線は easeOutQuint ではなく easeOutCubic。前者は尺の 1/3 で 9 割を消化し
+   切り、残りは目に映らないので、「スライドイン」ではなく「ポンと出る」に
+   見える。easeOutCubic は 9 割地点が尺の 55% あたりに来る。
 
-   尺が 400ms なのは stagger との兼ね合い。1 件ずつ出ているように見えるかは
-   「stagger ÷ 実際に動いて見える時間」で決まり、旧 easeOutQuint はこれが
-   60 / 150 ≒ 0.4 だった。easeOutCubic は動きが尺の 55% まで広がるので、
-   同じ 450ms のままだと 60 / 250 ≒ 0.24 まで落ちて、隣同士の動きが重なり切り
-   全件が一斉に浮き上がったように見える。400ms で 60 / 220 ≒ 0.27。
-   これ以上詰めると旧曲線と同じ「ポンと出る」に戻るので、まだ同時に見えるなら
-   尺ではなく stagger 側 (各ページの STAGGER_MS) を 75ms あたりまで広げる。
+   1 件ずつ出ているように見えるかは「stagger ÷ 実際に動いて見える時間
+   (尺の 55%)」で決まる。90 / 330 ≒ 0.27。尺だけを伸ばすとこの比が落ちて
+   全件が一斉に浮き上がって見えるので、--reveal-duration と --reveal-stagger は
+   必ず一緒に動かす。Works は最大 6 タイルなので、末尾でも
+   600 + 450 = 1050ms で終わる。
 
-   stagger は 60ms のまま。Works は最大 6 タイルなので末尾でも
-   400 + 300 = 700ms で終わる。 */
+   何番目に出すかは --reveal-index で渡す (lib/motion の revealAt)。 */
+:root {
+  --reveal-duration: 600ms;
+  --reveal-stagger: 90ms;
+}
+
 .reveal-rise {
-  animation: reveal-rise 400ms cubic-bezier(0.33, 1, 0.68, 1)
-    var(--reveal-delay, 0ms) backwards;
+  animation: reveal-rise var(--reveal-duration) var(--ease-out-cubic)
+    calc(var(--reveal-index, 0) * var(--reveal-stagger)) backwards;
 }
 
 /* 「もっとみる」を押して現れるタイルは、同じ尺と曲線で上から降ろす。
@@ -393,15 +401,15 @@ html[data-vt="theme"] .chrome-toggle-out .theme-icon {
 }
 
 .reveal-fall {
-  animation: reveal-fall 400ms cubic-bezier(0.33, 1, 0.68, 1)
-    var(--reveal-delay, 0ms) backwards;
+  animation: reveal-fall var(--reveal-duration) var(--ease-out-cubic)
+    calc(var(--reveal-index, 0) * var(--reveal-stagger)) backwards;
 }
 
 @media (width < 40rem) {
   .reveal-fall,
   .reveal-fall-narrow {
-    animation: reveal-fall 400ms cubic-bezier(0.33, 1, 0.68, 1)
-      var(--reveal-delay-sm, 0ms) backwards;
+    animation: reveal-fall var(--reveal-duration) var(--ease-out-cubic)
+      calc(var(--reveal-index-sm, 0) * var(--reveal-stagger)) backwards;
   }
 }
 
@@ -413,11 +421,13 @@ html[data-vt="theme"] .chrome-toggle-out .theme-icon {
 }
 
 /* 1 列のときだけ前に並ぶ枚数が違うもの (Works の「もっとみる」は 5 枚の次
-   ではなく 3 枚の次に出る) のための逃がし口。--reveal-delay-sm を持っていない
-   要素は今までどおり --reveal-delay をそのまま使う。 */
+   ではなく 3 枚の次に出る) のための逃がし口。--reveal-index-sm を持っていない
+   要素は今までどおり --reveal-index をそのまま使う。 */
 @media (width < 40rem) {
   .reveal-rise {
-    animation-delay: var(--reveal-delay-sm, var(--reveal-delay, 0ms));
+    animation-delay: calc(
+      var(--reveal-index-sm, var(--reveal-index, 0)) * var(--reveal-stagger)
+    );
   }
 }
 
@@ -436,7 +446,7 @@ html[data-vt="theme"] .chrome-toggle-out .theme-icon {
    幕やページの出入りは root のクロスフェードがまかなう。 */
 ::view-transition-group(.morph) {
   animation-duration: 400ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-timing-function: var(--ease-out-quint);
 }
 
 /* 作品・記事の詳細 -> 一覧のブラウザバックは、名前を手で付けて自前で遷移を始める
@@ -510,7 +520,7 @@ html:not([data-vt="theme"]) .site-header {
    切り抜かずに左上を揃え、大きさを変えながらクロスフェードする。 */
 ::view-transition-group(.morph-text) {
   animation-duration: 400ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-timing-function: var(--ease-out-quint);
 }
 
 /* 遷移中のオーバーレイがクリックを吸ってしまうのを防ぐ */

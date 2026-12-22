@@ -1,11 +1,9 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
+import { revealAt } from "@/lib/motion";
 import { useCollapseMotion } from "@/lib/useCollapseMotion";
 import { usePreloadTileImages } from "./usePreloadTileImages";
-
-/** 1 件ごとの出現ディレイ。DOM 順 = 左上から右下の順になる。 */
-const STAGGER_MS = 60;
 
 /**
  * 折り畳まずに出す件数 (2 列以上)。
@@ -140,7 +138,7 @@ export function TileGrid<T>({
     collapsibleWide && !expanded ? items.slice(0, PREVIEW_COUNT) : items;
 
   // 「もっとみる」で現れたぶんは、その中での順番でずらす。
-  // 通し番号のままだと 7 件目が 360ms 待ってから出てきて、押した手応えが鈍る。
+  // 通し番号のままだと 7 件目が 6 件ぶん待ってから出てきて、押した手応えが鈍る。
   const revealFrom = expanded ? PREVIEW_COUNT : 0;
 
   // 戻ってきたときは、最初から画面に在った分の出現アニメを流さない。
@@ -170,15 +168,13 @@ export function TileGrid<T>({
         <li
           key={getKey(item)}
           className={`group ${revealClass(index)} ${hiddenWhenNarrow(index)}`}
-          style={
-            {
-              "--reveal-delay": `${Math.max(0, index - revealFrom) * STAGGER_MS}ms`,
-              // 1 列では 4 件目から現れるので、そこから数え直す。
-              ...(openedByClick && {
-                "--reveal-delay-sm": `${Math.max(0, index - MOBILE_PREVIEW_COUNT) * STAGGER_MS}ms`,
-              }),
-            } as React.CSSProperties
-          }
+          style={revealAt(
+            Math.max(0, index - revealFrom),
+            // 1 列では 4 件目から現れるので、そこから数え直す。
+            openedByClick
+              ? Math.max(0, index - MOBILE_PREVIEW_COUNT)
+              : undefined,
+          )}
         >
           {renderTile(item, { priority: index < priorityCount })}
         </li>
@@ -190,14 +186,15 @@ export function TileGrid<T>({
       {collapsible && (
         <li
           className={`${returning || openedByClick ? "" : "reveal-rise"} ${collapsibleWide ? "" : "sm:hidden"}`}
-          style={
-            {
-              "--reveal-delay": `${Math.max(0, visible.length - revealFrom) * STAGGER_MS}ms`,
-              // 1 列では前に並ぶ枚数が 1 段少ないので、待つ長さもその分短い
-              // (globals.css の reveal-rise が幅で読み分ける)。
-              "--reveal-delay-sm": `${Math.max(0, (expanded ? visible.length : MOBILE_PREVIEW_COUNT) - revealFrom) * STAGGER_MS}ms`,
-            } as React.CSSProperties
-          }
+          style={revealAt(
+            Math.max(0, visible.length - revealFrom),
+            // 1 列では前に並ぶ枚数が 1 段少ないので、待つ長さもその分短い
+            // (globals.css の reveal-rise が幅で読み分ける)。
+            Math.max(
+              0,
+              (expanded ? visible.length : MOBILE_PREVIEW_COUNT) - revealFrom,
+            ),
+          )}
         >
           <button
             ref={buttonRef}
