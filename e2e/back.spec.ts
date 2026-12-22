@@ -83,3 +83,104 @@ test("トップの年表から開いた作品の「ほかの作品も見る」�
   await expect(firstTile(page)).toHaveClass(/reveal-rise/);
   await expect.poll(() => scrollY(page)).toBe(0);
 });
+
+/**
+ * ブラウザの戻る・「記事一覧に戻る」で、記事の冒頭のカードが一覧のタイルへ
+ * 縮む。記事を読み進めてカードが画面の外に出ていても動くことを確かめたいので、
+ * 遷移の両側が揃ったか (group の大きさが変わるか) を直接見る。
+ */
+for (const via of ["ブラウザの戻る", "記事一覧に戻る"]) {
+  test(`記事を読み進めてから${via}で、カードが一覧のタイルへモーフして元の位置に帰る`, async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as { __morphs: string[][] };
+      w.__morphs = [];
+      const start = document.startViewTransition?.bind(document);
+      if (!start) return;
+      document.startViewTransition = ((update: () => Promise<void>) => {
+        const transition = start(update);
+        transition.ready.then(
+          () => {
+            for (const animation of document.getAnimations()) {
+              const effect = animation.effect as KeyframeEffect;
+              if (
+                effect.pseudoElement !== "::view-transition-group(back-morph)"
+              )
+                continue;
+              w.__morphs.push(
+                effect.getKeyframes().map((k) => String(k.width)),
+              );
+            }
+          },
+          () => {},
+        );
+        return transition;
+      }) as typeof document.startViewTransition;
+    });
+
+    await page.goto("/ja/output");
+    const tile = page.locator('main a[href^="/ja/blog/"]').first();
+    await tile.scrollIntoViewIfNeeded();
+    // 出現アニメが終わってから押す
+    await page.waitForTimeout(1000);
+    const y = await scrollY(page);
+    expect(y).toBeGreaterThan(100);
+    const width = (await tile.locator("[data-vt-name]").boundingBox())!.width;
+
+    await tile.click();
+    await expect(page).toHaveURL(/\/ja\/blog\/[^/]+$/);
+    const back = page.getByRole("link", { name: "記事一覧に戻る" });
+    await expect(back).toBeVisible();
+    await page.waitForTimeout(600);
+
+    if (via === "ブラウザの戻る") {
+      await page.evaluate(() => window.scrollTo(0, 900));
+      await expect.poll(() => scrollY(page)).toBeGreaterThan(500);
+      await page.goBack();
+    } else {
+      await back.click();
+    }
+
+    await expect(page).toHaveURL(/\/ja\/output$/);
+    await expect
+      .poll(async () => Math.abs((await scrollY(page)) - y))
+      .toBeLessThan(5);
+    await expect(firstTile(page)).not.toHaveClass(/reveal-rise/);
+
+    const morphs = () =>
+      page.evaluate(
+        () => (window as unknown as { __morphs: string[][] }).__morphs,
+      );
+    await expect.poll(async () => (await morphs()).length).toBe(1);
+    const [from, to] = (await morphs())[0].map(parseFloat);
+    expect(from).toBeGreaterThan(width + 50);
+    expect(Math.abs(to - width)).toBeLessThan(2);
+  });
+}
+
+for (const [list, tiles] of [
+  ["/ja/works", 'main a[href^="/ja/works/"]'],
+  ["/ja/output", 'main a[href^="/ja/blog/"]'],
+] as const) {
+  test(`詳細でリロードしてから戻っても、${list} の元の位置に帰る`, async ({
+    page,
+  }) => {
+    await page.goto(list);
+    const tile = page.locator(tiles).nth(3);
+    await tile.scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, 100));
+    await expect.poll(() => scrollY(page)).toBeGreaterThan(50);
+    const y = await scrollY(page);
+    await tile.click();
+    await expect(page).not.toHaveURL(new RegExp(`${list}$`));
+
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`${list}$`));
+    await expect
+      .poll(async () => Math.abs((await scrollY(page)) - y))
+      .toBeLessThan(5);
+  });
+}

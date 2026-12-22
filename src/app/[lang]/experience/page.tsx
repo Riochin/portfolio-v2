@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { MoreButton } from "@/components/buttons/MoreButton";
 import { PageShell } from "@/components/layout/PageShell";
+import { ExpandableImage } from "@/components/media/ExpandableImage";
 import { getExperiencesByYear, getSkills } from "@/data";
 import { formatPeriod } from "@/lib/date";
 import { DICT } from "@/lib/i18n/dictionary";
@@ -84,17 +84,21 @@ export default async function ExperiencePage() {
                     見出しが折れていた。37rem = 592px は sm: で切り替わっていた
                     瞬間のカラム幅 (640 - px-6 の 48) で、閾値は変えていない。 */}
                   {exp.image && (
-                    <Image
-                      src={exp.image.src}
+                    <ExpandableImage
+                      image={exp.image}
                       alt={t(exp.image.alt)}
-                      width={exp.image.width}
-                      height={exp.image.height}
+                      expandLabel={`${t(exp.image.alt)} (${t(DICT.aria.expandImage)})`}
+                      closeLabel={t(DICT.aria.closePhoto)}
                       sizes="(min-width: 1096px) 176px, (min-width: 768px) 100vw, (min-width: 640px) 176px, 100vw"
                       // 1 件目だけ先読みする。next/image の既定は lazy で、
                       // 画面に映っているカードまで遅延にすると写真が後乗せに
                       // なり、リロードのたびに読み込み直しているように見える。
                       priority={groupIndex === 0 && index === 0}
-                      className="photo-frame aspect-video w-full object-cover @[37rem]:absolute @[37rem]:inset-y-0 @[37rem]:left-0 @[37rem]:aspect-auto @[37rem]:h-full @[37rem]:w-44"
+                      // フォーカス枠は内側に引く。カードの overflow-hidden で
+                      // 切れてしまうため。
+                      className="block aspect-video w-full -outline-offset-2 @[37rem]:absolute @[37rem]:inset-y-0 @[37rem]:left-0 @[37rem]:aspect-auto @[37rem]:h-full @[37rem]:w-44"
+                      // 角はカードが抜くので、写真の側では丸めない。
+                      frameClassName=""
                     />
                   )}
                   <div
