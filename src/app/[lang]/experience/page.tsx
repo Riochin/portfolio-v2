@@ -35,16 +35,24 @@ export default async function ExperiencePage() {
 
       {/* 中身の見出しは「経歴」。Works の「個人で開発した作品」や Output の
           「登壇資料」と同じ h2 の作りで、トップの経歴とも同じ言葉にそろえる。
-          年はその下の小見出し (h3) に下げ、数字だけの見出しが「経歴」と
-          同じ強さで並ばないよう、一段小さく薄くする。 */}
-      <section>
+          年はその下の小見出し (h3) に下げる。カードの見出しに埋もれない
+          大きさにする代わりに、「経歴」と張り合わないよう色を薄くする。
+
+          幅があれば年を左の列に出し、スクロール中も残す (sticky)。
+          切り替えの 42rem は、年の列 5rem + カードが横並びを保てる 37rem。
+          これより狭いときに列を分けると、カードが細くなって写真が上に
+          回ってしまうので、年はカードの上に置く。 */}
+      <section className="@container">
         <h2 className="text-lg font-bold">{t(DICT.experience.heading)}</h2>
         {years.map((group, groupIndex) => (
           <section
             key={group.year}
-            className={groupIndex === 0 ? "mt-6" : "mt-12"}
+            className={`@[42rem]:grid @[42rem]:grid-cols-[5rem_minmax(0,1fr)] ${
+              groupIndex === 0 ? "mt-6" : "mt-12"
+            }`}
           >
-            <h3 className="font-bold tabular-nums text-muted-foreground">
+            {/* top は rail 未満だけ固定ヘッダーの分を足す (PageShell と同じ事情)。 */}
+            <h3 className="text-xl font-bold tabular-nums text-muted-foreground @[42rem]:sticky @[42rem]:top-24 @[42rem]:self-start rail:@[42rem]:top-16">
               {group.year}
             </h3>
             {/* 写真はカードの左端まで裁ち落とす。カード側に padding を持たせず、
@@ -53,7 +61,7 @@ export default async function ExperiencePage() {
               揃えていたが、写真の無いカードまで一番高いカードに引き伸ばされ、
               中身に対して間延びして見えたためやめた。
               写真のあるカードは写真が高さいっぱいに伸びるので余白は出ない。 */}
-            <ul className="mt-4 space-y-5">
+            <ul className="mt-4 space-y-5 @[42rem]:mt-0">
               {group.experiences.map((exp, index) => (
                 <li
                   key={exp.slug}
