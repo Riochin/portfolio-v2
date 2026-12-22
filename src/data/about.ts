@@ -107,7 +107,7 @@ Kurihara Lab`,
    */
   journey: [
     {
-      date: EXPERIENCES["mixi-internship"].period.start,
+      period: EXPERIENCES["mixi-internship"].period,
       text: {
         ja: "MIXI 就業型インターン",
         en: "MIXI Work-based Internship",
@@ -115,7 +115,7 @@ Kurihara Lab`,
       href: EXPERIENCES["mixi-internship"].url,
     },
     {
-      date: EXPERIENCES["cyberagent-go-college"].period.start,
+      period: EXPERIENCES["cyberagent-go-college"].period,
       text: {
         ja: "CA Go College",
         en: "CA Go College",
@@ -123,21 +123,21 @@ Kurihara Lab`,
       href: EXPERIENCES["cyberagent-go-college"].url,
     },
     {
-      date: EXPERIENCES["google-swe-internship"].period.start,
+      period: EXPERIENCES["google-swe-internship"].period,
       text: {
         ja: "Google STEP インターンシップ",
         en: "Google STEP Internship",
       },
     },
     {
-      date: EXPERIENCES["cyberagent-tech-lounge"].period.start,
+      period: EXPERIENCES["cyberagent-tech-lounge"].period,
       text: {
         ja: "CA Tech Lounge",
         en: "CA Tech Lounge",
       },
     },
     {
-      date: "2024-12",
+      period: { start: "2024-12", end: "2024-12" },
       text: {
         ja: "人生初のハッカソン",
         en: "My first hackathon",
@@ -145,21 +145,21 @@ Kurihara Lab`,
       href: "/works/off",
     },
     {
-      date: EXPERIENCES["waffle-college"].period.start,
+      period: EXPERIENCES["waffle-college"].period,
       text: {
         ja: "WaffleCollege テックキャリアコース",
         en: "WaffleCollege Tech Career Course",
       },
     },
     {
-      date: EXPERIENCES["tsuda-university"].period.start,
+      period: EXPERIENCES["tsuda-university"].period,
       text: {
         ja: "津田塾大学 情報科学科",
         en: "Tsuda University, Information Science",
       },
     },
     {
-      date: "2005-05",
+      period: "2005-05-23",
       text: { ja: "誕生", en: "Born" },
     },
   ] satisfies readonly JourneyStep[],

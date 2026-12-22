@@ -15,7 +15,7 @@ import { toWorkGridItem } from "@/components/works/toWorkGridItem";
 import { getHomeWorks } from "@/data";
 import { ABOUT } from "@/data/about";
 import { SITE } from "@/data/site";
-import { formatYearMonth } from "@/lib/date";
+import { formatPeriodOrDay } from "@/lib/date";
 import { homeJsonLd } from "@/lib/json-ld";
 import { DICT } from "@/lib/i18n/dictionary";
 import { getT } from "@/lib/i18n/server";
@@ -26,13 +26,12 @@ import { formatPublishedAt } from "@/lib/output/format";
 import type { OutputItem } from "@/lib/output/types";
 
 /**
- * トップの文字だけのリスト (Experience / Recent articles) の日付列とリンク。
- * 2 つで同じものを使い、見た目を揃える。
+ * トップの文字だけのリストの見た目。日付列は Recent articles が使い、日までの
+ * 幅 ("2026.10.15") で固定する (Experience は期間を出すので、列幅は別に持つ)。
  *
- * 日付列は日までの幅 ("2026.10.15") で固定する。月までの Experience も
- * 同じ幅にしておくと、セクションをまたいでも本文の頭が揃う。
- * リンクは下線で示す ── Experience はリンクのある行と無い行が混ざるので、
- * 下線があればリンク、という 1 つの決まりにしておく。
+ * リンクは Experience と Recent articles で共通。下線で示す ── Experience は
+ * リンクのある行と無い行が混ざるので、下線があればリンク、という 1 つの決まりに
+ * しておく。
  */
 const LIST_DATE_CLASS = "w-20 shrink-0 tabular-nums text-muted-foreground";
 const LIST_LINK_CLASS =
@@ -157,25 +156,30 @@ export default async function Home() {
           </section>
 
           {/* 道のり。トップしか見ない人にも「どう来た人か」が伝わるよう、
-              節目だけを年月と 1 行で並べる。縦線や丸は打たない ── 部品が
-              増えるぶん読む手間が増え、見慣れたタイムラインの型にも寄る。
+              節目だけを期間と 1 行で並べる。文字は上の紹介文と同じ大きさで、
+              行の間に横線を引いて表のように見せる。縦線や丸は打たない ──
+              部品が増えるぶん読む手間が増え、見慣れたタイムラインの型にも寄る。
               続きが読める行だけ下線を引いてリンクにする (外部の記事には
-              外部リンクの印も付ける)。日付列とリンクの見た目は
-              LIST_DATE_CLASS / LIST_LINK_CLASS で下のリストと共通。
+              外部リンクの印も付ける)。リンクの見た目は LIST_LINK_CLASS で
+              下のリストと共通。期間は幅を取るので、カードが狭いときは
+              名前の上に小さく置く (判定はカードの幅)。
 
               見出しは中身の名前の「経歴」(ページ名の Experience ではなく、
               「主な作品」などと同じ決まり)。 */}
-          <section className={`mt-5 ${CARD_CLASS}`}>
+          <section className={`@container mt-5 ${CARD_CLASS}`}>
             <h2 className="text-lg font-bold">{t(DICT.experience.heading)}</h2>
-            <ol className="mt-6 space-y-2 text-sm">
+            <ol className="mt-4 divide-y divide-border">
               {ABOUT.journey.map((step) => {
                 const external =
                   step.href !== undefined && !step.href.startsWith("/");
                 return (
-                  <li key={step.text.en} className="flex gap-4">
-                    <time dateTime={step.date} className={LIST_DATE_CLASS}>
-                      {formatYearMonth(step.date)}
-                    </time>
+                  <li
+                    key={step.text.en}
+                    className="py-3 @[28rem]:flex @[28rem]:gap-4"
+                  >
+                    <p className="shrink-0 text-sm tabular-nums text-muted-foreground @[28rem]:w-40 @[28rem]:text-base">
+                      {formatPeriodOrDay(step.period, locale)}
+                    </p>
                     {step.href ? (
                       <Link
                         href={
@@ -190,7 +194,7 @@ export default async function Home() {
                         {t(step.text)}
                         {external && (
                           <ExternalLink
-                            size={13}
+                            size={14}
                             className="ml-1 inline align-[-0.125em] opacity-60"
                           />
                         )}
