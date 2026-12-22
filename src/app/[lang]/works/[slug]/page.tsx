@@ -5,10 +5,7 @@ import { BackLink } from "@/components/layout/BackLink";
 import { PageShell } from "@/components/layout/PageShell";
 import { ExpandableImage } from "@/components/media/ExpandableImage";
 import { InlineText } from "@/components/works/InlineText";
-import {
-  WORK_IMAGE_SHARE,
-  workImageTransitionName,
-} from "@/components/works/workImageTransition";
+import { workImageTransitionName } from "@/components/works/workImageTransition";
 import { workFacts } from "@/lib/work-meta";
 import {
   getExperienceBySlug,
@@ -101,7 +98,7 @@ export default async function WorkDetailPage({
           // 一覧タイルと同じ name。一覧から来たときは画像がそのまま拡大し、
           // 戻るときは同じモーフが逆再生される (ブラウザの戻るボタンも
           // MorphHistoryBridge が同じ経路に乗せる)。ブラウザの戻るだけは
-          // React のペアを切って名前を手で付ける (WORK_IMAGE_SHARE)。
+          // React のペアを切って名前を手で付ける (MorphFrame と backMorph)。
           // スクロールして画像が画面の外に出ていると、React はペアを作らないため。
           //
           // 枠は一覧タイルと同じ 16:9。作品ごとに元画像の比が違う (正方形もある)
@@ -110,7 +107,6 @@ export default async function WorkDetailPage({
             image={work.image}
             alt={t(work.image.alt)}
             transitionName={workImageTransitionName(work.slug)}
-            share={WORK_IMAGE_SHARE}
             expandLabel={`${t(work.image.alt)} (${t(DICT.aria.expandImage)})`}
             closeLabel={t(DICT.aria.closePhoto)}
             className="mb-8 block aspect-[16/9] w-full rounded-xl outline-offset-4"

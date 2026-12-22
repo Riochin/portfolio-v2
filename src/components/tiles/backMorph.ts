@@ -1,18 +1,15 @@
-import {
-  WORK_BACK_TRANSITION_TYPE,
-  workImageTransitionName,
-} from "./workImageTransition";
+import { BACK_TRANSITION_TYPE } from "./morph";
 
 /**
- * 詳細 -> 一覧 (トップの「作ったもの」も含む) のブラウザバックで、画像のモーフを
- * React を通さずに走らせる。MorphHistoryBridge から呼ぶ。
+ * 作品・記事の詳細 -> 一覧 (トップの「作ったもの」も含む) のブラウザバックで、
+ * MorphFrame のモーフを React を通さずに走らせる。MorphHistoryBridge から呼ぶ。
  *
  * React の <ViewTransition> は、画面外の要素とはペアを作らない (仕様。名前を
  * 付けたあとで viewport の外なら外す)。詳細をスクロールして hero が画面の外に
  * 出てから戻ると、一覧のタイルへのモーフが起きずにパッと切り替わる。
  *
- * そこでこの戻りだけは WORK_BACK_TRANSITION_TYPE を付けて React のペアを切り
- * (WORK_IMAGE_SHARE)、view-transition-name を手で付ける。旧側 (詳細の hero)
+ * そこでこの戻りだけは BACK_TRANSITION_TYPE を付けて React のペアを切り
+ * (MORPH_SHARE)、view-transition-name を手で付ける。旧側 (詳細の hero)
  * は戻る直前、新側 (一覧のタイル) は一覧の layout effect (attach) で付ける。
  * ペアも enter も無い commit では React は startViewTransition を呼ばないので、
  * 遷移は自分で始める。手で付けた名前ならブラウザは画面外でも撮るので、
@@ -22,8 +19,8 @@ import {
  * (名前の重複は起きない。どちらかが skip されるだけで画面は壊れない)。
  */
 
-/** 手で付ける名前。React が付ける work-image-* とは別の値にする (重複させない)。 */
-const MANUAL_NAME = "work-back-morph";
+/** 手で付ける名前。React が付ける MorphFrame の name とは別の値にする (重複させない)。 */
+const MANUAL_NAME = "back-morph";
 
 /**
  * 一覧を待つ上限。過ぎたら遷移を諦め、一覧は届いた時点でパッと切り替える。
@@ -34,7 +31,7 @@ const UPDATE_TIMEOUT_MS = 300;
 
 /** 一覧が描かれるのを待っている遷移。attach か yield か時間切れで捨てる。 */
 let pending: {
-  slug: string;
+  name: string;
   transition: ViewTransition;
   /** update を終える。callback がまだ呼ばれていなければ、呼ばれたときに終える。 */
   release: () => void;
@@ -46,9 +43,9 @@ let active: ViewTransition | null = null;
 /** 手で名前を付けた要素。active が終わったら外す。 */
 const named = new Set<HTMLElement>();
 
-function findImage(slug: string): HTMLElement | null {
+function findFrame(name: string): HTMLElement | null {
   return document.querySelector<HTMLElement>(
-    `[data-vt-name="${CSS.escape(workImageTransitionName(slug))}"]`,
+    `[data-vt-name="${CSS.escape(name)}"]`,
   );
 }
 
@@ -71,16 +68,16 @@ function clearNames() {
 }
 
 /**
- * 戻りの遷移を始める。go には router.replace を渡す (transitionTypes 付きで呼ぶ)。
+ * 戻りの遷移を始める。name は詳細とタイルの MorphFrame の name、go には router.replace を渡す (transitionTypes 付きで呼ぶ)。
  * View Transitions が無いブラウザでは何もせず false を返す。
  */
-export function startWorkBackMorph(
-  slug: string,
+export function startBackMorph(
+  name: string,
   go: (transitionTypes: string[]) => void,
 ): boolean {
   if (typeof document.startViewTransition !== "function") return false;
 
-  const hero = findImage(slug);
+  const hero = findFrame(name);
   if (hero) setName(hero);
 
   // 自前の遷移のあいだは root を撮らない (globals.css の html[data-manual-vt])。
@@ -107,13 +104,13 @@ export function startWorkBackMorph(
           transition.skipTransition();
           resolve();
         }, UPDATE_TIMEOUT_MS);
-        go([WORK_BACK_TRANSITION_TYPE]);
+        go([BACK_TRANSITION_TYPE]);
       }),
   );
 
   active = transition;
   pending = {
-    slug,
+    name,
     transition,
     release: () => {
       clearTimeout(timer);
@@ -138,11 +135,11 @@ export function startWorkBackMorph(
  * 呼ぶこと (新スナップショットはこの直後に撮られる)。
  * onTilesPage は、いま描かれたのがタイルを持つページかどうか。
  */
-export function attachWorkBackMorph(onTilesPage: boolean): void {
+export function attachBackMorph(onTilesPage: boolean): void {
   const p = pending;
   if (!p || !onTilesPage) return;
   pending = null;
-  const tile = findImage(p.slug);
+  const tile = findFrame(p.name);
   if (tile) {
     setName(tile);
   } else {
@@ -157,7 +154,7 @@ export function attachWorkBackMorph(onTilesPage: boolean): void {
  * 一覧を待っている最中に次の履歴移動が来たら、自前の遷移をやめて譲る。
  * 放っておくと来ない一覧を待ち続け、そのあいだ画面が固まる。
  */
-export function yieldWorkBackMorph(): void {
+export function yieldBackMorph(): void {
   const p = pending;
   if (!p) return;
   pending = null;

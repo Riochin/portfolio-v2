@@ -393,7 +393,7 @@ html[data-vt="theme"] .chrome-toggle-out .theme-icon {
 
 /* --- 画像のモーフ ---
    ViewTransition の share="morph" が付ける .morph クラスを狙う。
-   Works の一覧タイル <-> 詳細 hero と、画像の拡大 (ExpandableImage) が
+   一覧タイル <-> 詳細の冒頭 (作品・記事) と、画像の拡大 (ExpandableImage) が
    これを共有していて、どこで押しても同じ速さ・同じ曲線で膨らむ。
    戻りは同じペアが逆向きに走るので、進む/戻る (閉じる) に別の指定は要らない
    (ブラウザの戻るボタンも同じ経路を通る)。
@@ -403,8 +403,8 @@ html[data-vt="theme"] .chrome-toggle-out .theme-icon {
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 作品の詳細 -> 一覧のブラウザバックは、名前を手で付けて自前で遷移を始める
-   (works/workBackMorph。React は画面外の画像とペアを作らないため)。名前と
+/* 作品・記事の詳細 -> 一覧のブラウザバックは、名前を手で付けて自前で遷移を始める
+   (tiles/backMorph。React は画面外の画像とペアを作らないため)。名前と
    .morph クラスはインラインで付くので、尺・曲線・ブラーは上と下をそのまま使う。
    この遷移のあいだは root を撮らない。root が参加者になるとページ全体の
    ヒットテストが外れて、遷移中のクリックが消える。詳細の本文がクロスフェードで

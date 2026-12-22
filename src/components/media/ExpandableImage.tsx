@@ -7,13 +7,14 @@ import {
   useId,
   useRef,
   useState,
-  ViewTransition,
   type CSSProperties,
   type ViewTransitionClass,
 } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { X } from "lucide-react";
+import { MorphFrame } from "@/components/tiles/MorphFrame";
+import { MORPH_SHARE } from "@/components/tiles/morph";
 import type { ImageRef } from "@/data/types";
 
 /**
@@ -23,6 +24,12 @@ import type { ImageRef } from "@/data/types";
  */
 const OPEN_TYPE = "image-open";
 const CLOSE_TYPE = "image-close";
+
+const SHARE: ViewTransitionClass = {
+  ...MORPH_SHARE,
+  [OPEN_TYPE]: "morph morph-open",
+  [CLOSE_TYPE]: "morph morph-close",
+};
 
 /**
  * 押すと画面中央で拡大する画像。About のプロフィール写真、Works の詳細の
@@ -50,7 +57,6 @@ export function ExpandableImage({
   image,
   alt,
   transitionName: givenName,
-  share = "morph",
   expandLabel,
   closeLabel,
   className,
@@ -70,7 +76,6 @@ export function ExpandableImage({
    * つなぐときだけ渡す。省けば重ならない名前を自分で振る。
    */
   transitionName?: string;
-  share?: ViewTransitionClass;
   expandLabel: string;
   closeLabel: string;
   /** ボタンの箱。サムネイルの大きさと位置、フォーカス枠の角丸を決める。 */
@@ -134,14 +139,7 @@ export function ExpandableImage({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  const shareClass: ViewTransitionClass = {
-    ...(typeof share === "string" ? { default: share } : share),
-    [OPEN_TYPE]: "morph morph-open",
-    [CLOSE_TYPE]: "morph morph-close",
-  };
-
-  // data-vt-name は、作品の詳細から戻るときに名前を手で付ける目印
-  // (workBackMorph)。拡大したまま戻っても、その大きさから一覧へ縮む。
+  // 拡大したまま作品の詳細から戻っても、その大きさから一覧へ縮む (backMorph)。
   return (
     <>
       <button
@@ -156,26 +154,21 @@ export function ExpandableImage({
             いると、スナップショットは抜かれる前の四角い絵になり、モーフの
             あいだだけ角張って見える。 */}
         {!open && (
-          <ViewTransition
+          <MorphFrame
             name={transitionName}
-            share={shareClass}
-            default="none"
+            share={SHARE}
+            className={`h-full w-full ${frameClassName}`}
           >
-            <div
-              data-vt-name={transitionName}
-              className={`photo-frame h-full w-full overflow-hidden ${frameClassName}`}
-            >
-              <Image
-                src={image.src}
-                alt={alt}
-                width={image.width}
-                height={image.height}
-                priority={priority}
-                sizes={sizes}
-                className={`h-full w-full object-cover transition-transform duration-500 motion-reduce:transition-none ${hoverClassName}`}
-              />
-            </div>
-          </ViewTransition>
+            <Image
+              src={image.src}
+              alt={alt}
+              width={image.width}
+              height={image.height}
+              priority={priority}
+              sizes={sizes}
+              className={`h-full w-full object-cover transition-transform duration-500 motion-reduce:transition-none ${hoverClassName}`}
+            />
+          </MorphFrame>
         )}
       </button>
 
@@ -198,30 +191,25 @@ export function ExpandableImage({
             onClick={close}
             className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 backdrop-blur-sm"
           >
-            <ViewTransition
+            <MorphFrame
               name={transitionName}
-              share={shareClass}
-              default="none"
+              share={SHARE}
+              style={{
+                ...expandedStyle,
+                background: thumbSrc && `url("${thumbSrc}") center / cover`,
+              }}
+              className={frameClassName}
             >
-              <div
-                data-vt-name={transitionName}
-                style={{
-                  ...expandedStyle,
-                  background: thumbSrc && `url("${thumbSrc}") center / cover`,
-                }}
-                className={`photo-frame overflow-hidden ${frameClassName}`}
-              >
-                <Image
-                  src={image.src}
-                  alt={alt}
-                  width={image.width}
-                  height={image.height}
-                  sizes={expandedSizes}
-                  loading="eager"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            </ViewTransition>
+              <Image
+                src={image.src}
+                alt={alt}
+                width={image.width}
+                height={image.height}
+                sizes={expandedSizes}
+                loading="eager"
+                className="h-full w-full object-cover"
+              />
+            </MorphFrame>
             {/* 閉じ方はヒーローの全画面と同じ位置・同じ形にそろえる。 */}
             <button
               ref={closeRef}
