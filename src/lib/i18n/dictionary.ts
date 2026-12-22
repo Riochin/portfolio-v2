@@ -79,7 +79,7 @@ export const DICT = {
     // 単一リポジトリではなく Organization のトップを指す作品があるので
     // 「リポジトリ」とは名乗らない。
     repo: { ja: "ソースコード", en: "Source code" },
-    demo: { ja: "デモ", en: "Live demo" },
+    demo: { ja: "ライブデモ", en: "Live demo" },
     article: { ja: "紹介記事", en: "Write-up" },
     slides: { ja: "スライド", en: "Slides" },
   },

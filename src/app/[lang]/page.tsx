@@ -1,10 +1,12 @@
 import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { PROFILE_PHOTO_TRANSITION_NAME } from "@/components/about/profilePhotoTransition";
+import { MoreButton } from "@/components/buttons/MoreButton";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
+import { CARD_CLASS } from "@/components/layout/cardClass";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { OutputTile } from "@/components/output/OutputTile";
@@ -13,7 +15,7 @@ import { toWorkGridItem } from "@/components/works/toWorkGridItem";
 import { getHomeWorks } from "@/data";
 import { ABOUT } from "@/data/about";
 import { SITE } from "@/data/site";
-import { formatYearMonth } from "@/lib/date";
+import { formatPeriodOrDay } from "@/lib/date";
 import { homeJsonLd } from "@/lib/json-ld";
 import { DICT } from "@/lib/i18n/dictionary";
 import { getT } from "@/lib/i18n/server";
@@ -24,13 +26,12 @@ import { formatPublishedAt } from "@/lib/output/format";
 import type { OutputItem } from "@/lib/output/types";
 
 /**
- * トップの文字だけのリスト (Experience / Recent articles) の日付列とリンク。
- * 2 つで同じものを使い、見た目を揃える。
+ * トップの文字だけのリストの見た目。日付列は Recent articles が使い、日までの
+ * 幅 ("2026.10.15") で固定する (Experience は期間を出すので、列幅は別に持つ)。
  *
- * 日付列は日までの幅 ("2026.10.15") で固定する。月までの Experience も
- * 同じ幅にしておくと、セクションをまたいでも本文の頭が揃う。
- * リンクは下線で示す ── Experience はリンクのある行と無い行が混ざるので、
- * 下線があればリンク、という 1 つの決まりにしておく。
+ * リンクは Experience と Recent articles で共通。下線で示す ── Experience は
+ * リンクのある行と無い行が混ざるので、下線があればリンク、という 1 つの決まりに
+ * しておく。
  */
 const LIST_DATE_CLASS = "w-20 shrink-0 tabular-nums text-muted-foreground";
 const LIST_LINK_CLASS =
@@ -116,7 +117,7 @@ export default async function Home() {
             タイトルか 1 行の文字に絞り、詳しくは各ページへ渡す。
             左右は PageShell と同じく、固定ナビと SNS アイコンのぶんを空ける。 */}
         <div className="px-6 pb-16 pt-12 md:pl-[28%] md:pr-[18%] md:pt-16">
-          <section className="max-w-3xl">
+          <section className={CARD_CLASS}>
             <div className="flex items-center gap-5">
               {/* /about の写真と同じ name。About へ移ると、この丸がそのまま
                   /about の大きな丸へ膨らむ (ブラウザの戻るも MorphHistoryBridge が
@@ -145,37 +146,40 @@ export default async function Home() {
                 </p>
               </div>
             </div>
-            <p className="mt-5 leading-relaxed">{t(ABOUT.summary)}</p>
+            <p className="mt-5 max-w-3xl leading-relaxed">{t(ABOUT.summary)}</p>
 
-            <Link
-              href={localePath(locale, "/about")}
-              className="mt-3 inline-flex items-center gap-1.5 text-sm text-accent transition-opacity hover:opacity-70"
-            >
-              {t(DICT.home.more)}
-              <ArrowRight size={16} />
-            </Link>
+            <div className="mt-5 flex justify-end">
+              <MoreButton href={localePath(locale, "/about")}>
+                {t(DICT.home.more)}
+              </MoreButton>
+            </div>
           </section>
 
           {/* 道のり。トップしか見ない人にも「どう来た人か」が伝わるよう、
-              節目だけを年月と 1 行で並べる。縦線や丸は打たない ── 部品が
-              増えるぶん読む手間が増え、見慣れたタイムラインの型にも寄る。
+              節目だけを期間と 1 行で並べる。文字は上の紹介文と同じ大きさで、
+              行の間に横線を引いて表のように見せる。縦線や丸は打たない ──
+              部品が増えるぶん読む手間が増え、見慣れたタイムラインの型にも寄る。
               続きが読める行だけ下線を引いてリンクにする (外部の記事には
-              外部リンクの印も付ける)。日付列とリンクの見た目は
-              LIST_DATE_CLASS / LIST_LINK_CLASS で下のリストと共通。
+              外部リンクの印も付ける)。リンクの見た目は LIST_LINK_CLASS で
+              下のリストと共通。期間は幅を取るので、カードが狭いときは
+              名前の上に小さく置く (判定はカードの幅)。
 
               見出しは中身の名前の「経歴」(ページ名の Experience ではなく、
               「主な作品」などと同じ決まり)。 */}
-          <section className="mt-16">
+          <section className={`@container mt-5 ${CARD_CLASS}`}>
             <h2 className="text-lg font-bold">{t(DICT.experience.heading)}</h2>
-            <ol className="mt-6 space-y-2 text-sm">
+            <ol className="mt-4 divide-y divide-border">
               {ABOUT.journey.map((step) => {
                 const external =
                   step.href !== undefined && !step.href.startsWith("/");
                 return (
-                  <li key={step.text.en} className="flex gap-4">
-                    <time dateTime={step.date} className={LIST_DATE_CLASS}>
-                      {formatYearMonth(step.date)}
-                    </time>
+                  <li
+                    key={step.text.en}
+                    className="py-3 @[28rem]:flex @[28rem]:gap-4"
+                  >
+                    <p className="shrink-0 text-sm tabular-nums text-muted-foreground @[28rem]:w-40 @[28rem]:text-base">
+                      {formatPeriodOrDay(step.period, locale)}
+                    </p>
                     {step.href ? (
                       <Link
                         href={
@@ -190,7 +194,7 @@ export default async function Home() {
                         {t(step.text)}
                         {external && (
                           <ExternalLink
-                            size={13}
+                            size={14}
                             className="ml-1 inline align-[-0.125em] opacity-60"
                           />
                         )}
@@ -202,16 +206,14 @@ export default async function Home() {
                 );
               })}
             </ol>
-            <Link
-              href={localePath(locale, "/experience")}
-              className="mt-6 inline-flex items-center gap-1.5 text-sm text-accent transition-opacity hover:opacity-70"
-            >
-              {t(DICT.home.allExperience)}
-              <ArrowRight size={16} />
-            </Link>
+            <div className="mt-6 flex justify-end">
+              <MoreButton href={localePath(locale, "/experience")}>
+                {t(DICT.home.allExperience)}
+              </MoreButton>
+            </div>
           </section>
 
-          <section className="mt-16">
+          <section className={`mt-5 ${CARD_CLASS}`}>
             <h2 className="text-lg font-bold">{t(DICT.home.featured)}</h2>
             {/* 4 件を xl で 1 段、それ未満は 2 列 x 2 段。トップは要約なので
                 タイルは写真とタイトルだけにして縦幅を抑える (compact)。
@@ -223,13 +225,11 @@ export default async function Home() {
                 </li>
               ))}
             </ul>
-            <Link
-              href={localePath(locale, "/works")}
-              className="mt-6 inline-flex items-center gap-1.5 text-sm text-accent transition-opacity hover:opacity-70"
-            >
-              {t(DICT.home.allWorks)}
-              <ArrowRight size={16} />
-            </Link>
+            <div className="mt-6 flex justify-end">
+              <MoreButton href={localePath(locale, "/works")}>
+                {t(DICT.home.allWorks)}
+              </MoreButton>
+            </div>
           </section>
 
           {/* 最近の登壇と記事。登壇はサムネイルのタイル、記事は文字だけの
@@ -280,7 +280,7 @@ function RecentOutputSection({
   if (items.length === 0) return null;
 
   return (
-    <section className="mt-16">
+    <section className={`mt-5 ${CARD_CLASS}`}>
       <h2 className="text-lg font-bold">{title}</h2>
       {tiles ? (
         // 並びと大きさは Featured works (compact) に揃える。
@@ -322,13 +322,9 @@ function RecentOutputSection({
           })}
         </ol>
       )}
-      <Link
-        href={moreHref}
-        className="mt-6 inline-flex items-center gap-1.5 text-sm text-accent transition-opacity hover:opacity-70"
-      >
-        {moreLabel}
-        <ArrowRight size={16} />
-      </Link>
+      <div className="mt-6 flex justify-end">
+        <MoreButton href={moreHref}>{moreLabel}</MoreButton>
+      </div>
     </section>
   );
 }

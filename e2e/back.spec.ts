@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
 
 /**
@@ -14,10 +14,56 @@ const other = (page: Page) =>
 const firstTile = (page: Page) => page.locator("main ul > li").first();
 const scrollY = (page: Page) => page.evaluate(() => window.scrollY);
 
+/**
+ * WebGL が無い端末として開かせ、トップのヒーローを静止画にする。
+ *
+ * CI には GPU が無く、空の描き始めがほかのテストと重なるとメインスレッドが
+ * 詰まる。リンクを押しても遷移が済むまで 10 秒かかることがあり、5 秒の待ちを
+ * 越えて落ちていた。空そのものは hero.spec.ts が単独で見ている。
+ */
+async function withoutWebGL(page: Page) {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      type: string,
+      ...rest: unknown[]
+    ) {
+      if (type.startsWith("webgl")) return null;
+      return Reflect.apply(original, this, [type, ...rest]);
+    } as typeof original;
+  });
+}
+
+/**
+ * タイルの出現アニメが終わるまで待つ。スクロール位置を控える前に呼ぶ。
+ *
+ * click() は、要素が動いているあいだは押さずにやり直し、そのたびに
+ * scrollIntoView で画面の端や中央へ寄せる。アニメの途中で押すと、控えたあとに
+ * 位置が変わり、サイトが正しく戻していても食い違って見える。
+ */
+async function waitForReveal(tile: Locator) {
+  await expect
+    .poll(() =>
+      tile.evaluate(
+        (el) =>
+          document
+            .getAnimations()
+            .filter(
+              (a) =>
+                a.playState !== "finished" &&
+                (a.effect as KeyframeEffect).target?.contains(el),
+            ).length,
+      ),
+    )
+    .toBe(0);
+}
+
 /** 一覧をスクロールしてから作品を開く。開く直前の位置を返す。 */
 async function openFromList(page: Page): Promise<number> {
   await page.goto("/ja/works");
   const tile = page.locator('main a[href^="/ja/works/"]').nth(3);
+  await waitForReveal(tile);
   await tile.scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy(0, 200));
   await expect.poll(() => scrollY(page)).toBeGreaterThan(100);
@@ -74,6 +120,7 @@ test("直リンクで着いたら、渡ったあとも一覧へ進む", async ({
 test("トップの年表から開いた作品の「ほかの作品も見る」は、一覧を普通に開いたときの動きで進む", async ({
   page,
 }) => {
+  await withoutWebGL(page);
   await page.goto("/ja");
   await page.locator('main a[href="/ja/works/off"]').first().click();
   await expect(page).toHaveURL(DETAIL);
@@ -168,6 +215,7 @@ for (const [list, tiles] of [
   }) => {
     await page.goto(list);
     const tile = page.locator(tiles).nth(3);
+    await waitForReveal(tile);
     await tile.scrollIntoViewIfNeeded();
     await page.evaluate(() => window.scrollBy(0, 100));
     await expect.poll(() => scrollY(page)).toBeGreaterThan(50);

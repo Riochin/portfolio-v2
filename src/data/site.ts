@@ -63,11 +63,11 @@ export type SocialLink = {
   readonly label: string;
   readonly href: string;
   /**
-   * ホバー時に載せるブランド色。CSS の `fill` に入る値なので、単色の他に
-   * `url(#...)` でアイコン自身が持つグラデーションも指せる (mixi2 がそれ)。
-   * 参照先の id はアイコンコンポーネント側で定義する。
+   * ホバー時に載せるブランド色。CSS の `fill` に入る値。
+   * 省略したブランドは、アイコンコンポーネント側が自分で --brand を持つ
+   * (グラデーションの mixi2 がそれ)。
    */
-  readonly brand: string;
+  readonly brand?: string;
   /**
    * 暗い背景で brand が沈むブランド (黒がブランド色の GitHub / X) の差し替え。
    * 省略時は brand をそのまま使う。
@@ -87,7 +87,6 @@ export const SOCIAL_LINKS = [
     key: "mixi2",
     label: "mixi2",
     href: `https://mixi.social/@${SITE.accounts.mixi2}`,
-    brand: "url(#mixi2-brand)",
   },
   {
     key: "x",
