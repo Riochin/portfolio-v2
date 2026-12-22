@@ -261,12 +261,12 @@ export const WORKS = {
         en: "Once we'd settled on the idea, I moved forward by picking up independent tasks: slicing the video into tiles in the host's browser, choosing fonts, making the intro video, building a debug mode, and testing that everything worked.",
       },
       {
-        ja: "最終日が近づくと、コード全体を把握しきれていない自分が中途半端に手を出すより、成果物の魅力をどう伝えるかに力を注ぐべきだと考え、Topa'z（作品紹介記事）の編集に回りました。メンバーの下書きからAIっぽさを抜き、構成を整理するのが主な目的でしたが、その過程で、アプリ全体の構成や、それぞれがこだわって実装した部分を学ぶことができました。",
-        en: "As the final day approached, I decided that rather than half-heartedly jumping into code I didn't fully grasp, I should put my energy into conveying what made our work appealing, so I moved to editing our Topa'z article introducing the project. The main goal was to strip the AI-sounding phrasing out of my teammates' drafts and tidy up the structure, but along the way I learned how the whole app fits together and which parts each of them had built with particular care.",
+        ja: "最終日が近づくと、コード全体を把握しきれていない自分が中途半端に手を出すより、成果物の魅力をどう伝えるかに力を注ぐべきだと考え、Topa'z（作品紹介記事）の編集に回りました。メンバーの下書きからAIっぽさを抜き、構成を整理するのが主な目的でしたが、その過程で、アプリ全体の構成や、それぞれがこだわって実装した部分への理解も深まりました。",
+        en: "As the final day approached, I decided that rather than half-heartedly jumping into code I didn't fully grasp, I should put my energy into conveying what made our work appealing, so I moved to editing our Topa'z article introducing the project. The main goal was to strip the AI-sounding phrasing out of my teammates' drafts and tidy up the structure, but along the way I also came to better understand how the whole app fits together and the parts each of them had built with particular care.",
       },
       {
-        ja: "メンバーの中では技術的な経験が浅く、技術選定を思うようにリードすることはできませんでした。しかし、立ち止まってインプットする時間をとれたことで、自分で実装していない部分に関してもブラックボックスにせずに理解していくことができました。展示会や質問攻めタイムを通して多少説明することもでき、成長を実感する機会になりました。",
-        en: "I had less technical experience than my teammates and couldn't lead the technology choices the way I'd hoped. But taking the time to stop and learn let me understand even the parts I didn't build myself, instead of leaving them as black boxes. I also got to explain some of it at the exhibition and during the barrage of questions, which gave me a chance to feel how much I'd grown.",
+        ja: "メンバーの中では技術的な経験が浅く、技術選定を思うようにリードすることはできませんでした。しかし、立ち止まってインプットする時間をとったことで、自分で実装していない部分もブラックボックスのままにせずに済みました。展示会や質問攻めタイムでは自分の言葉で説明できる場面もあり、成長を実感する機会になりました。",
+        en: "I had less technical experience than my teammates and couldn't lead the technology choices the way I'd hoped. But because I took the time to stop and learn, even the parts I didn't build myself didn't stay black boxes. At the exhibition and during the barrage of questions, there were moments when I could explain them in my own words, which gave me a chance to feel how much I'd grown.",
       },
     ],
     category: "hackathon",
