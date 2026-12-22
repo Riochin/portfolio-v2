@@ -48,6 +48,9 @@ let trail: readonly string[] = [];
 /** 戻る/進むの行き先。着地の layout effect で trail を決めたら捨てる。 */
 let popTarget: string | null = null;
 
+/** 次に着く一覧を「戻ってきた」ではなく「普通に開いた」ものとして描くか。着地で下ろす。 */
+let opensListAnew = false;
+
 /** パスごとの最後のスクロール位置。ownsScroll のページはこれを自分で戻す。 */
 const scrollByPath = new Map<string, number>();
 
@@ -138,13 +141,25 @@ export function stepsBackToList(listPath: string): number | null {
 }
 
 /**
+ * 詳細から一覧へ進む直前に呼ぶ。サイドバーから開いたときと同じく、
+ * タイルの出現アニメを流す。
+ */
+export function openListAnew(): void {
+  opensListAnew = true;
+}
+
+/**
  * いま描こうとしている一覧が「詳細から戻ってきた」ものか。
  *
  * 一覧の render 中 ── currentPath の更新 (layout effect) より前 ── に呼ぶ前提。
  * その時点の currentPath はまだ遷移元、つまり詳細ページを指している。
  */
 export function isReturningFromWorkDetail(): boolean {
-  return currentPath !== null && isWorkDetail(stripLocale(currentPath));
+  return (
+    !opensListAnew &&
+    currentPath !== null &&
+    isWorkDetail(stripLocale(currentPath))
+  );
 }
 
 export function MorphHistoryBridge() {
@@ -162,6 +177,7 @@ export function MorphHistoryBridge() {
           ? []
           : [...trail, currentPath];
       popTarget = null;
+      opensListAnew = false;
       currentPath = pathname;
     }
     if (pendingScroll.current !== null) {

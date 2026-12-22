@@ -18,7 +18,13 @@ export function workImageTransitionName(slug: string): string {
 export const WORK_BACK_TRANSITION_TYPE = "work-back-manual";
 
 /**
- * 一覧タイルと詳細 hero の share。普段は morph、WORK_BACK_TRANSITION_TYPE の
+ * 詳細から一覧へ「進む」ときに付ける transition type (BackLink)。
+ * タイルは出現アニメで opacity 0 から始まるので、画像のモーフとは両立しない。
+ */
+export const WORK_LIST_OPEN_TRANSITION_TYPE = "work-list-open";
+
+/**
+ * 一覧タイルと詳細 hero の share。普段は morph、上の 2 つの type の
  * ときだけ none にして React のペアを切る。
  *
  * React は画面外の要素とペアを作らない (詳細をスクロールして画像が外に出て
@@ -27,5 +33,6 @@ export const WORK_BACK_TRANSITION_TYPE = "work-back-manual";
  */
 export const WORK_IMAGE_SHARE: ViewTransitionClass = {
   [WORK_BACK_TRANSITION_TYPE]: "none",
+  [WORK_LIST_OPEN_TRANSITION_TYPE]: "none",
   default: "morph",
 };

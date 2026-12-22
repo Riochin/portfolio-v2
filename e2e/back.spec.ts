@@ -10,6 +10,8 @@ const DETAIL = /\/ja\/works\/[^/]+$/;
 
 const other = (page: Page) =>
   page.getByRole("link", { name: "ほかの作品も見る" });
+/** 一覧の先頭のタイル。普通に開いたときだけ出現アニメのクラスが付く。 */
+const firstTile = (page: Page) => page.locator("main ul > li").first();
 const scrollY = (page: Page) => page.evaluate(() => window.scrollY);
 
 /** 一覧をスクロールしてから作品を開く。開く直前の位置を返す。 */
@@ -50,6 +52,7 @@ for (const hops of [0, 1, 2]) {
     await expect
       .poll(async () => Math.abs((await scrollY(page)) - y))
       .toBeLessThan(5);
+    await expect(firstTile(page)).not.toHaveClass(/reveal-rise/);
   });
 }
 
@@ -66,4 +69,17 @@ test("直リンクで着いたら、渡ったあとも一覧へ進む", async ({
   await other(page).click();
   await expect(page).toHaveURL(LIST);
   expect(await page.evaluate(() => history.length)).toBe(length + 1);
+});
+
+test("トップの年表から開いた作品の「ほかの作品も見る」は、一覧を普通に開いたときの動きで進む", async ({
+  page,
+}) => {
+  await page.goto("/ja");
+  await page.locator('main a[href="/ja/works/off"]').first().click();
+  await expect(page).toHaveURL(DETAIL);
+
+  await other(page).click();
+  await expect(page).toHaveURL(LIST);
+  await expect(firstTile(page)).toHaveClass(/reveal-rise/);
+  await expect.poll(() => scrollY(page)).toBe(0);
 });
