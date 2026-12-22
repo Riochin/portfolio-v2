@@ -55,13 +55,27 @@ export type WorkLinks = {
 };
 
 /**
+ * GitHub のユーザー名 (@ は付けない) か、GitHub を使っていない人の名前。
+ * ユーザー名はそのまま表示し、アイコンを添えてプロフィールへのリンクにする。
+ */
+export type TeamMember =
+  | { readonly github: string }
+  | { readonly name: string };
+
+/**
  * ハッカソンの開催情報。ハッカソンは 2 日から 2 か月まで長さの幅が大きく、
  * 月単位の期間では「どれくらいの期間で作ったか」が伝わらないので日まで持つ。
  * `end: null` は終わったあとも開発を続けている作品。
  */
 export type Hackathon = {
   readonly event: Localized<string>;
+  /** 自分を含む人数。サイトには出さず、members の書きすぎを確かめるのに使う。 */
   readonly teamSize: number;
+  /**
+   * 一緒に作った人 (自分は含めない)。載せてよいと言ってくれた人だけを書くので、
+   * 人数は teamSize と合わなくてよい。
+   */
+  readonly members?: readonly TeamMember[];
   readonly start: YearMonthDay;
   readonly end: YearMonthDay | null;
 };

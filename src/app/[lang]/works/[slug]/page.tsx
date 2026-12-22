@@ -5,6 +5,7 @@ import { BackLink } from "@/components/layout/BackLink";
 import { PageShell } from "@/components/layout/PageShell";
 import { ExpandableImage } from "@/components/media/ExpandableImage";
 import { InlineText } from "@/components/works/InlineText";
+import { TeamMembers } from "@/components/works/TeamMembers";
 import { workImageTransitionName } from "@/components/works/workImageTransition";
 import { WorkLinkList } from "@/components/works/WorkLinkList";
 import { workFacts } from "@/lib/work-meta";
@@ -137,11 +138,15 @@ export default async function WorkDetailPage({
             ),
         )}
 
-        {/* イベント・チーム・担当・期間。技術スタックや受賞歴と同じ見出しで並べる。 */}
+        {/* イベント・メンバー・担当・期間。技術スタックや受賞歴と同じ見出しで並べる。 */}
         {workFacts(work, locale, t).map((fact) => (
           <section key={fact.key} className="mt-8">
             <h2 className={LABEL_HEADING}>{fact.label}</h2>
-            <p className="mt-2">{fact.value}</p>
+            {fact.members ? (
+              <TeamMembers members={fact.members} />
+            ) : (
+              <p className="mt-2">{fact.value}</p>
+            )}
           </section>
         ))}
 
