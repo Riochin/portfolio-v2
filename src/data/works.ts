@@ -610,7 +610,7 @@ export const WORKS = {
         en: "THE HACK 2026 (Tokyo Qualifier & Osaka Final)",
       },
       teamSize: 5,
-      teamName: "team takarada",
+      teamName: "takarada",
       members: [
         { github: "am2525nyan" },
         { github: "AtsushiHosaka" },
