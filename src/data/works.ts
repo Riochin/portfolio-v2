@@ -577,6 +577,14 @@ export const WORKS = {
     },
     awards: [
       {
+        event: { ja: "技育展 2026", en: "Gikuten 2026" },
+        prize: { ja: "ゆめみ賞", en: "YUMEMI Award" },
+        rank: "sponsor",
+        sponsor: { ja: "ゆめみ", en: "YUMEMI" },
+        date: "2026-11",
+        day: "28",
+      },
+      {
         event: { ja: "技育博 2026 vol.2", en: "Geek Expo 2026 vol.2" },
         prize: { ja: "サイバーエージェント賞", en: "CyberAgent Award" },
         rank: "sponsor",
