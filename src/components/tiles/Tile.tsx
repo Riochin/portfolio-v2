@@ -1,14 +1,11 @@
 "use client";
 
-import {
-  ViewTransition,
-  type ReactNode,
-  type ViewTransitionClass,
-} from "react";
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { ClampedTitle } from "@/components/tiles/ClampedTitle";
+import { MorphFrame } from "@/components/tiles/MorphFrame";
 
 /** 一覧 (2〜3 列) に並べるときの sizes。 */
 const SIZES_GRID = "(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw";
@@ -20,7 +17,7 @@ const SIZES_COMPACT = "(max-width: 1280px) 50vw, 25vw";
  * 中身を詰めて使い、トップと各一覧ページで同じ見た目・同じ動きにする。
  * 親の li に group を付けておくと、ホバーで写真が寄りタイトルがアクセント色になる。
  *
- * 写真は transitionName の ViewTransition で包む。別のページに同じ名前の
+ * 写真は transitionName の MorphFrame に入れる。別のページに同じ名前の
  * 要素があれば、遷移のときに写真がそちらの位置と大きさへ滑って広がる
  * (トップ -> 一覧、一覧 -> 作品の詳細)。名前が揃っていれば効くので、
  * 相手がこのコンポーネントである必要はない。
@@ -29,7 +26,6 @@ export function Tile({
   href,
   external = false,
   transitionName,
-  share = "morph",
   image,
   aspectClass = "aspect-[16/9]",
   title,
@@ -43,8 +39,6 @@ export function Tile({
   /** 外部サイトへのリンク。別タブで開き、タイトルの後ろに外部リンクの印を付ける。 */
   external?: boolean;
   transitionName: string;
-  /** ViewTransition の share。作品のタイルは戻りの型で切り替える (WORK_IMAGE_SHARE)。 */
-  share?: ViewTransitionClass;
   image?: { readonly src: string; readonly alt: string };
   /** 写真の枠の縦横比 (Tailwind のクラス名まるごと)。 */
   aspectClass?: string;
@@ -74,24 +68,21 @@ export function Tile({
 
   const body = (
     <>
-      <ViewTransition name={transitionName} share={share} default="none">
-        {/* data-vt-name は、名前を手で付けるときにこの枠を探す目印 (workBackMorph) */}
-        <div
-          data-vt-name={transitionName}
-          className={`photo-frame relative ${aspectClass} overflow-hidden rounded-xl bg-gradient-to-br from-accent/25 to-accent/5`}
-        >
-          {image && (
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              sizes={compact ? SIZES_COMPACT : SIZES_GRID}
-              priority={priority}
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-          )}
-        </div>
-      </ViewTransition>
+      <MorphFrame
+        name={transitionName}
+        className={`${aspectClass} rounded-xl bg-gradient-to-br from-accent/25 to-accent/5`}
+      >
+        {image && (
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            sizes={compact ? SIZES_COMPACT : SIZES_GRID}
+            priority={priority}
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        )}
+      </MorphFrame>
 
       {compact ? (
         <ClampedTitle

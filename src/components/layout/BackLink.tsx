@@ -7,7 +7,7 @@ import {
   openListAnew,
   stepsBackToList,
 } from "@/components/layout/MorphHistoryBridge";
-import { WORK_LIST_OPEN_TRANSITION_TYPE } from "@/components/works/workImageTransition";
+import { LIST_OPEN_TRANSITION_TYPE } from "@/components/tiles/morph";
 import { stripLocale } from "@/lib/i18n/paths";
 
 /**
@@ -19,7 +19,7 @@ import { stripLocale } from "@/lib/i18n/paths";
  *
  * そこで来た道で振る舞いを分ける:
  * - 一覧から来た: 履歴を 1 つ戻る ── ブラウザの戻るボタンと同じ扱い ── に
- *   して、読んでいた位置に帰す (Works のモーフは MorphHistoryBridge が面倒をみる)
+ *   して、読んでいた位置に帰す (画像のモーフは MorphHistoryBridge が面倒をみる)
  * - 一覧以外のサイト内 (トップなど) から来た: `elsewhere` を渡していれば
  *   その表示 (「戻る」) に替えて、同じく履歴を戻る
  * - 一覧から来て、前後リンクで詳細を渡ってきた: `acrossDetails` を渡していれば
@@ -63,9 +63,7 @@ export function BackLink({
     <Link
       href={href}
       className={className}
-      transitionTypes={
-        acrossDetails ? [WORK_LIST_OPEN_TRANSITION_TYPE] : undefined
-      }
+      transitionTypes={acrossDetails ? [LIST_OPEN_TRANSITION_TYPE] : undefined}
       onClick={(event) => {
         // 修飾キー・中クリックは「別タブで開く」なのでブラウザに渡す。
         if (
