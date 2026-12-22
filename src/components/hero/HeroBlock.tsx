@@ -45,7 +45,7 @@ export function HeroBlock({
 
   return (
     // 角丸はサイト共通のスケールから独立させ、この 1 箇所で決める。
-    <div className="group relative h-full w-full [--hero-radius:0.1875rem]">
+    <div className="group relative h-full w-full [--hero-radius:0.5rem]">
       <motion.button
         layoutId="hero-block"
         type="button"
