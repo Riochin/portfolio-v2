@@ -165,7 +165,11 @@ export type ProfileSection = {
  * 前に足す)、それ以外は外部の記事として新しいタブで開く。
  */
 export type JourneyStep = {
-  readonly date: YearMonth;
+  /**
+   * 1 か月で終わる出来事は start と end を同じにする (1 つの年月で出る)。
+   * 日まで出したいもの (誕生) は日付をそのまま書く。
+   */
+  readonly period: Period | YearMonthDay;
   readonly text: Localized<string>;
   readonly href?: string;
 };

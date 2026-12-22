@@ -1,3 +1,4 @@
+import { CARD_CLASS } from "@/components/layout/cardClass";
 import { PageShell } from "@/components/layout/PageShell";
 import { SkillIcon } from "@/components/skills/SkillIcon";
 import { ProfilePhoto } from "@/components/about/ProfilePhoto";
@@ -41,15 +42,15 @@ const STAGGER_MS = 60;
  * 上から数えたブロック番号を出現ディレイに直す。
  *
  * 他ページは一覧の 1 件ずつをずらしているが、このページの中身は一覧ではなく
- * 読みものなので、「写真 → 本文 → 各セクション」という大きな塊の単位で
+ * 読みものなので、「写真から本文まで → 各セクション」という大きな塊の単位で
  * 上から順に出す。段落や箇条書きまで 1 行ずつずらすと、読み始めるまで
  * 待たされる時間が長くなるため。
  */
 const revealDelay = (index: number) =>
   ({ "--reveal-delay": `${index * STAGGER_MS}ms` }) as React.CSSProperties;
 
-/** ABOUT.sections の通し番号の起点。写真ブロックと本文が先に来る。 */
-const SECTIONS_INDEX = 2;
+/** ABOUT.sections の通し番号の起点。写真から本文までのかたまりが先に来る。 */
+const SECTIONS_INDEX = 1;
 
 /*
  * revalidate は「あえて」書いていない。消さないこと。
@@ -79,30 +80,30 @@ export default async function AboutPage() {
     <PageShell>
       {/* 写真・名前・ハンドルは縦に積んで中央揃え。
           幅が広くても横並びにしないのは、横にすると写真も名前も
-          ページの中央から外れてしまうため。 */}
-      <div
-        className="reveal-rise flex flex-col items-center text-center"
-        style={revealDelay(0)}
-      >
-        <ProfilePhoto
-          photo={ABOUT.photo}
-          alt={t(ABOUT.photo.alt)}
-          expandLabel={t(DICT.aria.expandPhoto)}
-          closeLabel={t(DICT.aria.closePhoto)}
-        />
-        <h1 className="mt-6 text-2xl font-bold">{SITE.name}</h1>
-        {/* サイト内で外部リンクに使っているアクセント + hover で薄くする形。
+          ページの中央から外れてしまうため。
+          ここだけはカードで囲わず、背景の上にそのまま置く。左右の余白は下の
+          カードの内側と同じにして、本文の頭をカードの中の文字と揃える。 */}
+      <section className="reveal-rise px-4 sm:px-6" style={revealDelay(0)}>
+        <div className="flex flex-col items-center text-center">
+          <ProfilePhoto
+            photo={ABOUT.photo}
+            alt={t(ABOUT.photo.alt)}
+            expandLabel={t(DICT.aria.expandPhoto)}
+            closeLabel={t(DICT.aria.closePhoto)}
+          />
+          <h1 className="mt-6 text-2xl font-bold">{SITE.name}</h1>
+          {/* サイト内で外部リンクに使っているアクセント + hover で薄くする形。
             下線も残すのは、色だけだと名前の直下の 1 行が「肩書きの類」に
             見えてリンクだと気づかれないため。 */}
-        <a
-          href={SITE.handleUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-1 text-sm text-accent underline underline-offset-4 transition-opacity hover:opacity-70"
-        >
-          {SITE.handle}
-        </a>
-        {/* 幅で並べ方を変える。モバイルはラベルを値の上に積んで、写真・名前と
+          <a
+            href={SITE.handleUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1 text-sm text-accent underline underline-offset-4 transition-opacity hover:opacity-70"
+          >
+            {SITE.handle}
+          </a>
+          {/* 幅で並べ方を変える。モバイルはラベルを値の上に積んで、写真・名前と
             同じ中心線に乗せる ── 狭い幅で 2 カラムにすると、ラベル列に取られた
             分だけ値が折り返し、中心線も列の境目の分ずれる。md 以上はラベル列
             (auto) + 値列 (残り) に戻す。ラベルが伸びても値の頭が揃い、中央には
@@ -113,36 +114,32 @@ export default async function AboutPage() {
 
             折り返しを幅任せにしないので、値の改行はどちらの並びでもそのまま出す
             (whitespace-pre-line)。切れる位置はデータ側が決める。 */}
-        <dl className="mt-6 grid gap-y-4 text-sm leading-relaxed md:w-fit md:max-w-full md:grid-cols-[auto_1fr] md:gap-x-4 md:gap-y-2 md:text-left">
-          {ABOUT.facts.map((fact) => (
-            // md では contents にして、dt/dd を dl のグリッドに直接並べる。
-            <div key={fact.label.en} className="md:contents">
-              <dt className="text-muted-foreground md:whitespace-nowrap">
-                {t(fact.label)}
-              </dt>
-              <dd className="mt-1 whitespace-pre-line md:mt-0">
-                {t(fact.value)}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+          <dl className="mt-6 grid gap-y-4 text-sm leading-relaxed md:w-fit md:max-w-full md:grid-cols-[auto_1fr] md:gap-x-4 md:gap-y-2 md:text-left">
+            {ABOUT.facts.map((fact) => (
+              // md では contents にして、dt/dd を dl のグリッドに直接並べる。
+              <div key={fact.label.en} className="md:contents">
+                <dt className="text-muted-foreground md:whitespace-nowrap">
+                  {t(fact.label)}
+                </dt>
+                <dd className="mt-1 whitespace-pre-line md:mt-0">
+                  {t(fact.value)}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
 
-      {/* 本文だけ左右を少し内側に入れる。見出しや一覧と同じ幅で始まるより、
-          ひとこと分だけ引っ込んでいる方が「私からのコメント」として読める。 */}
-      <div
-        className="reveal-rise mt-10 space-y-4 px-4 leading-relaxed"
-        style={revealDelay(1)}
-      >
-        {ABOUT.paragraphs.map((paragraph) => (
-          <p key={paragraph.en}>{emphasize(t(paragraph))}</p>
-        ))}
-      </div>
+        <div className="mt-8 space-y-4 leading-relaxed">
+          {ABOUT.paragraphs.map((paragraph) => (
+            <p key={paragraph.en}>{emphasize(t(paragraph))}</p>
+          ))}
+        </div>
+      </section>
 
       {ABOUT.sections.map((section, index) => (
         <section
           key={section.label.en}
-          className="reveal-rise mt-16"
+          className={`reveal-rise ${index === 0 ? "mt-10" : "mt-5"} ${CARD_CLASS}`}
           style={revealDelay(SECTIONS_INDEX + index)}
         >
           <h2 className="text-lg font-bold">{t(section.label)}</h2>
@@ -160,7 +157,10 @@ export default async function AboutPage() {
         </section>
       ))}
 
-      <section className="reveal-rise mt-16" style={revealDelay(skillsIndex)}>
+      <section
+        className={`reveal-rise mt-5 ${CARD_CLASS}`}
+        style={revealDelay(skillsIndex)}
+      >
         <h2 className="text-lg font-bold">{t(DICT.about.skills)}</h2>
         <ul className="mt-4 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6">
           {skills.map((skill) => (
@@ -181,7 +181,10 @@ export default async function AboutPage() {
           取得に失敗したときや連携前はセクションごと出さない ──
           空の枠が残る方が「壊れている」ように見えるため。 */}
       {tracks.length > 0 && (
-        <section className="reveal-rise mt-16" style={revealDelay(tracksIndex)}>
+        <section
+          className={`reveal-rise mt-5 ${CARD_CLASS}`}
+          style={revealDelay(tracksIndex)}
+        >
           <h2 className="text-lg font-bold">{t(DICT.about.tracks)}</h2>
           <div className="mt-4">
             {/* ジャケットは 1 枚ずつずれて出る。その 1 枚目をセクション自身と
@@ -195,7 +198,10 @@ export default async function AboutPage() {
       )}
 
       {/* 締めに置く。ここまで読んだ人が次に取る行動なので最後が自然。 */}
-      <section className="reveal-rise mt-16" style={revealDelay(contactIndex)}>
+      <section
+        className={`reveal-rise mt-5 ${CARD_CLASS}`}
+        style={revealDelay(contactIndex)}
+      >
         <h2 className="text-lg font-bold">{t(ABOUT.contact.label)}</h2>
         <p className="mt-4 leading-relaxed">{t(ABOUT.contact.note)}</p>
         <a

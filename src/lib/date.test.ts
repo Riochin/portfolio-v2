@@ -8,6 +8,7 @@ import {
   formatDayPeriod,
   formatDuration,
   formatPeriod,
+  formatPeriodOrDay,
   formatYearMonth,
   formatYearMonthDay,
   periodEndKey,
@@ -138,5 +139,14 @@ describe("日単位の期間 (ハッカソン)", () => {
       p("2024-12", "2025-01"),
     );
     expect(toMonthPeriod("2026-05-18", null)).toEqual(p("2026-05", null));
+  });
+});
+
+describe("formatPeriodOrDay", () => {
+  it("日付はそのまま日まで、期間は formatPeriod と同じ形で出す", () => {
+    expect(formatPeriodOrDay("2005-05-23", "ja")).toBe("2005.05.23");
+    expect(formatPeriodOrDay({ start: "2024-04", end: null }, "ja")).toBe(
+      "2024.04 – 現在",
+    );
   });
 });
