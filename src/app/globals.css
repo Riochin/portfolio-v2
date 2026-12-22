@@ -393,7 +393,7 @@ html[data-vt="theme"] .chrome-toggle-out .theme-icon {
 
 /* --- 画像のモーフ ---
    ViewTransition の share="morph" が付ける .morph クラスを狙う。
-   Works の一覧タイル <-> 詳細 hero と、About のプロフィール写真の拡大が
+   Works の一覧タイル <-> 詳細 hero と、画像の拡大 (ExpandableImage) が
    これを共有していて、どこで押しても同じ速さ・同じ曲線で膨らむ。
    戻りは同じペアが逆向きに走るので、進む/戻る (閉じる) に別の指定は要らない
    (ブラウザの戻るボタンも同じ経路を通る)。
@@ -431,6 +431,31 @@ html:not([data-vt="theme"]) .site-header {
   z-index: 2;
   animation: none;
   backdrop-filter: blur(12px);
+}
+
+/* 画像の拡大 (ExpandableImage) は、切り抜いたサムネイルと全体の画像とで縦横比が
+   変わる。既定の height: auto だと絵が枠とずれるので、動いている枠いっぱいに
+   敷いてはみ出しを切る。比が同じペアでは何も変わらない。 */
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
+/* 開閉では全体の画像 (開くときは新、閉じるときは旧) だけを見せる。枠に合わせて
+   中央で切り抜かれるので、サムネイルの位置ではサムネイルと同じ絵になる。
+   2 枚を重ねると、切り抜きの倍率が違うぶん二重に写る。 */
+::view-transition-new(.morph-open),
+::view-transition-old(.morph-close) {
+  animation: none;
+  opacity: 1;
+}
+
+::view-transition-old(.morph-open),
+::view-transition-new(.morph-close) {
+  animation: none;
+  opacity: 0;
 }
 
 /* 拡大中のピクセル補間のアラを目立たせないための軽いブラー */
