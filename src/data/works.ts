@@ -223,6 +223,114 @@ export const WORKS = {
     },
   },
 
+  tidy: {
+    title: { ja: "Tidy", en: "Tidy" },
+    tagline: {
+      ja: "みんなのスマホがピースになる協力パズル",
+      en: "A co-op puzzle where everyone's phones become the pieces",
+    },
+    summary: [
+      {
+        ja: "スマホやタブレットの1台1台がピースになる、協力型のパズルゲームです。ばらばらの画面を正しく並べると、1枚の大きな絵や映像が完成します。",
+        en: "A co-op puzzle game where each phone or tablet is a piece. Arrange the scattered screens correctly and they complete one big picture or video.",
+      },
+      {
+        ja: "アプリのインストールは不要で、QRコードか4桁のコードを使ってブラウザからルームに参加できます。机の上などに端末を並べて複数人で遊ぶ前提で設計しました。",
+        en: "There's no app to install: players join a room in the browser with a QR code or a four-digit code. We designed it for a group to play with their devices laid out on a table or similar surface.",
+      },
+      {
+        ja: "隣に並べた2台の画面に指を置き、境目に向かってつまむと、正しく並んでいるかを判定するようになっています。また、絵は画面の実寸に合わせて表示されており、機種や大きさが違う端末が混ざっていても綺麗に映像や画像が繋がるようになっています。",
+        en: "Put your fingers on two screens placed side by side and pinch toward the seam, and the game checks whether they're placed correctly. The picture is drawn to each screen's physical size, so images and videos line up cleanly even across different models and sizes.",
+      },
+      {
+        ja: "ルームホストのブラウザで設定したパズルの完成形映像/画像を端末ごとに切り出してエンコードし、CloudflareのMoQ relayを通して各端末へ届けます。ルームの状態と時刻の基準はDurable Objectsで管理し、全端末の再生をそろえています。",
+        en: "The room host sets the finished video or picture, and their browser crops and encodes it for each device, then delivers it through Cloudflare's MoQ relay. Durable Objects manage the room state and the reference clock, keeping playback in sync across every device.",
+      },
+    ],
+    retro: [
+      {
+        ja: "念願のハックツハッカソンに出るということで、開催の4か月前から、同じコミュニティ（CA Tech Lounge）のメンバーに声をかけて（主に福岡旅行の）準備を始めていました。",
+        en: "I'd long wanted to enter a Hack'z hackathon, so four months ahead I reached out to people from the same community (CA Tech Lounge) and we started preparing (mostly for the trip to Fukuoka).",
+      },
+      {
+        ja: "もともと全員と交流があったのは自分で、フロントエンド、インフラ、バックエンドと、それぞれの強みも知っていました。だからこそ、全員がモチベーションを持てるアイデアと技術選定にたどり着くまで、ブレインストーミングとプロトタイピングを主導して繰り返しました。",
+        en: "I was the one who already knew everyone, along with their strengths in frontend, infrastructure, and backend. That's why I led round after round of brainstorming and prototyping until we reached an idea and a tech stack that everyone could be motivated by.",
+      },
+      {
+        ja: "アイデアが決まってからは、インフラ設計を主導してくれたメンバーやフロントエンド担当のメンバーから、独立したタスクをもらって進めました。最終日が近づくと、自分が中途半端に手を出さないほうが早く実装が終わると感じたので、全体を見ながらTopa'z（技術記事）を編集する役に回りました。メンバーが書いた下書きのAIっぽさを抜き、構成を整理するのが主な目的でしたが、その中でアプリ全体の構成や、それぞれのこだわりを学ぶことができました。",
+        en: "Once the idea was settled, I took on self-contained tasks from the teammate leading the infrastructure design and the one in charge of the frontend. As the final day approached, I felt the implementation would finish sooner if I didn't dabble in it, so I switched to editing our Topa'z write-up (a technical article) while keeping an eye on the whole. The main goal was to take the AI-sounding tone out of my teammates' drafts and tidy up the structure, but along the way I got to learn how the whole app fit together and what each of them had put care into.",
+      },
+      {
+        ja: "メンバーの中では技術的な経験が浅く、技術選定を思うようにリードすることはできませんでした。しかし、立ち止まってインプットする時間をとれたことで、自分で実装していない部分に関してもブラックボックスにせずに理解していくことができました。展示会や質問攻めタイムを通して多少説明することもでき、成長を実感する機会になりました。",
+        en: "I had less technical experience than my teammates and couldn't lead the technology choices the way I'd hoped. But taking the time to stop and learn let me understand even the parts I didn't build myself, instead of leaving them as black boxes. I also got to explain some of it at the exhibition and during the barrage of questions, which gave me a chance to feel how much I'd grown.",
+      },
+    ],
+    category: "hackathon",
+    hackathon: {
+      event: {
+        ja: "ハックツハッカソン ティラノカップ 2026",
+        en: "Hack'z Hackathon Tyranno Cup 2026",
+      },
+      teamSize: 4,
+      members: [
+        { github: "newt239" },
+        { github: "mono0218" },
+        { github: "urassh" },
+      ],
+      start: "2026-12-10",
+      end: "2026-12-20",
+    },
+    role: {
+      ja: "PM・フロントエンド・バックエンド",
+      en: "PM / Frontend / Backend",
+    },
+    stack: [
+      "typescript",
+      "react",
+      "hono",
+      "cloudflare",
+      "websocket",
+      "terraform",
+    ],
+    links: {
+      repo: "https://github.com/karaokebu/tidy",
+      demo: "https://tidy.stream",
+      article: "https://topaz.dev/projects/hfrb9cnbbybapssq",
+    },
+    image: {
+      src: "/works/tidy.webp",
+      width: 1200,
+      height: 750,
+      alt: {
+        ja: "Tidy のメインビジュアル。並べたスマホとタブレットに1枚の写真が映っている",
+        en: "Tidy key visual: one photo spread across phones and a tablet placed side by side",
+      },
+    },
+    awards: [
+      {
+        event: {
+          ja: "ハックツハッカソン ティラノカップ 2026",
+          en: "Hack'z Hackathon Tyranno Cup 2026",
+        },
+        prize: { ja: "最優秀賞", en: "Grand Prize" },
+        rank: "grand",
+        date: "2026-12",
+        day: "20",
+      },
+      {
+        event: {
+          ja: "ハックツハッカソン ティラノカップ 2026",
+          en: "Hack'z Hackathon Tyranno Cup 2026",
+        },
+        prize: { ja: "dip賞", en: "dip Award" },
+        rank: "sponsor",
+        sponsor: { ja: "ディップ", en: "dip" },
+        date: "2026-12",
+        day: "20",
+      },
+    ],
+  },
+
   yorido: {
     title: { ja: "Yorido", en: "Yorido" },
     tagline: {
