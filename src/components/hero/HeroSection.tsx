@@ -181,13 +181,13 @@ export function HeroSection({ labels }: { labels: HeroLabels }) {
 
             下 = テーマ切替 (下端からの浮き + h-16 の 4rem にひと呼吸 1rem)
                  + 間隔
-               = モバイル 4rem + 5rem + 2rem / md 3rem + 5rem + 3rem
+               = モバイル 4rem + 5rem + 2rem / rail 3rem + 5rem + 3rem
                = 11rem
             上 = 3.875rem (モバイルのヘッダー: py-4 + 行 1.875rem)
-                 ※ 挨拶文はブロックに重なるので数えない。md 以上はヘッダーも
+                 ※ 挨拶文はブロックに重なるので数えない。rail 以上はヘッダーも
                    無いので 0
 
-          下が厳しいので 11rem x 2 = 22rem。モバイルと md で同じ値になる。
+          下が厳しいので 11rem x 2 = 22rem。モバイルと rail で同じ値になる。
           以前は浮きが 2.5rem で、間隔の 3.5rem を About への導線 (行 1.5rem +
           間隔 2rem) が使っていた。導線はヒーローの下のプロフィールへ移し、
           空いたぶんでテーマ切替を浮かせた ── 合計を 11rem に保ったので、
@@ -196,13 +196,13 @@ export function HeroSection({ labels }: { labels: HeroLabels }) {
           short (縦 31rem 未満) だけは page 側が余白で居場所を作り、中央では
           なくその余白の中に据える。上下が非対称になるぶん倍を取らずに済み、
           天の余白を pt、地を pb とすると h <= --hero-h - 14.5rem - pt。
-          md 以上は pt が 0 なので 14.5rem、モバイルはヘッダーぶん 3.875rem を
+          rail 以上は pt が 0 なので 14.5rem、モバイルはヘッダーぶん 3.875rem を
           足して 18.5rem (端数は切り上げ)。
 
           ここに出てくる数はどれもブロック以外の高さなので、ブロックの比を
           16:9 から 4:3 へ変えても動かない。比が効くのは幅のほうで、幅で
           決まる高さ (w * 3/4) が予算を超えたときに初めて下の max-w が働く。 */}
-      <div className="relative w-full max-w-3xl [--hero-reserve:22rem] max-md:short:[--hero-reserve:18.5rem] md:short:[--hero-reserve:14.5rem]">
+      <div className="relative w-full max-w-3xl rail:max-w-[min(48rem,calc(86%-274px-3rem))] [--hero-reserve:22rem] max-rail:short:[--hero-reserve:18.5rem] rail:short:[--hero-reserve:14.5rem]">
         {/* aspect は幅からしか高さを決めないので、低い画面 (横向きの端末など) では
             ブロックだけで画面を越えてしまう。残り高さから逆算した幅で頭を押さえ、
             比を保ったまま縮ませる。max() は予算が尽きたときに幅が 0 や負に
@@ -241,6 +241,8 @@ export function HeroSection({ labels }: { labels: HeroLabels }) {
               オフセットを持たせると字だけが絵から浮いて「貼り付けた」ように
               見えるので、中心対称の淡いハロー 1 本だけにする。
               狭い幅ではブロックも小さいので、字を一回り落として左右に逃げを作り、
+              横向きの端末 (short) も絵が 256px まで縮むので、幅が md 以上でも
+              小さい字のままにする (2 行になると水平線に掛かる)。
               それでも入らなければ折り返させる (中央揃えなので 2 行でも崩れない)。
 
               ここに来る文はロケールによらず英語 (page.tsx の labels を参照)。
@@ -257,7 +259,7 @@ export function HeroSection({ labels }: { labels: HeroLabels }) {
           {!isExpanded && (
             <h1
               lang="en"
-              className="pointer-events-none absolute inset-x-0 bottom-0 top-[22%] z-10 grid place-items-center px-4 text-center text-xs font-medium tracking-[0.2em] text-white [text-shadow:0_0_12px_rgb(0_0_0/0.3)] md:text-sm"
+              className="pointer-events-none absolute inset-x-0 bottom-0 top-[22%] z-10 grid place-items-center px-4 text-center text-xs font-medium tracking-[0.2em] text-white [text-shadow:0_0_12px_rgb(0_0_0/0.3)] md:not-short:text-sm"
             >
               <Welcome text={labels.welcome} shown={shown} />
             </h1>

@@ -18,8 +18,8 @@ import { useEffect, useState } from "react";
  * 置くので、詳細を開いて閉じても、別ページから戻ってきても出ない。
  * 出し直すのはリロードしたときだけ)。
  *
- * 横の位置は、下に続くプロフィールと作品の列の右端に揃える (PageShell と
- * 同じ px-6 / md:pr-[18%])。PC で右の SNS アイコンの列 (right-[10%]) の
+ * 横の位置は、下に続くプロフィールと作品の列の右端に揃える (page.tsx の
+ * 列と同じ、中央の最大 48rem)。PC で右の SNS アイコンの列 (right-[7%]) の
  * 下に置くと、流れていく途中で固定のアイコンの上を通る。
  * 中央 (テーマ切替の下) に置かないのは、丸いボタンの付属物に見えて負けるため。
  *
@@ -50,7 +50,7 @@ export function ScrollCue() {
     // opacity がぶつからない。
     <div
       aria-hidden
-      className="pointer-events-none absolute bottom-6 right-6 text-muted-foreground/60 transition-opacity duration-500 ease-out short:hidden data-[gone]:opacity-0 motion-reduce:transition-none md:bottom-8 md:right-[18%]"
+      className="pointer-events-none absolute bottom-6 right-[max(1.5rem,calc(50%-24rem))] text-muted-foreground/60 transition-opacity duration-500 ease-out short:hidden data-[gone]:opacity-0 motion-reduce:transition-none rail:bottom-8 rail:right-[max(calc(50%-24rem),calc(7%+137px+1.5rem))]"
       data-gone={gone || undefined}
     >
       <div className="scroll-cue">

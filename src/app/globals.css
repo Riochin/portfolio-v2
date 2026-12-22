@@ -68,6 +68,12 @@
    本文の読みやすさとは別の都合 ── ヘッダー行の高さ (MobileMenu の HEADER_ROW)
    ── で決まっているため。 */
 @theme {
+  /* 左右の固定レール (ナビと SNS アイコン) を出す境目。下回るとハンバーガーの
+     メニューに畳む。md (48rem) から出していた頃は、768〜1023px で本文が左右から
+     挟まれて 415〜552px しか無く、畳んだスマホ並みに細かった。
+     使うのはレールの有無で決まるものだけ。本文の中の並べ方は sm / md のまま。 */
+  --breakpoint-rail: 64rem;
+
   --text-xs: 0.8125rem; /* 13px ← 12px。日付・技術チップ */
   --text-sm: 1rem; /* 16px ← 14px。補助テキスト・キャプション */
   --text-base: 1.125rem; /* 18px ← 16px。本文 (body が着る) */
@@ -315,7 +321,7 @@ html[data-vt="theme"]::view-transition-new(theme-icon) {
    必ずオーバーレイの幕引き (MobileMenu の fade = 0.28s) と重なる。幕がまだ
    濃いうちにボタンだけ先に消えると、フェードではなく「抜けた」ように見える。
    幕が引けるのを待ってから落とす。 */
-@media (width < 48rem) {
+@media (width < 64rem) {
   .chrome-toggle-out {
     animation-delay: 150ms;
   }
@@ -503,6 +509,8 @@ html:not([data-vt="theme"]) .site-header {
   margin-top: 2rem;
   font-size: 1rem;
   line-height: 1.9;
+  /* 裸の長い URL が 320px の画面で横にはみ出すので、入らないときだけ折る */
+  overflow-wrap: break-word;
 }
 
 /* 段落どうしの間隔。見出しの直後だけは詰める (下の隣接セレクタで戻す)。 */
