@@ -1,7 +1,7 @@
 import {
   CodeXml,
   FileText,
-  Globe,
+  Play,
   Presentation,
   type LucideIcon,
 } from "lucide-react";
@@ -22,7 +22,7 @@ const LINK_ORDER = [
  * 同じ形が 2 か所に出ると、どちらが作品のリンクか紛らわしいため。
  */
 const ICONS: Record<(typeof LINK_ORDER)[number], LucideIcon> = {
-  demo: Globe,
+  demo: Play,
   repo: CodeXml,
   article: FileText,
   slides: Presentation,
