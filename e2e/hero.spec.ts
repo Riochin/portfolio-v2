@@ -57,10 +57,15 @@ test.describe("狭い画面", () => {
 test("動きを減らす設定では静止画を出す", async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: "reduce" });
   const page = await context.newPage();
+  // 自前の context なので、fixtures の監視はこのページに届かない
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
   await page.goto("/ja");
   const hero = page.getByRole("button", { name: EXPAND });
   // 昼と夜の 2 枚を重ねて、テーマで片方を透かしている
   await expect(hero.locator('img[src="/hero-light.webp"]')).toBeVisible();
   await expect(hero.locator("canvas")).toHaveCount(0);
+  // サーバーと違う木から描き始めると、ハイドレーションの不一致 (#418) が出る
+  expect(pageErrors).toEqual([]);
   await context.close();
 });

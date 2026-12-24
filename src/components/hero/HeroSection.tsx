@@ -10,6 +10,7 @@ import {
 import { AnimatePresence, LayoutGroup, useReducedMotion } from "framer-motion";
 import { useTheme } from "next-themes";
 import { revealTransition } from "@/lib/motion";
+import { useHydrated } from "@/lib/useHydrated";
 import { HeroBlock } from "./HeroBlock";
 import { HeroFullscreen } from "./HeroFullscreen";
 import { ScrollCue } from "./ScrollCue";
@@ -114,7 +115,11 @@ export function HeroSection({ labels }: { labels: HeroLabels }) {
   const [snapshot, setSnapshot] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const captureRef = useRef<(() => string | null) | null>(null);
-  const prefersReducedMotion = useReducedMotion();
+  // useReducedMotion はハイドレーションの 1 回目から実際の設定を返すので、
+  // そのまま使うとサーバーの木 (無地) と食い違う。済むまでは null にしておく。
+  const hydrated = useHydrated();
+  const reducedMotion = useReducedMotion();
+  const prefersReducedMotion = hydrated ? reducedMotion : null;
   const supportsWebGL = useWebGLSupported();
   useFrozenViewportHeight();
   const { resolvedTheme } = useTheme();
