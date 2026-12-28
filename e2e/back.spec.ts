@@ -132,12 +132,12 @@ test("トップの年表から開いた作品の「ほかの作品も見る」�
 });
 
 /**
- * ブラウザの戻る・「記事一覧に戻る」で、記事の冒頭のカードが一覧のタイルへ
- * 縮む。記事を読み進めてカードが画面の外に出ていても動くことを確かめたいので、
+ * ブラウザの戻る・「記事一覧に戻る」で、記事の h1 が一覧のタイルの
+ * タイトルへ縮む。記事を読み進めて h1 が画面の外に出ていても動くことを確かめたいので、
  * 遷移の両側が揃ったか (group の大きさが変わるか) を直接見る。
  */
 for (const via of ["ブラウザの戻る", "記事一覧に戻る"]) {
-  test(`記事を読み進めてから${via}で、カードが一覧のタイルへモーフして元の位置に帰る`, async ({
+  test(`記事を読み進めてから${via}で、h1 がタイルのタイトルへモーフして元の位置に帰る`, async ({
     page,
   }) => {
     await page.addInitScript(() => {
@@ -173,7 +173,7 @@ for (const via of ["ブラウザの戻る", "記事一覧に戻る"]) {
     await page.waitForTimeout(1000);
     const y = await scrollY(page);
     expect(y).toBeGreaterThan(100);
-    const width = (await tile.locator("[data-vt-name]").boundingBox())!.width;
+    const width = (await tile.locator("[data-vt-class]").boundingBox())!.width;
 
     await tile.click();
     await expect(page).toHaveURL(/\/ja\/blog\/[^/]+$/);
@@ -232,3 +232,61 @@ for (const [list, tiles] of [
       .toBeLessThan(5);
   });
 }
+
+test("トップの最近書いた記事と記事のあいだで、行きも戻りもタイトルの文字がモーフする", async ({
+  page,
+}) => {
+  await withoutWebGL(page);
+  await page.addInitScript(() => {
+    const w = window as unknown as { __groups: string[] };
+    w.__groups = [];
+    const start = document.startViewTransition?.bind(document);
+    if (!start) return;
+    document.startViewTransition = ((update: () => Promise<void>) => {
+      const transition = start(update);
+      transition.ready.then(
+        () => {
+          for (const animation of document.getAnimations()) {
+            const effect = animation.effect as KeyframeEffect;
+            const widths = effect.getKeyframes().map((k) => k.width);
+            // 片側しか無い遷移では大きさが変わらない
+            if (
+              effect.pseudoElement?.startsWith("::view-transition-group(") &&
+              new Set(widths).size > 1
+            )
+              w.__groups.push(effect.pseudoElement);
+          }
+        },
+        () => {},
+      );
+      return transition;
+    }) as typeof document.startViewTransition;
+  });
+  const groups = () =>
+    page.evaluate(() => (window as unknown as { __groups: string[] }).__groups);
+
+  await page.goto("/ja");
+  const link = page.locator('main ol a[href^="/ja/blog/"]').first();
+  await link.scrollIntoViewIfNeeded();
+  await expect.poll(() => scrollY(page)).toBeGreaterThan(100);
+  const y = await scrollY(page);
+
+  await link.click();
+  await expect(page).toHaveURL(/\/ja\/blog\/[^/]+$/);
+  await expect
+    .poll(groups)
+    .toEqual([expect.stringMatching(/output-image-.*-title\)$/)]);
+
+  // 見出しが画面の外に出るまで読み進めてから戻る
+  await page.waitForTimeout(600);
+  await page.evaluate(() => window.scrollTo(0, 900));
+  await expect.poll(() => scrollY(page)).toBeGreaterThan(500);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/ja$/);
+  await expect
+    .poll(async () => (await groups()).at(-1))
+    .toBe("::view-transition-group(back-morph)");
+  await expect
+    .poll(async () => Math.abs((await scrollY(page)) - y))
+    .toBeLessThan(5);
+});

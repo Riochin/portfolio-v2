@@ -5,6 +5,8 @@ import { TileGrid } from "@/components/tiles/TileGrid";
 import type { OutputItem } from "@/lib/output/types";
 import { OutputTile } from "./OutputTile";
 
+const getImageSrc = (item: OutputItem) => item.thumbnail;
+
 /**
  * /output の一覧。並べ方と動きは TileGrid に任せ (Works と同じ)、
  * ここは登壇・記事のタイルを渡すだけ。
@@ -38,6 +40,7 @@ export function OutputGrid({
       renderTile={(item, { priority }) => (
         <OutputTile item={item} priority={priority} />
       )}
+      getImageSrc={getImageSrc}
       moreLabel={moreLabel}
       lessLabel={lessLabel}
       priorityCount={priorityCount}

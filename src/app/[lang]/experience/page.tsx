@@ -6,12 +6,10 @@ import { formatPeriod } from "@/lib/date";
 import { DICT } from "@/lib/i18n/dictionary";
 import { buildPageMetadata } from "@/lib/i18n/metadata";
 import { getT } from "@/lib/i18n/server";
+import { revealAt } from "@/lib/motion";
 
 export const generateMetadata = () =>
   buildPageMetadata({ path: "/experience", title: DICT.pages.experience });
-
-/** 1 件ごとの出現ディレイ。Works / Output の一覧と同じ間隔。 */
-const STAGGER_MS = 60;
 
 export default async function ExperiencePage() {
   const { locale, t } = await getT();
@@ -35,16 +33,24 @@ export default async function ExperiencePage() {
 
       {/* 中身の見出しは「経歴」。Works の「個人で開発した作品」や Output の
           「登壇資料」と同じ h2 の作りで、トップの経歴とも同じ言葉にそろえる。
-          年はその下の小見出し (h3) に下げ、数字だけの見出しが「経歴」と
-          同じ強さで並ばないよう、一段小さく薄くする。 */}
-      <section>
+          年はその下の小見出し (h3) に下げる。カードの見出しに埋もれない
+          大きさにする代わりに、「経歴」と張り合わないよう色を薄くする。
+
+          幅があれば年を左の列に出し、スクロール中も残す (sticky)。
+          切り替えの 42rem は、年の列 5rem + カードが横並びを保てる 37rem。
+          これより狭いときに列を分けると、カードが細くなって写真が上に
+          回ってしまうので、年はカードの上に置く。 */}
+      <section className="@container">
         <h2 className="text-lg font-bold">{t(DICT.experience.heading)}</h2>
         {years.map((group, groupIndex) => (
           <section
             key={group.year}
-            className={groupIndex === 0 ? "mt-6" : "mt-12"}
+            className={`@[42rem]:grid @[42rem]:grid-cols-[5rem_minmax(0,1fr)] ${
+              groupIndex === 0 ? "mt-6" : "mt-12"
+            }`}
           >
-            <h3 className="font-bold tabular-nums text-muted-foreground">
+            {/* top は rail 未満だけ固定ヘッダーの分を足す (PageShell と同じ事情)。 */}
+            <h3 className="text-xl font-bold tabular-nums text-muted-foreground @[42rem]:sticky @[42rem]:top-24 @[42rem]:self-start rail:@[42rem]:top-16">
               {group.year}
             </h3>
             {/* 写真はカードの左端まで裁ち落とす。カード側に padding を持たせず、
@@ -53,18 +59,14 @@ export default async function ExperiencePage() {
               揃えていたが、写真の無いカードまで一番高いカードに引き伸ばされ、
               中身に対して間延びして見えたためやめた。
               写真のあるカードは写真が高さいっぱいに伸びるので余白は出ない。 */}
-            <ul className="mt-4 space-y-5">
+            <ul className="mt-4 space-y-5 @[42rem]:mt-0">
               {group.experiences.map((exp, index) => (
                 <li
                   key={exp.slug}
                   className={`reveal-rise @container relative overflow-hidden rounded-xl bg-surface ${
                     exp.image ? "@[37rem]:min-h-44" : ""
                   }`}
-                  style={
-                    {
-                      "--reveal-delay": `${(revealOffsets[groupIndex] + index) * STAGGER_MS}ms`,
-                    } as React.CSSProperties
-                  }
+                  style={revealAt(revealOffsets[groupIndex] + index)}
                 >
                   {/* sm 以上では写真をレイアウトから外す (absolute)。
                     フローに置くと写真の「本来の高さ」(縦長の原寸だと幅 176px で
@@ -77,11 +79,10 @@ export default async function ExperiencePage() {
                     狭い幅では横並びだと本文が潰れるので、フローのまま上に敷く。
 
                     判定はビューポートではなくカード自身の幅で行う (@container)。
-                    本文カラムは md 以上で固定レールに挟まれるので、幅 768px の
-                    画面ではカードが 415px しか無い ── スマホより狭い。sm:
-                    (ビューポート 640px) で切り替えていた頃は、そこでも横並びの
-                    ままになり、176px の写真を引くと本文に 207px しか残らず
-                    見出しが折れていた。37rem = 592px は sm: で切り替わっていた
+                    本文カラムは rail 以上で固定レールに挟まれて細くなるので、
+                    幅 1024px の画面のカードは 553px で、1023px より狭い。
+                    ビューポートで切り替えると、この逆転を拾えない。
+                    37rem = 592px は sm: で切り替わっていた
                     瞬間のカラム幅 (640 - px-6 の 48) で、閾値は変えていない。 */}
                   {exp.image && (
                     <ExpandableImage
@@ -89,7 +90,7 @@ export default async function ExperiencePage() {
                       alt={t(exp.image.alt)}
                       expandLabel={`${t(exp.image.alt)} (${t(DICT.aria.expandImage)})`}
                       closeLabel={t(DICT.aria.closePhoto)}
-                      sizes="(min-width: 1096px) 176px, (min-width: 768px) 100vw, (min-width: 640px) 176px, 100vw"
+                      sizes="(min-width: 1096px) 176px, (min-width: 1024px) 100vw, (min-width: 640px) 176px, 100vw"
                       // 1 件目だけ先読みする。next/image の既定は lazy で、
                       // 画面に映っているカードまで遅延にすると写真が後乗せに
                       // なり、リロードのたびに読み込み直しているように見える。

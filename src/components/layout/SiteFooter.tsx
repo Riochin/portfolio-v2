@@ -8,7 +8,7 @@ import { getT } from "@/lib/i18n/server";
  * モバイル専用のフッター。
  *
  * PC は左レール (ワードマーク・ナビ・JP/EN・テーマ・©) と右レール (SNS) が
- * 画面端に出しっぱなしなので、同じものを下にも置くと二重になる。md 以上で
+ * 画面端に出しっぱなしなので、同じものを下にも置くと二重になる。rail 以上で
  * 畳んでいるのはそのため。
  *
  * 逆にモバイルでは、その両レールがまるごとハンバーガーの中に入っている。
@@ -25,7 +25,7 @@ export async function SiteFooter() {
   const { locale, t } = await getT();
 
   return (
-    <footer className="flex flex-col items-center gap-6 border-t border-border px-6 pb-10 pt-8 md:hidden">
+    <footer className="flex flex-col items-center gap-6 border-t border-border px-6 pb-10 pt-8 rail:hidden">
       <SocialLinks direction="row" />
       <LanguageSwitcher
         locale={locale}

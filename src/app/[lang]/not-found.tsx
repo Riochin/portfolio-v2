@@ -4,12 +4,7 @@ import { PageShell } from "@/components/layout/PageShell";
 import { DICT } from "@/lib/i18n/dictionary";
 import { localePath } from "@/lib/i18n/paths";
 import { getT } from "@/lib/i18n/server";
-
-/** 1 ブロックごとの出現ディレイ。About と同じ間隔。 */
-const STAGGER_MS = 60;
-
-const revealDelay = (index: number) =>
-  ({ "--reveal-delay": `${index * STAGGER_MS}ms` }) as React.CSSProperties;
+import { revealAt } from "@/lib/motion";
 
 /**
  * 見つからなかったときの画面。
@@ -32,7 +27,7 @@ export default async function NotFound() {
 
   return (
     <PageShell>
-      <div className="reveal-rise" style={revealDelay(0)}>
+      <div className="reveal-rise" style={revealAt(0)}>
         {/* 「404」は出さない。番号を知っている人には要らないし、知らない人には
             意味が無い。何が起きたかは下の一文が全部言っている。 */}
         <h1 className="text-2xl font-bold">{t(DICT.notFound.title)}</h1>
@@ -45,7 +40,7 @@ export default async function NotFound() {
           サイト内で既に押される面として通っている形なので、新しい語彙を
           増やさない。DetailPager の PAGER_BACK_LINK は詳細ページの
           幅いっぱいのページャ用なので、ここでは使わない。 */}
-      <div className="reveal-rise mt-10" style={revealDelay(1)}>
+      <div className="reveal-rise mt-10" style={revealAt(1)}>
         <Link
           href={localePath(locale, "/")}
           className="inline-flex items-center gap-1.5 rounded-xl border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"

@@ -10,6 +10,7 @@ import { getTopTracks } from "@/lib/spotify";
 import { DICT } from "@/lib/i18n/dictionary";
 import { buildPageMetadata } from "@/lib/i18n/metadata";
 import { getT } from "@/lib/i18n/server";
+import { revealAt } from "@/lib/motion";
 
 export const generateMetadata = () =>
   buildPageMetadata({ path: "/about", title: DICT.pages.about });
@@ -35,19 +36,14 @@ function emphasize(text: string) {
   );
 }
 
-/** 1 ブロックごとの出現ディレイ。Works / Output / Experience の一覧と同じ間隔。 */
-const STAGGER_MS = 60;
-
-/**
- * 上から数えたブロック番号を出現ディレイに直す。
+/*
+ * 出現の順番 (revealAt) について。
  *
  * 他ページは一覧の 1 件ずつをずらしているが、このページの中身は一覧ではなく
  * 読みものなので、「写真から本文まで → 各セクション」という大きな塊の単位で
  * 上から順に出す。段落や箇条書きまで 1 行ずつずらすと、読み始めるまで
  * 待たされる時間が長くなるため。
  */
-const revealDelay = (index: number) =>
-  ({ "--reveal-delay": `${index * STAGGER_MS}ms` }) as React.CSSProperties;
 
 /** ABOUT.sections の通し番号の起点。写真から本文までのかたまりが先に来る。 */
 const SECTIONS_INDEX = 1;
@@ -83,7 +79,7 @@ export default async function AboutPage() {
           ページの中央から外れてしまうため。
           ここだけはカードで囲わず、背景の上にそのまま置く。左右の余白は下の
           カードの内側と同じにして、本文の頭をカードの中の文字と揃える。 */}
-      <section className="reveal-rise px-4 sm:px-6" style={revealDelay(0)}>
+      <section className="reveal-rise px-4 sm:px-6" style={revealAt(0)}>
         <div className="flex flex-col items-center text-center">
           <ProfilePhoto
             photo={ABOUT.photo}
@@ -140,7 +136,7 @@ export default async function AboutPage() {
         <section
           key={section.label.en}
           className={`reveal-rise ${index === 0 ? "mt-10" : "mt-5"} ${CARD_CLASS}`}
-          style={revealDelay(SECTIONS_INDEX + index)}
+          style={revealAt(SECTIONS_INDEX + index)}
         >
           <h2 className="text-lg font-bold">{t(section.label)}</h2>
           {/* 中黒の箇条書きは Experience のハイライトと同じ作りに揃える。 */}
@@ -159,7 +155,7 @@ export default async function AboutPage() {
 
       <section
         className={`reveal-rise mt-5 ${CARD_CLASS}`}
-        style={revealDelay(skillsIndex)}
+        style={revealAt(skillsIndex)}
       >
         <h2 className="text-lg font-bold">{t(DICT.about.skills)}</h2>
         <ul className="mt-4 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6">
@@ -183,16 +179,13 @@ export default async function AboutPage() {
       {tracks.length > 0 && (
         <section
           className={`reveal-rise mt-5 ${CARD_CLASS}`}
-          style={revealDelay(tracksIndex)}
+          style={revealAt(tracksIndex)}
         >
           <h2 className="text-lg font-bold">{t(DICT.about.tracks)}</h2>
           <div className="mt-4">
             {/* ジャケットは 1 枚ずつずれて出る。その 1 枚目をセクション自身と
                 同時に出したいので、ここまでの通し番号を起点として渡す。 */}
-            <TrackGrid
-              tracks={tracks}
-              startDelayMs={tracksIndex * STAGGER_MS}
-            />
+            <TrackGrid tracks={tracks} startIndex={tracksIndex} />
           </div>
         </section>
       )}
@@ -200,7 +193,7 @@ export default async function AboutPage() {
       {/* 締めに置く。ここまで読んだ人が次に取る行動なので最後が自然。 */}
       <section
         className={`reveal-rise mt-5 ${CARD_CLASS}`}
-        style={revealDelay(contactIndex)}
+        style={revealAt(contactIndex)}
       >
         <h2 className="text-lg font-bold">{t(ABOUT.contact.label)}</h2>
         <p className="mt-4 leading-relaxed">{t(ABOUT.contact.note)}</p>

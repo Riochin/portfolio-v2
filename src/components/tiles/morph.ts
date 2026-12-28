@@ -25,3 +25,11 @@ export const MORPH_SHARE = {
   [LIST_OPEN_TRANSITION_TYPE]: "none",
   default: "morph",
 } satisfies ViewTransitionClass;
+
+/** 文字のモーフ (MorphText) の view-transition-class。見た目は globals.css。 */
+export const TEXT_MORPH_CLASS = "morph-text";
+
+export const TEXT_MORPH_SHARE = {
+  ...MORPH_SHARE,
+  default: TEXT_MORPH_CLASS,
+} satisfies ViewTransitionClass;

@@ -73,7 +73,7 @@ export async function SiteChrome() {
         }
       />
       {/* SNS アイコンは全ページ共通で右端の同じ位置に置く */}
-      <div className="fixed right-[10%] top-1/2 z-30 hidden -translate-y-1/2 md:block">
+      <div className="fixed right-[7%] top-1/2 z-30 hidden -translate-y-1/2 rail:block">
         <SocialLinks />
       </div>
       {/* 左レール。2 つのことをしている。
@@ -98,19 +98,13 @@ export async function SiteChrome() {
              「About me」のピルは左の角丸と余白を失い、ワードマークは R の
              入りと v の払いが落ちる。余白は透明なので見た目には出ない。
 
-          3) 横は本文との隙間を確保する。隙間 = 0.18 x 幅 - --rail-w で、
-             本文の左端 (PageShell の md:pl-[28%]) とこのレールの右端
-             (10% + レール幅) の差。md の下限 768px でちょうど 1px しかなく、
-             ワードマーク (font-logo) の字形が少し変わるだけで食い込む。
-             幅が足りないときだけ左へ逃がす。交点は 894px で、そこから上では
-             10% - --rail-pad が選ばれる ── left から余白ぶんを引き戻して
-             いるので、ワードマークの左端は今までどおり画面の 10% に来る。
-             隙間は 2) の余白を含めない字送り幅どうしで測る。余白は透明で、
-             そこへはみ出しているのは筆先の 1.5px だけなので、目に見える
-             間合いは字送り幅で数えたほうが実態に合う。
-             --rail-w はワードマーク (text-4xl) が決めている実測値。
-             字の大きさを変えたら --rail-w を測り直す。 */}
-      <div className="fixed inset-y-0 left-[min(calc(10%-var(--rail-pad)),calc(28%-var(--rail-w)-var(--rail-pad)-1.5rem))] z-30 hidden w-max overflow-y-auto overscroll-contain px-[var(--rail-pad)] [--rail-pad:1rem] [--rail-w:137px] md:block">
+          3) 横はワードマークの左端を画面の 7% に置く (left から余白ぶんを
+             引き戻している)。レールの幅はワードマーク (text-4xl) が決めていて
+             実測 137px。本文の左端 (PageShell の rail:pl-[28%]) との隙間は
+             0.21 x 幅 - 137px で、rail の下限 1024px で 78px。
+             トップの列の幅 (page.tsx と HeroSection の rail:max-w) もこの 7% と
+             137px から出しているので、どちらかを変えたら対で直す。 */}
+      <div className="fixed inset-y-0 left-[calc(7%-var(--rail-pad))] z-30 hidden w-max overflow-y-auto overscroll-contain px-[var(--rail-pad)] [--rail-pad:1rem] rail:block">
         <div className="flex min-h-full flex-col justify-center gap-16">
           <SideNav
             items={items}

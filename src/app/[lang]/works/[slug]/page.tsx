@@ -138,12 +138,17 @@ export default async function WorkDetailPage({
             ),
         )}
 
-        {/* イベント・メンバー・担当・期間。技術スタックや受賞歴と同じ見出しで並べる。 */}
+        {/* イベント・チーム・担当・期間。技術スタックや受賞歴と同じ見出しで並べる。 */}
         {workFacts(work, locale, t).map((fact) => (
           <section key={fact.key} className="mt-8">
             <h2 className={LABEL_HEADING}>{fact.label}</h2>
-            {fact.members ? (
-              <TeamMembers members={fact.members} />
+            {fact.team ? (
+              <>
+                {fact.team.name && <p className="mt-2">{fact.team.name}</p>}
+                {fact.team.members.length > 0 && (
+                  <TeamMembers members={fact.team.members} />
+                )}
+              </>
             ) : (
               <p className="mt-2">{fact.value}</p>
             )}

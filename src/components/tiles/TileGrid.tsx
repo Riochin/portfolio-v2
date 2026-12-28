@@ -1,10 +1,9 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
+import { revealAt } from "@/lib/motion";
 import { useCollapseMotion } from "@/lib/useCollapseMotion";
-
-/** 1 件ごとの出現ディレイ。DOM 順 = 左上から右下の順になる。 */
-const STAGGER_MS = 60;
+import { usePreloadTileImages } from "./usePreloadTileImages";
 
 /**
  * 折り畳まずに出す件数 (2 列以上)。
@@ -25,6 +24,12 @@ const PREVIEW_COUNT = 5;
  * ハイドレーションの瞬間に 5 件が 3 件へ縮む瞬きが出る。
  */
 const MOBILE_PREVIEW_COUNT = 3;
+
+/** いまの画面幅で、畳んだときに残る件数。 */
+const previewCountNow = () =>
+  window.matchMedia("(width < 40rem)").matches
+    ? MOBILE_PREVIEW_COUNT
+    : PREVIEW_COUNT;
 
 /**
  * 「もっとみる」を開いているかをセクションごとに控えておく場所。
@@ -52,6 +57,7 @@ export function TileGrid<T>({
   items,
   getKey,
   renderTile,
+  getImageSrc,
   moreLabel,
   lessLabel,
   priorityCount = 0,
@@ -62,6 +68,8 @@ export function TileGrid<T>({
   items: readonly T[];
   getKey: (item: T) => string;
   renderTile: (item: T, options: { priority: boolean }) => ReactNode;
+  /** タイルに敷く写真。畳んだぶんを先に読むのに使う。 */
+  getImageSrc: (item: T) => string | undefined;
   moreLabel: string;
   lessLabel: string;
   /**
@@ -83,23 +91,31 @@ export function TileGrid<T>({
   const [expanded, setExpanded] = useState(
     () => expandedBySection.get(sectionKey) ?? false,
   );
+  // 開いたまま戻ってきた回と、いま押して開いた回を見分ける。
+  // 上から降ろすのは押して開いたときだけ。
+  const [openedByClick, setOpenedByClick] = useState(false);
   // 畳む側だけ手順を付ける (消えるぶんが薄くなる -> 畳む -> 入ってきたぶんが
   // 降りる)。視点をボタンに固定するのもこの中。
   const buttonRef = useRef<HTMLButtonElement>(null);
   const collapse = useCollapseMotion(buttonRef);
+  usePreloadTileImages({
+    buttonRef,
+    enabled: !expanded,
+    items,
+    getKeepCount: previewCountNow,
+    getImageSrc,
+  });
   const toggle = () => {
     if (!expanded) {
-      // 開く側は今までどおり。1 件ずつ reveal-rise で出す手応えを残す。
+      // 開く側は 1 件ずつ上から降ろす (reveal-fall)。
       expandedBySection.set(sectionKey, true);
+      setOpenedByClick(true);
       setExpanded(true);
       return;
     }
     // 1 列では 3 件しか残らない (4 件目以降は max-sm:hidden で伏せる)。
     // どこから先が消えるかは押した時点の幅で決まる。
-    const keepCount = window.matchMedia("(width < 40rem)").matches
-      ? MOBILE_PREVIEW_COUNT
-      : PREVIEW_COUNT;
-    collapse(keepCount, () => {
+    collapse(previewCountNow(), () => {
       expandedBySection.set(sectionKey, false);
       setExpanded(false);
     });
@@ -122,17 +138,25 @@ export function TileGrid<T>({
     collapsibleWide && !expanded ? items.slice(0, PREVIEW_COUNT) : items;
 
   // 「もっとみる」で現れたぶんは、その中での順番でずらす。
-  // 通し番号のままだと 7 件目が 360ms 待ってから出てきて、押した手応えが鈍る。
+  // 通し番号のままだと 7 件目が 6 件ぶん待ってから出てきて、押した手応えが鈍る。
   const revealFrom = expanded ? PREVIEW_COUNT : 0;
 
   // 戻ってきたときは、最初から画面に在った分の出現アニメを流さない。
   // 流すとモーフの相手のタイルが opacity 0 から始まり、詳細の画像が
   // 「行き先で消えている」ことになって、拡大が縮小に見えず一度消える。
-  // 「もっとみる」で後から現れる分は、押した手応えとして今までどおり出す。
-  const revealClass = (index: number) =>
+  const mountClass = (index: number) =>
     returning && index < (mountedExpanded ? items.length : PREVIEW_COUNT)
       ? ""
       : "reveal-rise";
+
+  // 押して現れる分は、戻ってきた回でも必ず動かす。
+  const revealClass = (index: number) => {
+    if (!openedByClick || index < MOBILE_PREVIEW_COUNT)
+      return mountClass(index);
+    return index < PREVIEW_COUNT
+      ? `${mountClass(index)} reveal-fall-narrow`
+      : "reveal-fall";
+  };
 
   // 畳んでいるあいだ、1 列では 4 件目以降を伏せる。
   const hiddenWhenNarrow = (index: number) =>
@@ -144,11 +168,13 @@ export function TileGrid<T>({
         <li
           key={getKey(item)}
           className={`group ${revealClass(index)} ${hiddenWhenNarrow(index)}`}
-          style={
-            {
-              "--reveal-delay": `${Math.max(0, index - revealFrom) * STAGGER_MS}ms`,
-            } as React.CSSProperties
-          }
+          style={revealAt(
+            Math.max(0, index - revealFrom),
+            // 1 列では 4 件目から現れるので、そこから数え直す。
+            openedByClick
+              ? Math.max(0, index - MOBILE_PREVIEW_COUNT)
+              : undefined,
+          )}
         >
           {renderTile(item, { priority: index < priorityCount })}
         </li>
@@ -159,15 +185,16 @@ export function TileGrid<T>({
             タイルと同じ大きさの面になる。 */}
       {collapsible && (
         <li
-          className={`${returning ? "" : "reveal-rise"} ${collapsibleWide ? "" : "sm:hidden"}`}
-          style={
-            {
-              "--reveal-delay": `${Math.max(0, visible.length - revealFrom) * STAGGER_MS}ms`,
-              // 1 列では前に並ぶ枚数が 1 段少ないので、待つ長さもその分短い
-              // (globals.css の reveal-rise が幅で読み分ける)。
-              "--reveal-delay-sm": `${Math.max(0, (expanded ? visible.length : MOBILE_PREVIEW_COUNT) - revealFrom) * STAGGER_MS}ms`,
-            } as React.CSSProperties
-          }
+          className={`${returning || openedByClick ? "" : "reveal-rise"} ${collapsibleWide ? "" : "sm:hidden"}`}
+          style={revealAt(
+            Math.max(0, visible.length - revealFrom),
+            // 1 列では前に並ぶ枚数が 1 段少ないので、待つ長さもその分短い
+            // (globals.css の reveal-rise が幅で読み分ける)。
+            Math.max(
+              0,
+              (expanded ? visible.length : MOBILE_PREVIEW_COUNT) - revealFrom,
+            ),
+          )}
         >
           <button
             ref={buttonRef}

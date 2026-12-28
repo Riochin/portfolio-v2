@@ -71,6 +71,8 @@ export type Hackathon = {
   readonly event: Localized<string>;
   /** 自分を含む人数。サイトには出さず、members の書きすぎを確かめるのに使う。 */
   readonly teamSize: number;
+  /** チーム名。固有名詞なので両言語で同じ表記を出す。無ければ出さない。 */
+  readonly teamName?: string;
   /**
    * 一緒に作った人 (自分は含めない)。載せてよいと言ってくれた人だけを書くので、
    * 人数は teamSize と合わなくてよい。

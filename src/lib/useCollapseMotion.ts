@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type RefObject } from "react";
+import { EASE_OUT_CUBIC } from "./motion";
 import { useCollapseAnchor } from "./useCollapseAnchor";
 
 /**
@@ -15,18 +16,15 @@ const FADE_OUT_EASING = "cubic-bezier(0.4, 0, 1, 1)";
 /**
  * 残ったカードが降ってくる尺。
  *
- * 入場 (globals.css の reveal-rise = 400ms / stagger 60ms) より詰めてある。
+ * 入場 (globals.css の reveal-rise) より詰めてある。
  * あちらは「これから読むものが並ぶ」ので溜めがあってよいが、こちらは畳んだ
  * 結果の後始末なので、同じ長さだと閉じ切るまでが重い。
  */
 const FALL_MS = 280;
 const FALL_STAGGER_MS = 40;
 
-/** 降ってくる高さ。reveal-rise と同じにして、動きの語彙を揃える。 */
+/** 降ってくる高さ。曲線とともに reveal-rise と同じにして、動きの語彙を揃える。 */
 const FALL_DISTANCE = 20;
-
-/** reveal-rise と同じ easeOutCubic。 */
-const FALL_EASING = "cubic-bezier(0.33, 1, 0.68, 1)";
 
 /** 薄くしたカード 1 枚。畳んだあと跡を消すために控えておく。 */
 type Faded = { el: HTMLElement; animation: Animation };
@@ -62,7 +60,7 @@ function tilesOf(list: Element, buttonItem: Element) {
  * 見えていたカードが一度消えて落ちてくるだけの無駄な瞬きになるので、
  * 押す前に画面外だったものに限る。両方混ざっていれば混ざったぶんだけ降りる。
  *
- * 開く側は何も足さない。あちらは今までどおり reveal-rise が 1 件ずつ出す。
+ * 開く側はここでは扱わない。globals.css の reveal-fall が 1 件ずつ降ろす。
  *
  * 使い方:
  *
@@ -103,7 +101,7 @@ export function useCollapseMotion(ref: RefObject<HTMLElement | null>) {
         {
           duration: FALL_MS,
           delay: index * FALL_STAGGER_MS,
-          easing: FALL_EASING,
+          easing: EASE_OUT_CUBIC,
           // 待っているあいだは伏せておく。reveal-rise の backwards と同じ。
           fill: "backwards",
         },

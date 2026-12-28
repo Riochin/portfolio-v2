@@ -5,12 +5,15 @@ import { DICT } from "@/lib/i18n/dictionary";
 import type { Translator } from "@/lib/i18n/types";
 
 export type WorkFact = {
-  readonly key: "event" | "members" | "role" | "period";
+  readonly key: "event" | "team" | "role" | "period";
   readonly label: string;
   /** `[文字](https://…)` の形のリンクを含むことがある (lib/inline-links.ts)。 */
   readonly value: string;
-  /** key が members のときだけ持つ。画面ではアイコン付きの一覧で出す。 */
-  readonly members?: readonly TeamMember[];
+  /** key が team のときだけ持つ。画面ではチーム名の下にアイコン付きの一覧を出す。 */
+  readonly team?: {
+    readonly name?: string;
+    readonly members: readonly TeamMember[];
+  };
 };
 
 const memberText = (member: TeamMember) =>
@@ -21,11 +24,11 @@ const memberText = (member: TeamMember) =>
 /**
  * 詳細ページで技術スタックや受賞歴と同じ見出しで並べる、作品の基本情報。
  *
- * ハッカソン: イベント / メンバー / 担当 / 期間 (日単位と長さ)
+ * ハッカソン: イベント / チーム (名前とメンバー) / 担当 / 期間 (日単位と長さ)
  * 個人開発:   期間 (月単位)
  *
- * メンバーや担当が無い作品は、その欄を出さない。詳細ページと Markdown 出力が
- * 同じ並びになるよう、ここで組み立てる。
+ * チーム名もメンバーも無い作品や、担当が無い作品は、その欄を出さない。
+ * 詳細ページと Markdown 出力が同じ並びになるよう、ここで組み立てる。
  */
 export function workFacts(
   work: Work,
@@ -40,17 +43,21 @@ export function workFacts(
   if (work.category === "personal") {
     return [fact("period", formatPeriod(work.period, locale))];
   }
-  const { event, members, start, end } = work.hackathon;
+  const { event, teamName, members = [], start, end } = work.hackathon;
+  const memberList = members
+    .map(memberText)
+    .join(locale === "ja" ? "・" : ", ");
   return [
     fact("event", t(event)),
-    ...(members?.length
+    ...(teamName || memberList
       ? [
           {
+            // 空行で分けて、Markdown でも名前とメンバーを別の段落にする。
             ...fact(
-              "members",
-              members.map(memberText).join(locale === "ja" ? "・" : ", "),
+              "team",
+              [teamName, memberList].filter(Boolean).join("\n\n"),
             ),
-            members,
+            team: { name: teamName, members },
           },
         ]
       : []),
