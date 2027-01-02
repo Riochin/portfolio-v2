@@ -31,7 +31,7 @@ export function SocialLinks({
 }) {
   return (
     <ul
-      className={`flex gap-6 ${direction === "column" ? "flex-col" : "flex-row"}`}
+      className={`flex gap-[24px] ${direction === "column" ? "flex-col" : "flex-row flex-wrap justify-center"}`}
     >
       {/* as const で literal 型に潰れると省略した brandDark が型に出てこないので、
           ここで SocialLink として受け直す。 */}
@@ -55,8 +55,9 @@ export function SocialLinks({
                 }
                 /* アイコンは 30px。見た目を変えずに当たり判定だけ 44x44 へ
                  広げる (透明な擬似要素なので矩形も並びも動かない)。
-                 gap-6 (24px) から 7px x 2 を引いて 10px 残るので、隣どうしの
-                 判定は重ならない。 */
+                 間隔の 24px から 7px x 2 を引いて 10px 残るので、隣どうしの
+                 判定は重ならない。アイコンが px なので間隔も px にしてある
+                 (rem だと端末の文字を大きくしたとき横にはみ出す)。 */
                 className="group relative block text-foreground before:absolute before:-inset-[7px] before:content-['']"
               >
                 {/* fill を currentColor から差し替えるので、色の変化は svg 側で受ける。

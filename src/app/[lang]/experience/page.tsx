@@ -122,7 +122,9 @@ export default async function ExperiencePage() {
                           <span aria-hidden className="text-accent">
                             ·
                           </span>
-                          <span>{t(highlight)}</span>
+                          <span className="min-w-0 break-words">
+                            {t(highlight)}
+                          </span>
                         </li>
                       ))}
                     </ul>

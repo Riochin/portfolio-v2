@@ -12,7 +12,7 @@ export type MenuLabels = {
   readonly mainNav: string;
 };
 
-/* ヘッダー行の高さ。ワードマーク (font-logo / text-3xl / leading-none) の
+/* ヘッダー行の高さ。ワードマーク (font-logo / 1.875rem / leading-none) の
    行送りと同じ 1.875rem に固定し、オーバーレイ側の余白もこれに合わせる。
    こうしておくと開閉でアイコンの天地が動かない。 */
 const HEADER_ROW = "flex h-[1.875rem] items-center";
@@ -83,7 +83,8 @@ export function MobileMenu({
                 align="center"
               />
               {/* ナビを中央に据えたので、残りの行も中央に揃える */}
-              <div className="flex justify-center">
+              {/* -mx-2 は幅 320px でも SNS アイコン (300px) を 1 段に収めるため */}
+              <div className="-mx-2 flex justify-center">
                 <SocialLinks direction="row" />
               </div>
               <div className="flex justify-center">{languageSwitcher}</div>
@@ -113,7 +114,7 @@ export function MobileMenu({
             <span aria-hidden className="relative block h-[1.125rem] w-6">
               <motion.span
                 className={`${BAR} top-0`}
-                animate={{ y: open ? 8 : 0, rotate: open ? 45 : 0 }}
+                animate={{ y: open ? "0.5rem" : "0rem", rotate: open ? 45 : 0 }}
                 transition={morph}
               />
               <motion.span
@@ -123,7 +124,10 @@ export function MobileMenu({
               />
               <motion.span
                 className={`${BAR} bottom-0`}
-                animate={{ y: open ? -8 : 0, rotate: open ? -45 : 0 }}
+                animate={{
+                  y: open ? "-0.5rem" : "0rem",
+                  rotate: open ? -45 : 0,
+                }}
                 transition={morph}
               />
             </span>

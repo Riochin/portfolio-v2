@@ -24,8 +24,9 @@ import { getT } from "@/lib/i18n/server";
 export async function SiteFooter() {
   const { locale, t } = await getT();
 
+  // 左右の余白が狭いのは、幅 320px でも SNS アイコン (300px) を 1 段に収めるため。
   return (
-    <footer className="flex flex-col items-center gap-6 border-t border-border px-6 pb-10 pt-8 rail:hidden">
+    <footer className="flex flex-col items-center gap-6 border-t border-border px-2.5 pb-10 pt-8 rail:hidden">
       <SocialLinks direction="row" />
       <LanguageSwitcher
         locale={locale}

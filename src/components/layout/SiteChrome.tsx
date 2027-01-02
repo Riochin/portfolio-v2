@@ -64,9 +64,11 @@ export async function SiteChrome() {
           />
         }
         wordmark={
+          // 10vw は端末の文字を大きくしたときの頭打ち。左右のボタンに
+          // ぶつからない幅で止める。標準の文字サイズでは効かない。
           <Link
             href={homeHref}
-            className="font-logo text-3xl leading-none text-foreground"
+            className="font-logo text-[min(1.875rem,10vw)] leading-none text-foreground"
           >
             {SITE.wordmark}
           </Link>

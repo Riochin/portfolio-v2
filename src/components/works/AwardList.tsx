@@ -21,7 +21,7 @@ const WORK_LINK_CLASS = "text-accent transition-opacity hover:opacity-70";
 
 export function AwardList({ items }: { items: readonly AwardListItem[] }) {
   return (
-    <ul className="mt-4">
+    <ul className="@container mt-4">
       {items.map((award) => (
         <li key={award.key} className="border-b border-border py-2 text-sm">
           {/* 賞名とイベント名を 1 行に並べると、狭い画面でイベント名が
@@ -35,7 +35,7 @@ export function AwardList({ items }: { items: readonly AwardListItem[] }) {
             </time>
             {/* 詰まったときに折り返すのは作品名の側。賞名を縮めると
                 「最優/秀賞」のように賞の名前が割れて読めなくなる。 */}
-            <span className="shrink-0 text-base font-medium">
+            <span className="max-w-full shrink-0 text-base font-medium">
               {award.prize}
             </span>
             {/* 英語の賞名 (Japan Research Institute Award) は日付と並べただけで
@@ -50,15 +50,16 @@ export function AwardList({ items }: { items: readonly AwardListItem[] }) {
               {award.workTitle}
             </Link>
           </div>
-          {/* 日付カラム (w-20) + gap-x-3 のぶんだけ字下げして賞名と頭を揃える。 */}
-          <p className="mt-0.5 pl-[5.75rem] text-muted-foreground">
+          {/* 日付カラム (w-20) + gap-x-3 のぶんだけ字下げして賞名と頭を揃える。
+              端末の文字を大きくして幅が足りないときは、字下げをやめる。 */}
+          <p className="mt-0.5 @[16rem]:pl-[5.75rem] text-muted-foreground">
             {award.event}
           </p>
           {/* 狭い画面では作品名を右の列に置かず、3 行目に回す。右の列は賞名の
               残りの幅しかなく、賞名が長いと作品名だけが不自然な位置で改行される。
               イベント名に続けて流す案もあったが、折り返すかどうかが行ごとに
               ばらつくので、どの行も 3 行に揃える。 */}
-          <p className="mt-0.5 pl-[5.75rem] sm:hidden">
+          <p className="mt-0.5 @[16rem]:pl-[5.75rem] sm:hidden">
             <Link href={award.workHref} className={WORK_LINK_CLASS}>
               {award.workTitle}
             </Link>

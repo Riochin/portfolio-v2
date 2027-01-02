@@ -53,7 +53,7 @@ export function SideNav({
     <nav aria-label={ariaLabel}>
       <Link
         href={headingHref}
-        className={`mb-6 block font-logo text-4xl leading-none text-foreground transition-colors hover:text-accent ${centered ? "text-center" : ""}`}
+        className={`mb-6 block font-logo text-[min(2.25rem,12vw)] leading-none text-foreground transition-colors hover:text-accent ${centered ? "text-center" : ""}`}
       >
         {heading}
       </Link>
