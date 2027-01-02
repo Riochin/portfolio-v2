@@ -65,6 +65,11 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t(SITE.description),
     alternates: alternates(locale, "/"),
     /**
+     * iOS の Safari は "2025.06.11 – 06.22" のような期間を電話番号とみなして
+     * 下線付きのリンクに変える。電話番号を載せるページはないので検出を切る。
+     */
+    formatDetection: { telephone: false },
+    /**
      * iOS はマニフェストを読まないので、ホーム画面から開いたときに
      * ブラウザの UI を外すのはここ。アイコンは app/apple-icon.png が出す。
      */
