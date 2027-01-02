@@ -122,7 +122,7 @@ export default async function Home() {
             余白は固定ナビ (left 7% + 幅 137px) に 1.5rem の間を足したぶん。 */}
         <div className="mx-auto w-[min(48rem,calc(100%-3rem))] pb-16 pt-12 rail:w-[min(48rem,calc(86%-274px-3rem))] rail:pt-16">
           <section className={CARD_CLASS}>
-            <div className="flex items-center gap-5">
+            <div className="flex flex-wrap items-center gap-5">
               {/* /about の写真と同じ name。About へ移ると、この丸がそのまま
                   /about の大きな丸へ膨らむ (ブラウザの戻るも MorphHistoryBridge が
                   同じ経路に乗せる)。丸く抜くのは name を持つ要素自身にする
@@ -143,7 +143,8 @@ export default async function Home() {
                   />
                 </div>
               </ViewTransition>
-              <div>
+              {/* basis は端末の文字を大きくしたとき、写真の下へ送る境目。 */}
+              <div className="min-w-0 flex-1 basis-32">
                 <h2 className="text-lg font-bold">{SITE.name}</h2>
                 <p className="mt-0.5 text-sm text-muted-foreground">
                   {t(DICT.home.role)}
@@ -217,12 +218,13 @@ export default async function Home() {
             </div>
           </section>
 
-          <section className={`mt-5 ${CARD_CLASS}`}>
+          <section className={`@container mt-5 ${CARD_CLASS}`}>
             <h2 className="text-lg font-bold">{t(DICT.home.featured)}</h2>
             {/* 4 件を xl で 1 段、それ未満は 2 列 x 2 段。トップは要約なので
                 タイルは写真とタイトルだけにして縦幅を抑える (compact)。
-                3 列にはしない (4 件だと最終行に 1 件だけ残る)。 */}
-            <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 xl:grid-cols-4">
+                3 列にはしない (4 件だと最終行に 1 件だけ残る)。
+                端末の文字を大きくして幅が足りないときは 1 列。 */}
+            <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 @max-[14rem]:grid-cols-1 xl:grid-cols-4">
               {works.map((work) => (
                 <li key={work.slug} className="group">
                   <WorkTile work={work} compact />
@@ -284,11 +286,11 @@ function RecentOutputSection({
   if (items.length === 0) return null;
 
   return (
-    <section className={`mt-5 ${CARD_CLASS}`}>
+    <section className={`@container mt-5 ${CARD_CLASS}`}>
       <h2 className="text-lg font-bold">{title}</h2>
       {tiles ? (
         // 並びと大きさは Featured works (compact) に揃える。
-        <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 xl:grid-cols-4">
+        <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 @max-[14rem]:grid-cols-1 xl:grid-cols-4">
           {items.map((item) => (
             <li key={item.url} className="group">
               <OutputTile item={item} compact />
@@ -301,32 +303,35 @@ function RecentOutputSection({
             // 自前記事だけ遷移先がサイト内。別タブに飛ばさず、外部リンクの印も出さない。
             const internal = item.source === "self";
             return (
-              <li key={item.url} className="flex gap-4">
+              <li key={item.url} className="flex flex-wrap gap-x-4">
                 <time dateTime={item.publishedAt} className={LIST_DATE_CLASS}>
                   {formatPublishedAt(item.publishedAt)}
                 </time>
-                <Link
-                  href={item.url}
-                  {...(!internal && {
-                    target: "_blank",
-                    rel: "noopener noreferrer",
-                  })}
-                  className={LIST_LINK_CLASS}
-                >
-                  {internal ? (
-                    <MorphText name={articleTitleTransitionName(item.url)}>
-                      {item.title}
-                    </MorphText>
-                  ) : (
-                    item.title
-                  )}
-                  {!internal && (
-                    <ExternalLink
-                      size={13}
-                      className="ml-1 inline align-[-0.125em] opacity-60"
-                    />
-                  )}
-                </Link>
+                {/* 端末の文字を大きくして横に並べられないときは日付の下へ送る。 */}
+                <div className="min-w-0 flex-1 basis-32 break-words">
+                  <Link
+                    href={item.url}
+                    {...(!internal && {
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                    })}
+                    className={LIST_LINK_CLASS}
+                  >
+                    {internal ? (
+                      <MorphText name={articleTitleTransitionName(item.url)}>
+                        {item.title}
+                      </MorphText>
+                    ) : (
+                      item.title
+                    )}
+                    {!internal && (
+                      <ExternalLink
+                        size={13}
+                        className="ml-1 inline align-[-0.125em] opacity-60"
+                      />
+                    )}
+                  </Link>
+                </div>
               </li>
             );
           })}

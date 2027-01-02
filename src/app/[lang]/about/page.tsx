@@ -146,7 +146,7 @@ export default async function AboutPage() {
                 <span aria-hidden className="text-accent">
                   ·
                 </span>
-                <span>{t(item)}</span>
+                <span className="min-w-0 break-words">{t(item)}</span>
               </li>
             ))}
           </ul>

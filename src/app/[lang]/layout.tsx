@@ -73,6 +73,12 @@ export async function generateMetadata(): Promise<Metadata> {
       title: SITE.brand,
       statusBarStyle: "default",
     },
+    /**
+     * 端末 (OS) の文字サイズ設定を rem に反映させる。無いと Android の Chrome は
+     * 設定を無視する。iOS Safari は未対応で、付けても何も変わらない。
+     * 文字が 2 倍になっても横にはみ出さないことは e2e/text-scale.spec.ts が見る。
+     */
+    other: { "text-scale": "scale" },
     openGraph: {
       type: "website",
       siteName: SITE.brand,
